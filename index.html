@@ -1,956 +1,306 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MintRadar - MoonUp Style</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --bg: #050914; --panel: rgba(15, 25, 50, 0.8); --card: rgba(25, 35, 65, 0.9); --text: #ffffff;
-            --muted: #8b9bb4; --border: rgba(255, 255, 255, 0.08);
-            --yellow: #ffcc00; --purple: #a855f7; --red: #ff4d4d; --white: #ffffff;
-            --green: #00ff88; --blue: #00bfff; --orange: #ff8800;
-            --sidebar-width: 240px;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: radial-gradient(circle at 50% 0%, #0d1b3e 0%, #050914 100%);
-            color: var(--text); margin: 0; padding: 0; overflow-x: hidden; min-height: 100vh;
-            display: flex;
-        }
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, F, types
+from aiogram.filters import Command
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
 
-        /* ========================================= */
-        /* ДЕСКТОПНА ВЕРСІЯ (SIDEBAR) */
-        /* ========================================= */
-        .sidebar {
-            width: var(--sidebar-width); background: rgba(10, 15, 30, 0.95); backdrop-filter: blur(15px);
-            border-right: 1px solid var(--border); height: 100vh; position: fixed; left: 0; top: 0;
-            display: flex; flex-direction: column; padding: 20px 10px; box-sizing: border-box; z-index: 1000;
-            transition: transform 0.3s;
-        }
-        .logo-area { font-size: 22px; font-weight: 900; color: var(--yellow); display: flex; align-items: center; gap: 8px; margin-bottom: 30px; padding-left: 10px; }
-        .nav-menu { display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
-        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-radius: 10px; color: var(--muted); cursor: pointer; transition: 0.2s; font-weight: 600; font-size: 14px; }
-        .nav-item:hover { background: rgba(255,255,255,0.05); color: var(--white); }
-        .nav-item.active { background: rgba(255,255,255,0.1); color: var(--white); border-left: 3px solid var(--yellow); }
-        .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+# ==========================================
+# 1. ТОКЕН І ТВІЙ ID
+# ==========================================
+# Встав свій токен від BotFather (у лапки)
+BOT_TOKEN = "9099033897:AAG_mRs9_6bRtyZWEDnHqP6_VGf105AAyac"
+# Встав свій Telegram ID (цифри, дізнатися в @userinfobot)
+ADMIN_ID = 123456789 
 
-        .main-content {
-            margin-left: var(--sidebar-width); flex: 1; padding: 20px; box-sizing: border-box; padding-bottom: 30px;
-            transition: margin-left 0.3s; width: calc(100% - var(--sidebar-width));
-        }
+# ==========================================
+# 2. ТОВАРИ (фото-заглушки, можеш замінити на свої)
+# ==========================================
+PRODUCTS = {
+    "syr": {
+        "name": "Палички «Хрустішка» (Сир)",
+        "price": 40,
+        "description": "Хрусткі кукурудзяні палички зі смаком сиру. 120 г.",
+        "photo": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=500"
+    },
+    "bacon": {
+        "name": "Снеки «Хрустішка» (Бекон)",
+        "price": 25,
+        "description": "Хрусткі снеки зі смаком бекону.",
+        "photo": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?q=80&w=500"
+    },
+    "jelly": {
+        "name": "Желейки «Bebto» (Кислинка)",
+        "price": 10,
+        "description": "Довгі желейні цукерки з кислинкою. 1 шт.",
+        "photo": "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?q=80&w=500"
+    },
+    "croissant_apple": {
+        "name": "Круасан «Prestige» (Яблуко-Полуниця)",
+        "price": 15,
+        "description": "Ніжний круасан з начинкою з яблука та полуниці. 44 г.",
+        "photo": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500"
+    },
+    "croissant_choco": {
+        "name": "Круасан «Prestige» (Шоколад)",
+        "price": 15,
+        "description": "Круасан з насиченою шоколадною начинкою. 44 г.",
+        "photo": "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=80&w=500"
+    },
+    "sugar": {
+        "name": "Цукор в стіках",
+        "price": 1,
+        "description": "Порційний цукор в стіках. 1 шт.",
+        "photo": "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?q=80&w=500"
+    }
+}
 
-        .top-header { display: flex; justify-content: space-between; align-items: center; background: var(--panel); backdrop-filter: blur(10px); padding: 10px 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border); }
-        .page-title { font-size: 20px; font-weight: bold; }
-        .balance-area { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border); cursor: pointer; }
-        .balance-area span { font-weight: bold; color: var(--yellow); }
+user_carts = {}
 
-        .tab-content { display: none; animation: fadeIn 0.4s; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+# ==========================================
+# 3. ІНІЦІАЛІЗАЦІЯ
+# ==========================================
+logging.basicConfig(level=logging.INFO)
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher()
 
-        /* ДИЗАЙН АПГРЕЙДЕРА (ДЕСКТОП) */
-        .upgrader-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
-        .left-inventory-panel { background: var(--panel); border-radius: 16px; padding: 15px; border: 1px solid var(--border); backdrop-filter: blur(10px); height: fit-content; }
-        .inventory-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-        .inventory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 500px; overflow-y: auto; padding-right: 5px; }
-        .inv-card { background: rgba(0,0,0,0.3); border-radius: 10px; padding: 10px; text-align: center; border: 1px solid transparent; cursor: pointer; transition: 0.2s; position: relative; }
-        .inv-card:hover { border-color: var(--purple); }
-        .inv-card.selected { border-color: var(--purple); background: rgba(168, 85, 247, 0.15); box-shadow: 0 0 10px rgba(168,85,247,0.3); }
-        .inv-img { width: 50px; height: 50px; object-fit: contain; }
-        .inv-name { font-size: 11px; font-weight: bold; margin: 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .inv-price { font-size: 12px; font-weight: bold; color: var(--yellow); }
-        .count-badge { position: absolute; top: 5px; left: 5px; background: var(--yellow); color: #000; padding: 2px 5px; border-radius: 4px; font-size: 9px; font-weight: 900; }
+# ==========================================
+# 4. КНОПКИ ТА МЕНЮ
+# ==========================================
+def main_menu():
+    builder = InlineKeyboardBuilder()
+    builder.row(InlineKeyboardButton(text="🛍 Каталог товарів", callback_data="catalog"))
+    builder.row(InlineKeyboardButton(text="🛒 Мій кошик", callback_data="cart"))
+    return builder.as_markup()
+
+def catalog_menu():
+    builder = InlineKeyboardBuilder()
+    builder.row(InlineKeyboardButton(text="🧀 Палички Хрустішка", callback_data="cat_snacks"))
+    builder.row(InlineKeyboardButton(text="🍬 Солодощі та випічка", callback_data="cat_sweets"))
+    builder.row(InlineKeyboardButton(text="⬅️ Назад", callback_data="back_to_main"))
+    return builder.as_markup()
+
+def snacks_menu():
+    builder = InlineKeyboardBuilder()
+    builder.row(InlineKeyboardButton(text=f"{PRODUCTS['syr']['name']} — {PRODUCTS['syr']['price']}₴", callback_data="item_syr"))
+    builder.row(InlineKeyboardButton(text=f"{PRODUCTS['bacon']['name']} — {PRODUCTS['bacon']['price']}₴", callback_data="item_bacon"))
+    builder.row(InlineKeyboardButton(text="⬅️ Назад", callback_data="catalog"))
+    return builder.as_markup()
+
+def sweets_menu():
+    builder = InlineKeyboardBuilder()
+    builder.row(InlineKeyboardButton(text=f"{PRODUCTS['jelly']['name']} — {PRODUCTS['jelly']['price']}₴", callback_data="item_jelly"))
+    builder.row(InlineKeyboardButton(text=f"{PRODUCTS['croissant_apple']['name']} — {PRODUCTS['croissant_apple']['price']}₴", callback_data="item_croissant_apple"))
+    builder.row(InlineKeyboardButton(text=f"{PRODUCTS['croissant_choco']['name']} — {PRODUCTS['croissant_choco']['price']}₴", callback_data="item_croissant_choco"))
+    builder.row(InlineKeyboardButton(text=f"{PRODUCTS['sugar']['name']} — {PRODUCTS['sugar']['price']}₴", callback_data="item_sugar"))
+    builder.row(InlineKeyboardButton(text="⬅️ Назад", callback_data="catalog"))
+    return builder.as_markup()
+
+def item_menu(item_id):
+    builder = InlineKeyboardBuilder()
+    builder.row(InlineKeyboardButton(text="➕ Додати в кошик", callback_data=f"add_{item_id}"))
+    builder.row(InlineKeyboardButton(text="⬅️ Назад до каталогу", callback_data="catalog"))
+    return builder.as_markup()
+
+def cart_menu():
+    builder = InlineKeyboardBuilder()
+    builder.row(InlineKeyboardButton(text="✅ Оформити замовлення", callback_data="checkout"))
+    builder.row(InlineKeyboardButton(text="🗑 Очистити кошик", callback_data="clear_cart"))
+    builder.row(InlineKeyboardButton(text="⬅️ Назад", callback_data="back_to_main"))
+    return builder.as_markup()
+
+# ==========================================
+# 5. ЛОГІКА БОТА
+# ==========================================
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    text = (
+        f"Вітаю, {message.from_user.first_name}! 👋\n\n"
+        "Ласкаво просимо до крамниці «Єгор»! 🛍\n"
+        "Тут ви знайдете найсмачніші снеки та солодощі.\n\n"
+        "Обирайте, що вам до душі!"
+    )
+    await message.answer(text, reply_markup=main_menu(), parse_mode="Markdown")
+
+@dp.callback_query(F.data == "back_to_main")
+async def back_to_main(callback: CallbackQuery):
+    await callback.message.edit_text(
+        "Головне меню крамниці «Єгор» 🛍\nОберіть потрібний розділ:",
+        reply_markup=main_menu(),
+        parse_mode="Markdown"
+    )
+
+@dp.callback_query(F.data == "catalog")
+async def show_catalog(callback: CallbackQuery):
+    await callback.message.edit_text(
+        "📦 Каталог товарів\nОберіть категорію:",
+        reply_markup=catalog_menu(),
+        parse_mode="Markdown"
+    )
+
+@dp.callback_query(F.data == "cat_snacks")
+async def show_snacks(callback: CallbackQuery):
+    await callback.message.edit_text(
+        "🧀 Снеки та палички\nОберіть товар для перегляду:",
+        reply_markup=snacks_menu(),
+        parse_mode="Markdown"
+    )
+
+@dp.callback_query(F.data == "cat_sweets")
+async def show_sweets(callback: CallbackQuery):
+    await callback.message.edit_text(
+        "🍬 Солодощі та випічка\nОберіть товар для перегляду:",
+        reply_markup=sweets_menu(),
+        parse_mode="Markdown"
+    )
+
+@dp.callback_query(F.data.startswith("item_"))
+async def show_item(callback: CallbackQuery):
+    item_id = callback.data.split("_")[1]
+    item = PRODUCTS.get(item_id)
+    
+    if not item:
+        await callback.answer("Товар не знайдено.")
+        return
+
+    text = (
+        f"{item['name']}\n\n"
+        f"📝 {item['description']}\n\n"
+        f"💰 Ціна: {item['price']} грн"
+    )
+    
+    await callback.message.answer_photo(
+        photo=item['photo'],
+        caption=text,
+        reply_markup=item_menu(item_id),
+        parse_mode="Markdown"
+    )
+    await callback.message.delete()
+
+@dp.callback_query(F.data.startswith("add_"))
+async def add_to_cart(callback: CallbackQuery):
+    item_id = callback.data.split("_")[1]
+    user_id = callback.from_user.id
+    
+    if user_id not in user_carts:
+        user_carts[user_id] = {}
         
-        .right-upgrader-panel { background: var(--panel); border-radius: 16px; padding: 20px; border: 1px solid var(--border); backdrop-filter: blur(10px); position: relative; display: flex; flex-direction: column; align-items: center; }
+    if item_id in user_carts[user_id]:
+        user_carts[user_id][item_id] += 1
+    else:
+        user_carts[user_id][item_id] = 1
         
-        .wheel-container { position: relative; width: 280px; height: 280px; display: flex; justify-content: center; align-items: center; margin: 20px 0; }
-        .wheel-bg { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.05) 0deg 2deg, transparent 2deg 10deg); border: 2px solid rgba(255,255,255,0.1); }
-        .wheel-arc { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(to top, var(--yellow) var(--chance-percent, 0%), rgba(0,0,0,0) var(--chance-percent, 0%)); -webkit-mask: radial-gradient(transparent 65%, black 66%); mask: radial-gradient(transparent 65%, black 66%); transition: 0.3s; }
-        .wheel-arrow { position: absolute; top: 0; left: 50%; margin-left: -10px; width: 20px; height: 140px; transform-origin: 50% 100%; z-index: 10; }
-        .wheel-arrow::after { content: '▲'; position: absolute; top: -15px; left: -4px; color: var(--yellow); font-size: 24px; filter: drop-shadow(0 0 5px var(--yellow)); }
-        .wheel-arrow::before { content: ''; position: absolute; top: 10px; left: 9px; width: 2px; height: 130px; background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
-        .wheel-center { position: absolute; width: 120px; height: 120px; background: #050914; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 4px solid var(--purple); z-index: 5; box-shadow: inset 0 0 30px #000, 0 0 30px rgba(168,85,247,0.4); }
-        .chance-text { font-size: 36px; font-weight: 900; color: var(--yellow); text-shadow: 0 0 15px rgba(255,204,0,0.8); }
+    await callback.answer(f"✅ {PRODUCTS[item_id]['name']} додано в кошик!", show_alert=True)
+    @dp.callback_query(F.data == "cart")
+async def show_cart(callback: CallbackQuery):
+    user_id = callback.from_user.id
+    cart = user_carts.get(user_id, {})
+    
+    if not cart:
+        await callback.message.edit_text(
+            "🛒 Ваш кошик порожній\nЧас щось смачненьке купити! 😋",
+            reply_markup=main_menu(),
+            parse_mode="Markdown"
+        )
+        return
 
-        .controls-row { display: flex; gap: 15px; width: 100%; justify-content: center; margin-top: 10px; }
-        .upgrade-btn-main { background: linear-gradient(90deg, #e0c37b, #c9a252); color: #000; border: none; padding: 15px 40px; border-radius: 12px; font-size: 18px; font-weight: 900; cursor: pointer; flex: 1; max-width: 250px; transition: 0.2s; display: flex; flex-direction: column; align-items: center; }
-        .upgrade-btn-main span { font-size: 12px; font-weight: normal; opacity: 0.7; }
-        .multipliers-box { display: flex; gap: 10px; align-items: center; background: rgba(0,0,0,0.3); padding: 10px 15px; border-radius: 12px; border: 1px solid var(--border); }
-        .multipliers-group { display: flex; flex-direction: column; gap: 5px; }
-        .multipliers-group span { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-        .m-btn-row { display: flex; gap: 5px; }
-        .m-btn { background: transparent; color: var(--muted); border: none; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s; padding: 5px 8px; border-radius: 5px; }
-        .m-btn:hover, .m-btn.active { background: rgba(255,255,255,0.1); color: var(--white); }
-        .settings-btn { background: transparent; border: 1px solid var(--border); color: var(--white); width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-
-        .catalog-panel { width: 100%; margin-top: 20px; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 15px; border: 1px solid var(--border); }
-        .catalog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .catalog-header h3 { margin: 0; font-size: 16px; }
-        .catalog-filters { display: flex; gap: 10px; }
-        .filter-input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--white); font-size: 12px; outline: none; }
-        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; max-height: 250px; overflow-y: auto; }
-        .catalog-card { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 8px; text-align: center; border: 1px solid transparent; cursor: pointer; }
-        .catalog-card:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
-        .catalog-card.selected { border-color: var(--yellow); background: rgba(255, 204, 0, 0.1); }
-
-        /* ІГРИ ТА КЕЙСИ (ДЕСКТОП) */
-        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
-        .game-card { background: var(--panel); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); transition: 0.3s; cursor: pointer; backdrop-filter: blur(10px); }
-        .game-card:hover { transform: translateY(-5px); border-color: var(--blue); }
-        .game-img-box { width: 100%; aspect-ratio: 1.2 / 1; background: #1a1d26; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
-        .game-img { width: 100%; height: 100%; object-fit: contain; }
-        .game-info { padding: 15px; background: rgba(0,0,0,0.4); text-align: center; }
-        .game-name { font-size: 18px; font-weight: 900; margin-bottom: 5px; }
-        .game-players { font-size: 12px; color: var(--green); }
-
-        .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
-        .case-card { background: var(--panel); border-radius: 16px; padding: 20px; text-align: center; border: 1px solid var(--border); transition: 0.3s; cursor: pointer; backdrop-filter: blur(10px); }
-        .case-card:hover { transform: translateY(-8px); border-color: var(--yellow); }
-        .case-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 15px; }
-        .case-name { font-size: 18px; font-weight: 900; margin-bottom: 10px; }
-        .case-price { font-size: 16px; font-weight: bold; color: var(--yellow); background: rgba(0,0,0,0.5); padding: 8px 15px; border-radius: 10px; display: inline-block; border: 1px solid var(--yellow); }
-
-        /* ГАМАНЕЦЬ ТА ПРОФІЛЬ (ДЕСКТОП) */
-        .wallet-header { display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .wallet-tab { font-size: 16px; font-weight: bold; color: var(--muted); cursor: pointer; padding: 10px 20px; border-radius: 20px; transition: 0.2s; display: flex; align-items: center; gap: 8px; }
-        .wallet-tab.active { background: rgba(255,255,255,0.1); color: var(--white); }
-        .wallet-content { display: none; background: var(--panel); border-radius: 16px; padding: 30px; border: 1px solid var(--border); backdrop-filter: blur(10px); max-width: 600px; margin: 0 auto; }
-        .wallet-content.active { display: block; }
-        .wallet-amount-display { text-align: center; margin-bottom: 30px; }
-        .wallet-amount-display span { font-size: 48px; font-weight: 900; color: var(--white); }
-        .wallet-amount-display p { margin: 5px 0 0 0; font-size: 14px; color: var(--muted); }
-        .wallet-slider-container { position: relative; margin-bottom: 30px; padding: 0 10px; }
-        input[type=range] { width: 100%; -webkit-appearance: none; background: transparent; margin: 10px 0; }
-        input[type=range]:focus { outline: none; }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 8px; cursor: pointer; background: rgba(255,255,255,0.1); border-radius: 4px; }
-        input[type=range]::-webkit-slider-thumb { height: 24px; width: 24px; border-radius: 50%; background: var(--blue); cursor: pointer; -webkit-appearance: none; margin-top: -8px; box-shadow: 0 0 15px rgba(0, 191, 255, 0.8); }
-        .slider-marks { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 10px; }
-        .quick-amounts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
-        .quick-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--white); padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        .quick-btn:hover, .quick-btn.active { background: var(--blue); color: #000; border-color: var(--blue); }
-        .promo-box { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border: 1px solid var(--border); }
-        .promo-input-group { display: flex; gap: 10px; }
-        .promo-input-group input { background: transparent; border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; color: var(--white); outline: none; }
-        .promo-input-group button { background: var(--green); color: #000; border: none; padding: 8px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        .btn-buy-stars { width: 100%; padding: 18px; border-radius: 12px; border: none; font-size: 18px; font-weight: 900; background: linear-gradient(90deg, #00ff88, #00bfff); color: #000; cursor: pointer; transition: 0.2s; box-shadow: 0 5px 20px rgba(0,255,136,0.4); margin-top: 20px; }
-
-        .profile-grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .profile-card-main { background: linear-gradient(135deg, rgba(30,40,80,0.8) 0%, rgba(20,25,50,0.8) 100%); border-radius: 20px; padding: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--white); object-fit: cover; }
-        .profile-info h2 { margin: 0 0 5px 0; font-size: 24px; }
-        .profile-info p { margin: 0; color: var(--muted); font-size: 14px; }
-        .profile-balance-box { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
-        .profile-balance-box .balance-val { font-size: 24px; font-weight: bold; color: var(--yellow); }
-        .profile-btn-row { display: flex; gap: 10px; margin-top: 15px; }
-        .profile-btn-row button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; }
-        .btn-deposit { background: var(--yellow); color: #000; }
-        .btn-withdraw { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid var(--border); }
-        .profile-menu-list { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-        .profile-menu-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--border); cursor: pointer; transition: 0.2s; }
-        .profile-menu-item:last-child { border-bottom: none; }
-        .profile-menu-item:hover { background: rgba(255,255,255,0.05); }
-        .profile-menu-item .left { display: flex; align-items: center; gap: 15px; font-weight: 600; }
-        .profile-menu-item svg { width: 20px; height: 20px; fill: var(--blue); }
-
-        /* МОДАЛЬНІ ВІКНА */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 2000; }
-        .modal-overlay.active { display: flex; }
-        .modal-box { background: var(--panel); border-radius: 24px; padding: 25px; text-align: center; width: 90%; max-width: 400px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-
-        /* БУРГЕР ТА МОБІЛЬНИЙ ХЕДЕР */
-        .mobile-header { display: none; position: fixed; top: 0; left: 0; right: 0; background: rgba(15, 25, 50, 0.95); backdrop-filter: blur(10px); padding: 15px 20px; justify-content: space-between; align-items: center; z-index: 1001; border-bottom: 1px solid var(--border); }
-        .burger-icon { font-size: 24px; cursor: pointer; color: var(--white); }
-
-        /* ========================================= */
-        /* МОБІЛЬНА ВЕРСІЯ (MOONUP STYLE) */
-        /* ========================================= */
-        @media (max-width: 800px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; width: 100%; padding: 10px; padding-bottom: 80px; }
-            .top-header { display: none; } /* Ховаємо старий хедер */
-            .mobile-header { display: flex; } /* Показуємо новий хедер */
-            
-            /* Переробка Апгрейдера під мобільний */
-            .upgrader-grid { display: flex; flex-direction: column; gap: 10px; }
-            .left-inventory-panel { display: none; } /* Ховаємо ліву панель */
-            .right-upgrader-panel { background: transparent; border: none; padding: 0; box-shadow: none; }
-            
-            /* Нове велике колесо */
-            .wheel-container { width: 300px; height: 300px; margin: 20px auto; }
-            .wheel-center { width: 140px; height: 140px; border-width: 6px; }
-            .chance-text { font-size: 40px; }
-            .wheel-arrow { height: 150px; }
-            .wheel-arrow::before { height: 130px; }
-            
-            /* Дві великі кнопки замість панелі множників */
-            .controls-row { display: none; } 
-            
-            .mobile-controls { display: flex; gap: 10px; width: 100%; margin-bottom: 15px; }
-            .mobile-btn-box { flex: 1; background: rgba(30, 40, 70, 0.6); border: 1px solid var(--border); border-radius: 12px; padding: 20px 10px; text-align: center; cursor: pointer; }
-            .mobile-btn-box .icon { font-size: 24px; color: var(--yellow); margin-bottom: 5px; }
-            .mobile-btn-box .text { font-size: 13px; color: var(--text); font-weight: 600; }
-            
-            /* Жовта смуга замість повзунка */
-            .mobile-yellow-bar { width: 100%; height: 50px; background: linear-gradient(90deg, #e0c37b, #c9a252); border-radius: 12px; margin-bottom: 15px; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #000; font-size: 18px; cursor: pointer; }
-            
-            /* Вкладки внизу */
-            .mobile-tabs { display: flex; gap: 10px; background: rgba(0,0,0,0.3); padding: 5px; border-radius: 25px; margin-bottom: 15px; }
-            .mobile-tab { flex: 1; text-align: center; padding: 10px; border-radius: 20px; font-size: 13px; color: var(--muted); cursor: pointer; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-            .mobile-tab.active { background: rgba(255,255,255,0.1); color: var(--white); }
-            
-            /* Каталог всередині */
-            .catalog-panel { background: rgba(30, 40, 70, 0.6); border-radius: 16px; padding: 15px; border: 1px solid var(--border); }
-            .catalog-grid { grid-template-columns: repeat(3, 1fr); max-height: 300px; }
-            .catalog-card { background: rgba(0,0,0,0.4); border-radius: 10px; padding: 10px; }
-            .catalog-card img { width: 50px; height: 50px; }
-            
-            /* НИЖНЄ МЕНЮ MOONUP */
-            .bottom-nav-mobile {
-                display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 25, 50, 0.95); backdrop-filter: blur(15px);
-                justify-content: space-around; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); z-index: 1000;
-            }
-            .bnav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: var(--muted); cursor: pointer; gap: 4px; }
-            .bnav-item.active { color: var(--yellow); }
-            .bnav-icon { font-size: 20px; }
-            .center-btn {
-                width: 60px; height: 60px; background: radial-gradient(circle, #3a2b60 0%, #1a103c 100%); border-radius: 50%;
-                display: flex; justify-content: center; align-items: center; font-size: 28px; color: var(--white);
-                border: 2px solid var(--yellow); box-shadow: 0 0 20px rgba(255, 204, 0, 0.4); margin-top: -30px;
-                position: relative;
-            }
-
-            /* Інші вкладки на мобільному */
-            .games-grid { grid-template-columns: repeat(2, 1fr); }
-            .cases-grid { grid-template-columns: repeat(2, 1fr); }
-            .profile-grid-layout { grid-template-columns: 1fr; }
-            .wallet-header { flex-wrap: wrap; gap: 5px; }
-            .wallet-tab { font-size: 14px; padding: 8px 12px; }
-            .wallet-content { padding: 15px; }
-            .quick-amounts { gap: 5px; }
-            .quick-btn { padding: 8px 12px; font-size: 12px; }
-        }
-
-        /* Приховуємо мобільні елементи на десктопі */
-        @media (min-width: 801px) {
-            .mobile-controls, .mobile-yellow-bar, .mobile-tabs, .bottom-nav-mobile { display: none !important; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- МОБІЛЬНИЙ ХЕДЕР -->
-    <div class="mobile-header">
-        <div class="logo-area" style="margin:0; font-size:20px;">🌙 <span style="color:white">MoonUp</span></div>
-        <div style="display: flex; gap: 10px; align-items: center;">
-            <div style="background: rgba(0,0,0,0.5); padding: 5px 10px; border-radius: 15px; font-weight: bold; color: var(--yellow); font-size: 14px;">
-                B <span id="mobile-balance">0</span>
-            </div>
-            <button onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[4])" style="background: var(--purple); color: white; border: none; padding: 8px 15px; border-radius: 15px; font-weight: bold; font-size: 12px; cursor: pointer;">Поповнити</button>
-            <div onclick="switchTab('profile', document.querySelectorAll('.nav-item')[5])" style="width: 30px; height: 30px; background: #333; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer;">👤</div>
-        </div>
-    </div>
-
-    <!-- БІЧНА ПАНЕЛЬ (ДЕСКТОП) -->
-    <div class="sidebar" id="sidebar">
-        <div class="logo-area">🔼 <span>MintRadar</span></div>
-        <div class="nav-menu">
-            <div class="nav-item" onclick="switchTab('games', this)"><svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg> Ігри</div>
-            <div class="nav-item active" onclick="switchTab('upgrader', this)"><svg viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6zm0 2.5l6 4.5v9H6v-9l6-4.5z"/></svg> Апгрейд</div>
-            <div class="nav-item" onclick="switchTab('cases', this)"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg> Кейси</div>
-            <div class="nav-item" onclick="switchTab('market', this)"><svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z"/></svg> Маркет</div>
-            <div class="nav-item" onclick="switchTab('wallet', this)"><svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9z"/></svg> Гаманець</div>
-            <div class="nav-item" onclick="switchTab('profile', this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> Профіль</div>
-        </div>
-        <div style="padding: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; cursor: pointer;" onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[4])">
-            <div style="font-size: 12px; color: var(--muted);">Баланс</div>
-            <div style="font-weight: bold; color: var(--yellow); font-size: 18px;"><span id="sidebar-balance">0</span> ⭐</div>
-        </div>
-    </div>
-
-    <!-- ГОЛОВНИЙ КОНТЕНТ -->
-    <div class="main-content">
+    text = "🛒 Ваш кошик:\n\n"
+    total = 0
+    
+    for item_id, qty in cart.items():
+        item = PRODUCTS[item_id]
+        item_total = item['price'] * qty
+        total += item_total
+        text += f"▪️ {item['name']}\n   {qty} шт. x {item['price']}₴ = {item_total}₴\n\n"
         
-        <div class="top-header">
-            <div class="page-title" id="page-title">Апгрейд</div>
-            <div class="balance-area" onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[4])">
-                <span id="top-balance">0</span> ⭐
-            </div>
-        </div>
+    text += f"💳 Разом до сплати: {total} грн"
+    
+    await callback.message.edit_text(
+        text,
+        reply_markup=cart_menu(),
+        parse_mode="Markdown"
+    )
 
-        <!-- ================= ВКЛАДКА: АПГРЕЙДЕР ================= -->
-        <div id="tab-upgrader" class="tab-content active">
-            <div class="upgrader-grid">
-                <!-- ЛІВА ПАНЕЛЬ (ДЕСКТОП) -->
-                <div class="left-inventory-panel">
-                    <div class="inventory-header">
-                        <span>Мій інвентар</span>
-                        <span id="inv-count">0 / 30</span>
-                    </div>
-                    <div class="inventory-grid" id="inventory-grid">
-                        <!-- Заповнюється JS -->
-                    </div>
-                </div>
+@dp.callback_query(F.data == "clear_cart")
+async def clear_cart(callback: CallbackQuery):
+    user_id = callback.from_user.id
+    if user_id in user_carts:
+        user_carts[user_id] = {}
+    await callback.answer("🗑 Кошик очищено!")
+    await show_cart(callback)
 
-                <!-- ПРАВА ПАНЕЛЬ (КОЛЕСО) -->
-                <div class="right-upgrader-panel">
-                    <div style="position: absolute; top: 15px; right: 15px; display: flex; gap: 10px;">
-                        <div class="turbo-toggle" id="up-turbo-btn" onclick="toggleTurbo()">⚡</div>
-                    </div>
+# ==========================================
+# 6. ОФОРМЛЕННЯ ЗАМОВЛЕННЯ
+# ==========================================
+class OrderState(StatesGroup):
+    waiting_for_name = State()
+    waiting_for_phone = State()
 
-                    <div class="wheel-container">
-                        <div class="wheel-bg"></div>
-                        <div class="wheel-arc" id="spin-arc"></div>
-                        <div class="wheel-arrow" id="spin-arrow"></div>
-                        <div class="wheel-center"><div class="chance-text" id="modal-chance-text">0%</div></div>
-                    </div>
+@dp.callback_query(F.data == "checkout")
+async def process_checkout(callback: CallbackQuery, state: FSMContext):
+    user_id = callback.from_user.id
+    if not user_carts.get(user_id):
+        await callback.answer("Кошик порожній!")
+        return
+        
+    await callback.message.answer("📝 Давайте оформимо замовлення.\n\nЯк вас звати?")
+    await state.set_state(OrderState.waiting_for_name)
+    await callback.message.delete()
 
-                    <!-- ДЕСКТОПНІ КНОПКИ -->
-                    <div class="controls-row">
-                        <button class="upgrade-btn-main" id="upgrade-btn" onclick="startUpgrade()">
-                            Покращити
-                            <span>додайте подарунок або суму</span>
-                        </button>
-                        
-                        <div class="multipliers-box">
-                            <div class="multipliers-group">
-                                <span>MULTIPLIER</span>
-                                <div class="m-btn-row">
-                                    <button class="m-btn" onclick="setMultiplier(2, this)">x2</button>
-                                    <button class="m-btn" onclick="setMultiplier(4, this)">x4</button>
-                                    <button class="m-btn" onclick="setMultiplier(8, this)">x8</button>
-                                </div>
-                            </div>
-                            <div class="multipliers-group">
-                                <span>CHANCE</span>
-                                <div class="m-btn-row">
-                                    <button class="m-btn" onclick="setMultiplier(100/35, this)">35%</button>
-                                    <button class="m-btn" onclick="setMultiplier(100/55, this)">55%</button>
-                                    <button class="m-btn" onclick="setMultiplier(100/75, this)">75%</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+@dp.message(OrderState.waiting_for_name)
+async def process_name(message: types.Message, state: FSMContext):
+    await state.update_data(name=message.text)
+    await message.answer("Дякую! 📱 Тепер вкажіть ваш номер телефону для зв'язку:")
+    await state.set_state(OrderState.waiting_for_phone)
 
-                    <!-- МОБІЛЬНІ КНОПКИ (MOONUP) -->
-                    <div class="mobile-controls">
-                        <div class="mobile-btn-box" onclick="alert('Вибір подарунків')">
-                            <div class="icon">∨</div>
-                            <div class="text">Виберіть подарунки<br>та/або баланс</div>
-                        </div>
-                        <div class="mobile-btn-box" onclick="alert('Вибір цільового')">
-                            <div class="icon">∧</div>
-                            <div class="text">Виберіть подарунок<br>для апгрейду</div>
-                        </div>
-                    </div>
+@dp.message(OrderState.waiting_for_phone)
+async def process_phone(message: types.Message, state: FSMContext):
+    await state.update_data(phone=message.text)
+    user_data = await state.get_data()
+    
+    user_id = message.from_user.id
+    cart = user_carts.get(user_id, {})
+    
+    order_text = (
+        f"🔔 НОВЕ ЗАМОВЛЕННЯ!\n\n"
+        f"👤 Клієнт: {user_data['name']}\n"
+        f"📞 Телефон: {user_data['phone']}\n"
+        f"🆔 TG ID: @{message.from_user.username or 'немає'}\n\n"
+        f"Товари:\n"
+    )
+    
+    total = 0
+    for item_id, qty in cart.items():
+        item = PRODUCTS[item_id]
+        item_total = item['price'] * qty
+        total += item_total
+        order_text += f"▪️ {item['name']} — {qty} шт. ({item_total}₴)\n"
+        
+    order_text += f"\n💰 Разом: {total} грн"
+    
+    try:
+        await bot.send_message(chat_id=ADMIN_ID, text=order_text, parse_mode="Markdown")
+    except Exception as e:
+        logging.error(f"Помилка відправки адміну: {e}")
+        
+    await message.answer(
+        f"✅ Дякуємо, {user_data['name']}! Ваше замовлення на суму {total} грн прийнято.\n"
+        "Наш менеджер зв'яжеться з вами найближчим часом. 🤝",
+        reply_markup=main_menu(),
+        parse_mode="Markdown"
+    )
+    
+    user_carts[user_id] = {}
+    await state.clear()
 
-                    <div class="mobile-yellow-bar" onclick="startUpgrade()">
-                        Покращити
-                    </div>
+# ==========================================
+# 7. ЗАПУСК
+# ==========================================
+async def main():
+    print("Бот «Єгор» успішно запущений! 🚀")
+    await dp.start_polling(bot)
 
-                    <!-- Блок додавання балансу -->
-                    <div class="balance-section disabled" id="balance-section" style="width: 100%; max-width: 400px; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; border: 1px solid var(--border);">
-                        <div class="slider-header" style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:5px;">
-                            <span>Сума балансу:</span>
-                            <span id="slider-val-display" style="color:var(--yellow); font-weight:bold;">0 ⭐</span>
-                        </div>
-                        <input type="range" id="balance-slider" min="0" max="100000" value="0" step="10" disabled style="width:100%;">
-                        <div class="slider-info" style="font-size:10px; color:var(--muted); text-align:center;">Доступно: <span id="available-balance" style="color:var(--yellow); font-weight:bold;">0</span> ⭐</div>
-                    </div>
-
-                    <!-- МОБІЛЬНІ ВКЛАДКИ КАТАЛОГУ -->
-                    <div class="mobile-tabs">
-                        <div class="mobile-tab active" onclick="switchMobileTab('my', this)">Мої подарунки</div>
-                        <div class="mobile-tab" onclick="switchMobileTab('shop', this)">Магазин</div>
-                        <div class="mobile-tab" onclick="switchMobileTab('wish', this)">Бажані под.</div>
-                    </div>
-
-                    <!-- КАТАЛОГ ПОДАРУНКІВ -->
-                    <div class="catalog-panel">
-                        <div class="catalog-header" id="catalog-header-desktop">
-                            <h3>Виберіть подарунок</h3>
-                            <div class="catalog-filters">
-                                <input type="text" class="filter-input" placeholder="Пошук за назвою" onkeyup="filterCatalog(this.value)">
-                            </div>
-                        </div>
-                        <div class="catalog-grid" id="catalog-grid"></div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= ІНШІ ВКЛАДКИ (ЗАЛИШИЛИСЬ) ================= -->
-        <div id="tab-games" class="tab-content">
-            <div class="games-grid" id="games-grid"></div>
-        </div>
-
-        <div id="tab-cases" class="tab-content">
-            <div class="cases-grid" id="cases-grid"></div>
-        </div>
-
-        <div id="tab-market" class="tab-content">
-            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-                <input type="text" class="search-bar" placeholder="Пошук по назві NFT..." onkeyup="renderMarket()" style="width: 100%; padding: 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); color: white; outline: none;">
-            </div>
-            <div class="market-grid" id="market-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
-        </div>
-
-        <div id="tab-wallet" class="tab-content">
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
-                <div class="balance-area" style="padding: 10px 20px;">
-                    БАЛАНС: <span id="wallet-top-balance">0</span> ⭐
-                </div>
-            </div>
-
-            <h1 style="text-align: center; margin-bottom: 30px;">Поповнити</h1>
-
-            <div class="wallet-header">
-                <div class="wallet-tab" onclick="switchWalletTab('gram', this)">💳 GRAM</div>
-                <div class="wallet-tab active" onclick="switchWalletTab('stars', this)">⭐ Зірки</div>
-                <div class="wallet-tab" onclick="switchWalletTab('gifts', this)">🎁 Подарунки</div>
-            </div>
-
-            <div id="wallet-stars" class="wallet-content active">
-                <div style="font-size: 18px; font-weight: bold; margin-bottom: 5px;">Зірки Telegram</div>
-                <div style="font-size: 14px; color: var(--muted); margin-bottom: 30px;">Оплата прямо в Telegram</div>
-                
-                <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 20px; border: 1px solid var(--border);">
-                    <div class="wallet-amount-display">
-                        <div style="font-size: 12px; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px;">AMOUNT IN STARS</div>
-                        <span id="selected-stars-amount">250</span> <span style="font-size: 36px;">⭐</span>
-                        <p>Any amount from 1 to 10 000 ⭐</p>
-                    </div>
-
-                    <div class="wallet-slider-container">
-                        <input type="range" id="stars-slider" min="50" max="10000" value="250" oninput="updateStarsAmount(this.value)">
-                        <div class="slider-marks">
-                            <span>50</span><span>100</span><span>250</span><span>500</span><span>1K</span><span>10K</span>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                        <span style="font-size: 14px; font-weight: bold;">Швидкий вибір суми</span>
-                    </div>
-
-                    <div class="quick-amounts">
-                        <button class="quick-btn" onclick="setStarsAmount(100)">100 ⭐</button>
-                        <button class="quick-btn active" onclick="setStarsAmount(250)">250 ⭐</button>
-                        <button class="quick-btn" onclick="setStarsAmount(500)">500 ⭐</button>
-                        <button class="quick-btn" onclick="setStarsAmount(1000)">1 000 ⭐</button>
-                        <button class="quick-btn" onclick="setStarsAmount(2500)">2 500 ⭐</button>
-                        <button class="quick-btn" onclick="setStarsAmount(5000)">5 000 ⭐</button>
-                    </div>
-
-                    <div class="promo-box">
-                        <div>
-                            <div style="font-size: 12px; color: var(--green); font-weight: bold; margin-bottom: 5px;">✅ ПРОМОКОД</div>
-                            <div style="font-size: 12px; color: var(--muted);">666 Застосовано</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-size: 12px; color: var(--muted);">Інший код</div>
-                            <div style="font-size: 16px; font-weight: bold; color: var(--green);">+10%</div>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid var(--border);">
-                        <div style="font-size: 14px; color: var(--muted);">Ви отримаєте</div>
-                        <div style="font-size: 20px; font-weight: bold;">
-                            <span style="color: var(--yellow);" id="bonus-stars">275</span> ⭐
-                        </div>
-                    </div>
-                </div>
-
-                <button class="btn-buy-stars" onclick="initiateTopup()">Купити зірки</button>
-            </div>
-        </div>
-
-        <div id="tab-profile" class="tab-content">
-            <div class="profile-grid-layout">
-                <div>
-                    <div class="profile-card-main">
-                        <img id="profile-avatar" src="https://via.placeholder.com/80" class="profile-avatar">
-                        <div class="profile-info">
-                            <h2 id="profile-username">@username</h2>
-                            <p id="profile-id">ID: 12345678</p>
-                        </div>
-                    </div>
-                    <div style="background: rgba(0,0,0,0.2); border-radius: 16px; padding: 15px; border: 1px solid var(--border); margin-bottom: 20px;">
-                        <div style="font-size: 12px; color: var(--muted);">Баланс</div>
-                        <div class="profile-balance-box">
-                            <div class="balance-val"><span id="profile-balance">0</span> ⭐</div>
-                        </div>
-                        <div class="profile-btn-row">
-                            <button class="btn-deposit" onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[4])">Поповнити</button>
-                            <button class="btn-withdraw" onclick="alert('Виведення в розробці')">Виведення</button>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <div style="background: var(--card); border-radius: 16px; padding: 20px; border: 1px solid var(--border);">
-                        <div style="font-weight: bold; font-size: 18px; margin-bottom: 20px;">Мої предмети</div>
-                        <div id="profile-empty-msg" style="text-align: center; padding: 40px 0;">
-                            <div style="font-size: 40px; margin-bottom: 10px;">🎁</div>
-                            <div style="font-weight: bold; margin-bottom: 5px;">Предметів ще немає</div>
-                            <button class="btn-deposit" style="padding: 10px 20px;" onclick="switchTab('upgrader', document.querySelectorAll('.nav-item')[1])">Відкрити апгрейд</button>
-                        </div>
-                        <div id="profile-grid" class="inventory-grid" style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- НИЖНЄ МЕНЮ (МОБІЛЬНЕ) -->
-    <div class="bottom-nav-mobile">
-        <div class="bnav-item" onclick="switchTab('games', document.querySelectorAll('.nav-item')[0])">
-            <div class="bnav-icon">🏠</div>Ігри
-        </div>
-        <div class="bnav-item" onclick="alert('Заробіток в розробці')">
-            <div class="bnav-icon">📋</div>Заробіток
-        </div>
-        <div class="center-btn" onclick="switchTab('upgrader', document.querySelectorAll('.nav-item')[1])">
-            🌙
-        </div>
-        <div class="bnav-item" onclick="alert('Бонуси в розробці')">
-            <div class="bnav-icon">⭐</div>Бонуси
-        </div>
-        <div class="bnav-item" onclick="switchTab('profile', document.querySelectorAll('.nav-item')[5])">
-            <div class="bnav-icon">👤</div>Профіль
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНІ ВІКНА -->
-    <div class="modal-overlay" id="result-overlay">
-        <div class="modal-box">
-            <div class="result-title" id="result-title-text" style="font-size: 22px; font-weight: 900; margin-bottom: 15px;">Вітаю!</div>
-            <div style="width: 100px; height: 100px; margin: 0 auto 15px; background: rgba(0,0,0,0.3); border-radius: 20px; display: flex; justify-content: center; align-items: center; border: 1px solid var(--border);">
-                <img id="result-image" src="" style="width: 70px; height: 70px; object-fit: contain;">
-            </div>
-            <div id="result-nft-name" style="font-size: 18px; font-weight: bold; margin-bottom: 20px;">Назва</div>
-            <button class="btn-deposit" onclick="closeResult()" style="width: 100%; padding: 15px; border-radius: 12px; border: none; font-weight: 900;">Забрати</button>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="topup-loading-overlay">
-        <div class="modal-box" style="border-color: var(--blue);">
-            <div style="font-size: 40px; margin-bottom: 15px;">⭐</div>
-            <div style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Створюю рахунок...</div>
-            <div style="color: var(--muted); font-size: 14px;">Зачекайте, бот надішле рахунок у чат...</div>
-        </div>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-
-        let audioCtx;
-        function playSound(type) {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination);
-            if (type === 'click') {
-                osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1); osc.start(); osc.stop(audioCtx.currentTime + 0.1);
-            } else if (type === 'select') {
-                osc.type = 'square'; osc.frequency.setValueAtTime(150, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(50, audioCtx.currentTime + 0.05);
-                gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05); osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-            } else if (type === 'spin') { 
-                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(80, audioCtx.currentTime); osc.frequency.linearRampToValueAtTime(200, audioCtx.currentTime + 3);
-                gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 3); osc.start(); osc.stop(audioCtx.currentTime + 3);
-            } else if (type === 'win') {
-                [440, 554, 659, 880].forEach((freq, i) => {
-                    const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.type = 'sine'; o.frequency.value = freq;
-                    g.gain.setValueAtTime(0.1, audioCtx.currentTime + i*0.1); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i*0.1 + 0.3);
-                    o.start(audioCtx.currentTime + i*0.1); o.stop(audioCtx.currentTime + i*0.1 + 0.3);
-                });
-            } else if (type === 'lose') {
-                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(300, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.5);
-                gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5); osc.start(); osc.stop(audioCtx.currentTime + 0.5);
-            }
-        }
-
-        const allGifts = [
-            { id: 1, name: "Plush Pepe", price: 921825, img: "https://nft.fragment.com/gift/plushpepe-1.webp" },
-            { id: 2, name: "Durov's Cap", price: 30107, img: "https://nft.fragment.com/gift/durovscap-1.webp" },
-            { id: 3, name: "Scared Cat", price: 19000, img: "https://nft.fragment.com/gift/scaredcat-13163.webp" },
-            { id: 4, name: "Kissed Frog", price: 4117, img: "https://nft.fragment.com/gift/kissedfrog-1887.webp" },
-            { id: 5, name: "Cupid Charm", price: 1500, img: "https://nft.fragment.com/gift/cupidcharm-17957.webp" },
-            { id: 6, name: "Ionic Dryer", price: 1590, img: "https://nft.fragment.com/gift/ionicdryer-12448.webp" },
-            { id: 7, name: "Sky Stilettos", price: 2177, img: "https://nft.fragment.com/gift/skystilettos-17012.webp" },
-            { id: 8, name: "UFC Strike", price: 1750, img: "https://nft.fragment.com/gift/ufcstrike-15935.webp" },
-            { id: 9, name: "Snoop Dogg", price: 698, img: "https://nft.fragment.com/gift/snoopdogg-234713.webp" },
-            { id: 10, name: "Party Sparkler", price: 550, img: "https://nft.fragment.com/gift/partysparkler-9251.webp" },
-            { id: 11, name: "Cookie Heart", price: 640, img: "https://nft.fragment.com/gift/cookieheart-168809.webp" },
-            { id: 12, name: "Snow Mittens", price: 850, img: "https://nft.fragment.com/gift/snowmittens-1185.webp" },
-            { id: 13, name: "Jolly Chimp", price: 300, img: "https://nft.fragment.com/gift/jollychimp-23685.webp" },
-            { id: 14, name: "Jack-in-the-Box", price: 500, img: "https://nft.fragment.com/gift/jackinthebox-43225.webp" },
-            { id: 15, name: "Myth Mask", price: 900, img: "https://nft.fragment.com/gift/mythmask-43407.webp" },
-            { id: 16, name: "Spring Basket", price: 664, img: "https://nft.fragment.com/gift/springbasket-10876.webp" },
-            { id: 17, name: "Restless Jar", price: 600, img: "https://nft.fragment.com/gift/restlessjar-85352.webp" },
-            { id: 18, name: "Star Notepad", price: 550, img: "https://nft.fragment.com/gift/starnotepad-53989.webp" },
-            { id: 19, name: "Timeless Book", price: 550, img: "https://nft.fragment.com/gift/timelessbook-75477.webp" },
-            { id: 20, name: "Lol Pop", price: 525, img: "https://nft.fragment.com/gift/lolpop-414670.webp" },
-            { id: 21, name: "Lunar Snake", price: 410, img: "https://nft.fragment.com/gift/lunarsnake-165531.webp" },
-            { id: 22, name: "Ice Cream", price: 500, img: "https://nft.fragment.com/gift/icecream-139470.webp" },
-            { id: 23, name: "Mirage Lamp", price: 625, img: "https://nft.fragment.com/gift/miragelamp-20120.webp" },
-            { id: 24, name: "Pet Snake", price: 547, img: "https://nft.fragment.com/gift/petsnake-8402.webp" },
-            { id: 25, name: "Instant Ramen", price: 536, img: "https://nft.fragment.com/gift/instantramen-315088.webp" },
-            { id: 26, name: "Snow Globe", price: 792, img: "https://nft.fragment.com/gift/snowglobe-31057.webp" },
-            { id: 27, name: "Precious Peach", price: 21836, img: "https://nft.fragment.com/gift/preciouspeach-1.webp" },
-            { id: 28, name: "Heart Locket", price: 289439, img: "https://nft.fragment.com/gift/heartlocket-1.webp" },
-            { id: 29, name: "Nail Bracelet", price: 15000, img: "https://nft.fragment.com/gift/nailbracelet-1.webp" },
-            { id: 30, name: "Sharp Tongue", price: 5000, img: "https://nft.fragment.com/gift/sharptongue-1.webp" },
-            { id: 31, name: "Resistance Dog", price: 525, img: "https://nft.fragment.com/gift/resistancedog-4023.webp" },
-            { id: 32, name: "Resistance Dog", price: 1836, img: "https://nft.fragment.com/gift/resistancedog-3569.webp" },
-            { id: 33, name: "Resistance Dog", price: 720, img: "https://nft.fragment.com/gift/resistancedog-13936.webp" },
-            { id: 34, name: "Resistance Dog", price: 620, img: "https://nft.fragment.com/gift/resistancedog-2940.webp" },
-            { id: 35, name: "Resistance Dog", price: 1199.03, img: "https://nft.fragment.com/gift/resistancedog-14353.webp" },
-            { id: 36, name: "Resistance Dog", price: 2550, img: "https://nft.fragment.com/gift/resistancedog-5544.webp" },
-            { id: 37, name: "Resistance Dog", price: 3111, img: "https://nft.fragment.com/gift/resistancedog-386.webp" },
-            { id: 38, name: "Resistance Dog", price: 1300.01, img: "https://nft.fragment.com/gift/resistancedog-14660.webp" },
-            { id: 39, name: "Resistance Dog", price: 2550, img: "https://nft.fragment.com/gift/resistancedog-5752.webp" },
-            { id: 40, name: "Resistance Dog", price: 525.96, img: "https://nft.fragment.com/gift/resistancedog-3566.webp" }
-        ];
-
-        const caseItems = [
-            { id: 101, name: "GTA 6", price: 23999, img: "https://cdn-icons-png.flaticon.com/512/5993/5993977.png" },
-            { id: 102, name: "Cyberpunk 2077", price: 28999, img: "https://cdn-icons-png.flaticon.com/512/686/686589.png" },
-            { id: 103, name: "Galaxy Empire", price: 99999, img: "https://cdn-icons-png.flaticon.com/512/3468/3468323.png" }
-        ];
-
-        const gameItems = [
-            { id: 201, name: "Корівка", players: 183, img: "https://cdn-icons-png.flaticon.com/512/1998/1998592.png" },
-            { id: 202, name: "Міни", players: 55, img: "https://cdn-icons-png.flaticon.com/512/3135/3135679.png" },
-            { id: 203, name: "Plinko", players: 25, img: "https://cdn-icons-png.flaticon.com/512/3468/3468323.png" },
-            { id: 204, name: "Ракетка", players: 145, img: "https://cdn-icons-png.flaticon.com/512/3050/3050500.png" }
-        ];
-
-        let marketGifts = []; let myInventory = []; let selectedMyItems = []; 
-        let userBalance = 0; let sliderBalance = 0; let selectedTargetItem = null;
-        let isTurboMode = false;
-        let starsAmount = 250;
-
-        function saveState() {
-            const state = { balance: userBalance, market: marketGifts, inventory: myInventory, turbo: isTurboMode };
-            localStorage.setItem('mintradar_state', JSON.stringify(state));
-        }
-        function loadState() {
-            const saved = localStorage.getItem('mintradar_state');
-            if (saved) {
-                const state = JSON.parse(saved); userBalance = state.balance; marketGifts = state.market; myInventory = state.inventory;
-                isTurboMode = state.turbo || false;
-            } else { userBalance = 100000; marketGifts = [...allGifts]; myInventory = []; isTurboMode = false; saveState(); }
-            updateTurboUI();
-        }
-
-        function toggleTurbo() {
-            playSound('click'); isTurboMode = !isTurboMode; saveState(); updateTurboUI();
-        }
-        function updateTurboUI() {
-            const upBtn = document.getElementById('up-turbo-btn');
-            if (upBtn) {
-                if (isTurboMode) upBtn.classList.add('active');
-                else upBtn.classList.remove('active');
-            }
-        }
-
-        function updateTopBalance() {
-            const balances = document.querySelectorAll('#top-balance, #mobile-balance, #sidebar-balance, #wallet-top-balance, #profile-balance');
-            balances.forEach(el => { if (el) el.innerText = userBalance.toLocaleString('en-US', {maximumFractionDigits: 2}); });
-            
-            const avail = document.getElementById('available-balance');
-            if(avail) avail.innerText = userBalance.toLocaleString('en-US', {maximumFractionDigits: 2});
-            
-            const slider = document.getElementById('balance-slider'); 
-            if(slider) {
-                slider.max = userBalance;
-                if (sliderBalance > userBalance) { sliderBalance = userBalance; slider.value = userBalance; }
-                document.getElementById('slider-val-display').innerText = sliderBalance.toLocaleString('en-US') + ' ⭐';
-            }
-        }
-
-        function switchTab(tabId, element) {
-            playSound('tab');
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById('tab-' + tabId).classList.add('active');
-            if (element) element.classList.add('active');
-            
-            document.getElementById('page-title').innerText = element ? element.innerText.trim() : 'Апгрейд';
-        }
-
-        function switchWalletTab(tabId, element) {
-            playSound('tab');
-            document.querySelectorAll('.wallet-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.wallet-content').forEach(c => c.classList.remove('active'));
-            if(element) element.classList.add('active');
-            document.getElementById('wallet-' + tabId).classList.add('active');
-        }
-
-        function switchMobileTab(tabId, element) {
-            playSound('tab');
-            document.querySelectorAll('.mobile-tab').forEach(t => t.classList.remove('active'));
-            if(element) element.classList.add('active');
-            // Тут логіка перемикання каталогу (Мої, Магазин, Бажані)
-        }
-
-        // === РЕНДЕР АПГРЕЙДЕРА ===
-        function renderInventory() {
-            const grid = document.getElementById('inventory-grid'); 
-            if(!grid) return;
-            const countEl = document.getElementById('inv-count');
-            grid.innerHTML = '';
-            if(countEl) countEl.innerText = `${myInventory.length} / 30`;
-            
-            myInventory.forEach(item => {
-                const selectedItemData = selectedMyItems.find(i => i.id === item.id); 
-                const isSelected = !!selectedItemData;
-                const card = document.createElement('div'); 
-                card.className = `inv-card ${isSelected ? 'selected' : ''}`;
-                card.innerHTML = `
-                    <div class="count-badge">x${item.count}</div>
-                    <img src="${item.img}" class="inv-img" onerror="this.src='https://via.placeholder.com/50?text=NFT'">
-                    <div class="inv-name">${item.name}</div>
-                    <div class="inv-price">${item.price.toLocaleString('en-US', {maximumFractionDigits: 2})} ⭐</div>
-                `;
-                card.onclick = () => handleInventoryClick(item); 
-                grid.appendChild(card);
-            });
-        }
-
-        function handleInventoryClick(item) {
-            const existingIndex = selectedMyItems.findIndex(i => i.id === item.id);
-            if (existingIndex > -1) { 
-                playSound('select'); selectedMyItems.splice(existingIndex, 1); 
-                if (selectedMyItems.length === 0) { sliderBalance = 0; document.getElementById('balance-slider').value = 0; } 
-                updateUI(); 
-            } else { 
-                playSound('select'); 
-                selectedMyItems.push({ ...item, selectedQty: 1 }); 
-                updateUI(); 
-            }
-        }
-
-        function renderCatalog(totalValue) {
-            const grid = document.getElementById('catalog-grid'); 
-            if(!grid) return;
-            grid.innerHTML = ''; 
-            const sortedGifts = [...allGifts].filter(item => item.price >= totalValue).sort((a, b) => a.price - b.price);
-            sortedGifts.forEach(item => {
-                const card = document.createElement('div'); 
-                card.className = `catalog-card ${selectedTargetItem && selectedTargetItem.id === item.id ? 'selected' : ''}`;
-                card.innerHTML = `
-                    <img src="${item.img}" style="width: 40px; height: 40px; object-fit: contain;">
-                    <div style="font-size: 10px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: white;">${item.name}</div>
-                    <div style="font-size: 10px; color: var(--yellow); font-weight: bold; margin-top: 2px;">${item.price.toLocaleString('en-US', {maximumFractionDigits: 2})} ⭐</div>
-                `;
-                card.onclick = () => { playSound('click'); selectedTargetItem = item; updateUI(); }; 
-                grid.appendChild(card);
-            });
-        }
-
-        function updateUI() {
-            updateTopBalance(); 
-            const itemsValue = selectedMyItems.reduce((sum, i) => sum + (i.price * i.selectedQty), 0); 
-            const totalValue = itemsValue + sliderBalance;
-            
-            renderInventory(); 
-            renderCatalog(totalValue); 
-            
-            const sliderSection = document.getElementById('balance-section'); 
-            const sliderInput = document.getElementById('balance-slider');
-            if (selectedMyItems.length === 0) { 
-                if(sliderSection) sliderSection.classList.add('disabled'); 
-                if(sliderInput) sliderInput.disabled = true; 
-            } else { 
-                if(sliderSection) sliderSection.classList.remove('disabled'); 
-                if(sliderInput) sliderInput.disabled = false; 
-            }
-            
-            const chanceText = document.getElementById('modal-chance-text'); 
-            const arc = document.getElementById('spin-arc'); 
-            const arrow = document.getElementById('spin-arrow'); 
-            const upgradeBtn = document.getElementById('upgrade-btn');
-            
-            if(arrow) { arrow.style.transition = 'none'; arrow.style.transform = 'rotate(0deg)'; }
-            if (selectedTargetItem && totalValue > selectedTargetItem.price) selectedTargetItem = null;
-            
-            if (selectedMyItems.length > 0 && totalValue > 0 && selectedTargetItem) { 
-                let chance = (totalValue / selectedTargetItem.price) * 100; 
-                if (chance >= 100) chance = 99; 
-                if (chance < 1) chance = 1; 
-                if(chanceText) chanceText.innerText = Math.round(chance) + '%'; 
-                if(arc) arc.style.setProperty('--chance-percent', chance + '%'); 
-                if(upgradeBtn) upgradeBtn.disabled = false; 
-            } else { 
-                if(chanceText) chanceText.innerText = '0%'; 
-                if(arc) arc.style.setProperty('--chance-percent', '0%'); 
-                if(upgradeBtn) upgradeBtn.disabled = true; 
-            }
-        }
-
-        function setMultiplier(mult, btnElement) {
-            playSound('click'); 
-            if (selectedMyItems.length === 0) { alert("Спочатку виберіть предмети!"); return; }
-            document.querySelectorAll('.m-btn').forEach(b => b.classList.remove('active')); 
-            if (btnElement) btnElement.classList.add('active');
-            const itemsValue = selectedMyItems.reduce((sum, i) => sum + (i.price * i.selectedQty), 0); 
-            const targetPrice = Math.round((itemsValue + sliderBalance) * mult);
-            let closestItem = allGifts.find(i => i.price >= targetPrice) || allGifts[allGifts.length-1]; 
-            selectedTargetItem = closestItem; 
-            updateUI();
-        }
-
-        const bs = document.getElementById('balance-slider');
-        if(bs) {
-            bs.addEventListener('input', function(e) { 
-                if (selectedMyItems.length === 0) { e.target.value = 0; sliderBalance = 0; return; } 
-                sliderBalance = parseInt(e.target.value); 
-                document.getElementById('slider-val-display').innerText = sliderBalance.toLocaleString('en-US') + ' ⭐'; 
-                updateUI(); 
-            });
-        }
-
-        function startUpgrade() {
-            if (selectedMyItems.length === 0) return; 
-            const itemsValue = selectedMyItems.reduce((sum, i) => sum + (i.price * i.selectedQty), 0); 
-            const totalValue = itemsValue + sliderBalance; 
-            if (totalValue === 0 || !selectedTargetItem) return;
-
-            playSound('spin'); 
-            const btn = document.getElementById('upgrade-btn'); 
-            const arrow = document.getElementById('spin-arrow'); 
-            if(btn) btn.disabled = true;
-            
-            let chance = (totalValue / selectedTargetItem.price) * 100; 
-            if (chance >= 100) chance = 99; 
-            const halfWidth = chance * 1.8; 
-            const roll = Math.random() * 100; 
-            const isWin = roll <= chance;
-            let targetAngle = isWin ? (180 - halfWidth) + (Math.random() * (halfWidth * 2)) : (180 + halfWidth) + (Math.random() * (360 - (halfWidth * 2))); 
-            const totalRotation = (360 * 5) + targetAngle;
-            const animTime = isTurboMode ? 1 : 3;
-
-            if(arrow) {
-                arrow.style.transition = `transform ${animTime}s cubic-bezier(0.1, 0.8, 0.2, 1)`; 
-                arrow.style.transform = `rotate(${totalRotation}deg)`; 
-            }
-            const wonItem = selectedTargetItem;
-
-            setTimeout(() => {
-                if (sliderBalance > 0) { userBalance -= sliderBalance; sliderBalance = 0; document.getElementById('balance-slider').value = 0; }
-                selectedMyItems.forEach(selItem => { 
-                    const invItem = myInventory.find(i => i.id === selItem.id); 
-                    if (invItem) { 
-                        invItem.count -= selItem.selectedQty; 
-                        if (invItem.count <= 0) myInventory = myInventory.filter(i => i.id !== invItem.id); 
-                    } 
-                });
-                
-                if (isWin) { 
-                    playSound('win'); 
-                    let wonInvItem = myInventory.find(i => i.id === wonItem.id); 
-                    if(wonInvItem) wonInvItem.count += 1; else myInventory.push({ ...wonItem, count: 1 }); 
-                    showResultModal(true, wonItem); 
-                } else { 
-                    playSound('lose'); showResultModal(false, null); 
-                }
-                
-                selectedMyItems = []; 
-                selectedTargetItem = null; 
-                document.querySelectorAll('.m-btn').forEach(b => b.classList.remove('active'));
-                saveState(); 
-                updateUI(); 
-                if(btn) btn.disabled = false;
-            }, (animTime * 1000));
-        }
-
-        function showResultModal(isWin, item) {
-            const overlay = document.getElementById('result-overlay'); 
-            const title = document.getElementById('result-title-text'); 
-            const img = document.getElementById('result-image'); 
-            const name = document.getElementById('result-nft-name');
-            
-            if (isWin) { 
-                title.innerText = 'Вітаю ви перемогли!'; title.style.color = 'var(--green)';
-                img.src = item.img; name.innerText = item.name; 
-            } else { 
-                title.innerText = 'На жаль, ви програли'; title.style.color = 'var(--red)';
-                img.src = 'https://via.placeholder.com/80/1c1f26/ff3333?text=X'; name.innerText = 'Предмети згоріли'; 
-            }
-            overlay.classList.add('active');
-        }
-        function closeResult() { playSound('click'); document.getElementById('result-overlay').classList.remove('active'); }
-
-        function updateStarsAmount(val) {
-            starsAmount = parseInt(val);
-            document.getElementById('selected-stars-amount').innerText = starsAmount;
-            document.getElementById('bonus-stars').innerText = Math.floor(starsAmount * 1.1);
-            document.getElementById('stars-slider').value = starsAmount;
-        }
-        function setStarsAmount(val) {
-            playSound('click');
-            updateStarsAmount(val);
-            document.querySelectorAll('.quick-btn').forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-        }
-
-        function initiateTopup() {
-            playSound('click');
-            document.getElementById('topup-loading-overlay').classList.add('active');
-            setTimeout(() => {
-                tg.sendData(JSON.stringify({ action: 'topup_stars', amount: starsAmount }));
-            }, 1500);
-        }
-
-        function renderGames() {
-            const grid = document.getElementById('games-grid'); if(!grid) return; grid.innerHTML = '';
-            gameItems.forEach((g) => {
-                const card = document.createElement('div'); card.className = 'game-card';
-                card.innerHTML = `<div class="game-img-box"><img src="${g.img}" class="game-img"></div><div class="game-info"><div class="game-name">${g.name}</div><div class="game-players">${g.players} грають</div></div>`;
-                card.onclick = () => { playSound('click'); alert(`Гра "${g.name}" в розробці!`); };
-                grid.appendChild(card);
-            });
-        }
-
-        function renderCases() {
-            const grid = document.getElementById('cases-grid'); if(!grid) return; grid.innerHTML = '';
-            caseItems.forEach((c) => {
-                const card = document.createElement('div'); card.className = 'case-card';
-                card.innerHTML = `<img src="${c.img}" class="case-img"><div class="case-name">${c.name}</div><div class="case-price">⭐ ${c.price.toLocaleString('en-US')}</div>`;
-                card.onclick = () => { playSound('click'); alert("Відкриття кейсів в розробці!"); };
-                grid.appendChild(card);
-            });
-        }
-
-        function renderProfile() {
-            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                document.getElementById('profile-username').innerText = '@' + (tg.initDataUnsafe.user.username || tg.initDataUnsafe.user.first_name);
-                document.getElementById('profile-id').innerText = 'ID: ' + tg.initDataUnsafe.user.id;
-                if(tg.initDataUnsafe.user.photo_url) document.getElementById('profile-avatar').src = tg.initDataUnsafe.user.photo_url;
-            }
-            const grid = document.getElementById('profile-grid'); if(!grid) return;
-            grid.innerHTML = '';
-            if (myInventory.length === 0) {
-                document.getElementById('profile-empty-msg').style.display = 'block';
-            } else {
-                document.getElementById('profile-empty-msg').style.display = 'none';
-                myInventory.forEach(item => {
-                    const card = document.createElement('div'); card.className = 'inv-card';
-                    card.innerHTML = `<div class="count-badge">x${item.count}</div><img src="${item.img}" class="inv-img"><div class="inv-name">${item.name}</div><div class="inv-price">${item.price} ⭐</div>`;
-                    grid.appendChild(card);
-                });
-            }
-        }
-
-        loadState(); 
-        renderGames(); 
-        renderCases(); 
-        updateUI(); 
-        renderProfile();
-    </script>
-</body>
-</html>
+if name == "main":
+    asyncio.run(main())
