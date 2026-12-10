@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     .top-bar {
       position: sticky;
       top: 0;
@@ -60,7 +59,6 @@
       font-size: 16px;
       padding: 5px 11px;
       border-radius: 12px;
-      letter-spacing: -0.3px;
     }
 
     .delivery-pill {
@@ -70,9 +68,6 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--blue);
-      display: flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .profile-btn {
@@ -101,7 +96,6 @@
       font-size: 11px;
     }
 
-    /* Search */
     .search-wrap {
       padding: 10px 16px;
       background: var(--card);
@@ -118,25 +112,9 @@
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--blue);
-      background: #fff;
-    }
+    .screen { display: none; }
+    .screen.active { display: block; }
 
-    /* Screens */
-    .screen {
-      display: none;
-      animation: fadeIn 0.18s ease;
-    }
-    .screen.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Banners */
     .promo-banner {
       margin: 12px 16px;
       border-radius: var(--radius);
@@ -146,8 +124,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
     }
 
     .promo-tag {
@@ -171,10 +147,8 @@
       font-size: 18px;
       padding: 8px 12px;
       border-radius: 12px;
-      flex-shrink: 0;
     }
 
-    /* Section Card */
     .section-box {
       background: var(--card);
       border-radius: 22px;
@@ -211,18 +185,9 @@
       text-transform: uppercase;
     }
 
-    .section-title {
-      font-size: 19px;
-      font-weight: 800;
-    }
+    .section-title { font-size: 19px; font-weight: 800; }
+    .section-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .section-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Product Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -247,7 +212,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: none;
       display: flex;
       align-items: center;
@@ -255,23 +220,32 @@
       cursor: pointer;
       z-index: 2;
       font-size: 16px;
-      color: #d32f2f;
     }
 
     .prod-img-box {
       width: 100%;
-      height: 115px;
+      height: 124px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 8px;
       position: relative;
+      background: #fafafa;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .prod-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
     }
 
     .add-btn {
       position: absolute;
-      bottom: 2px;
-      right: 2px;
+      bottom: 6px;
+      right: 6px;
       width: 34px;
       height: 34px;
       border-radius: 11px;
@@ -284,13 +258,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
     .qty-pill {
       position: absolute;
-      bottom: 2px;
-      right: 2px;
+      bottom: 6px;
+      right: 6px;
       height: 34px;
       border-radius: 11px;
       background: var(--blue);
@@ -335,39 +309,10 @@
       border-radius: 5px;
     }
 
-    .cur-price {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .cur-price { font-size: 18px; font-weight: 800; }
+    .prod-weight { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .prod-name { font-size: 13px; line-height: 1.3; margin-top: 4px; font-weight: 500; }
 
-    .prod-weight {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .prod-name {
-      font-size: 13px;
-      line-height: 1.3;
-      color: var(--text);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    /* Special Offers Banner */
-    .offer-card {
-      background: #fff;
-      border: 2px solid #00a859;
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    /* Cart Screen */
     .empty-state {
       text-align: center;
       padding: 36px 20px 20px;
@@ -375,18 +320,8 @@
       border-radius: 0 0 24px 24px;
     }
 
-    .empty-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 14px 0 8px;
-    }
-
-    .empty-sub {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 20px;
-    }
+    .empty-title { font-size: 20px; font-weight: 800; margin: 14px 0 8px; }
+    .empty-sub { font-size: 14px; color: var(--muted); line-height: 1.4; margin-bottom: 20px; }
 
     .primary-btn {
       width: 100%;
@@ -412,18 +347,8 @@
       gap: 10px;
     }
 
-    .alert-box h4 {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: #1e3a8a;
-    }
-
-    .alert-box p {
-      font-size: 12px;
-      color: #1e40af;
-      line-height: 1.35;
-    }
+    .alert-box h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; color: #1e3a8a; }
+    .alert-box p { font-size: 12px; color: #1e40af; line-height: 1.35; }
 
     .cart-item {
       background: #fff;
@@ -436,20 +361,18 @@
       gap: 12px;
     }
 
-    .cart-item-info {
-      flex: 1;
+    .cart-item-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fafafa;
+      padding: 4px;
     }
 
-    .cart-item-title {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .cart-item-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-size: 14px; font-weight: 600; }
+    .cart-item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .cart-counter {
       display: flex;
@@ -477,13 +400,7 @@
       border-radius: 18px;
     }
 
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 14px;
-    }
-
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
     .summary-total {
       display: flex;
       justify-content: space-between;
@@ -494,20 +411,8 @@
       margin-bottom: 14px;
     }
 
-    /* Profile / Cabinet */
-    .cabinet-header {
-      background: #fff;
-      padding: 16px;
-      border-radius: 0 0 22px 22px;
-    }
-
-    .user-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
+    .cabinet-header { background: #fff; padding: 16px; border-radius: 0 0 22px 22px; }
+    .user-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .avatar-circle {
       width: 54px;
       height: 54px;
@@ -533,19 +438,8 @@
       align-items: center;
     }
 
-    .menu-group {
-      background: #fff;
-      border-radius: 18px;
-      margin: 12px 16px;
-      padding: 6px 16px;
-    }
-
-    .menu-group-title {
-      font-size: 16px;
-      font-weight: 800;
-      padding: 12px 0 6px;
-    }
-
+    .menu-group { background: #fff; border-radius: 18px; margin: 12px 16px; padding: 6px 16px; }
+    .menu-group-title { font-size: 16px; font-weight: 800; padding: 12px 0 6px; }
     .menu-item {
       display: flex;
       align-items: center;
@@ -556,12 +450,8 @@
       font-weight: 500;
       cursor: pointer;
     }
+    .menu-item:last-child { border-bottom: none; }
 
-    .menu-item:last-child {
-      border-bottom: none;
-    }
-
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -590,14 +480,8 @@
       flex: 1;
     }
 
-    .nav-btn.active {
-      color: var(--blue);
-    }
-
-    .nav-icon {
-      font-size: 20px;
-      line-height: 1;
-    }
+    .nav-btn.active { color: var(--blue); }
+    .nav-icon { font-size: 20px; line-height: 1; }
 
     .cart-badge {
       position: absolute;
@@ -612,7 +496,6 @@
       display: none;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 66px;
@@ -632,7 +515,6 @@
     }
     .toast.show { opacity: 1; }
 
-    /* Orders list */
     .order-card {
       background: #fff;
       border-radius: 16px;
@@ -644,7 +526,6 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="top-bar">
     <div class="top-bar-left">
       <div class="logo-badge">Сільпо</div>
@@ -658,10 +539,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- SCREEN 1: ГОЛОВНА -->
   <main id="screen-home" class="screen active">
     <div class="search-wrap">
-      <input type="text" class="search-input" id="searchInput" placeholder="🔍 Пошук у Сільпо (круасани, сухарики, желейка...)" oninput="renderProducts()" />
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 Пошук у Сільпо..." oninput="renderProducts()" />
     </div>
 
     <div class="promo-banner">
@@ -672,7 +552,6 @@
       <div class="promo-badge">до 40%</div>
     </div>
 
-    <!-- Цінотижики -->
     <section class="section-box">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -686,20 +565,6 @@
       <div class="products-grid" id="grid-promo"></div>
     </section>
 
-    <!-- Мої пропозиції -->
-    <section class="section-box">
-      <div class="section-title">Мої пропозиції</div>
-      <div class="section-sub">Спеціальна вигода для вас</div>
-      <div class="offer-card" onclick="showToast('Пропозицію активовано!')">
-        <div>
-          <div style="font-weight:800; font-size:15px;">Безкоштовна доставка</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:3px;">На перше замовлення снеків та солодощів</div>
-        </div>
-        <div style="background:#00a859; color:#fff; padding:6px 10px; border-radius:10px; font-size:12px; font-weight:700;">Діє 31 день</div>
-      </div>
-    </section>
-
-    <!-- Рекомендовані товари -->
     <section class="section-box">
       <div class="section-header">
         <div>
@@ -711,7 +576,6 @@
     </section>
   </main>
 
-  <!-- SCREEN 2: ДОСТАВКА -->
   <main id="screen-delivery" class="screen">
     <div class="promo-banner" style="background: linear-gradient(125deg, #6c2bd9, #9333ea);">
       <div>
@@ -726,17 +590,8 @@
     </section>
   </main>
 
-  <!-- SCREEN 3: КОШИК -->
   <main id="screen-cart" class="screen">
     <div id="cart-empty" class="empty-state">
-      <svg width="140" height="120" viewBox="0 0 140 120">
-        <path d="M25 40 Q25 15 42 15 Q50 15 50 38 L90 38 Q90 15 98 15 Q115 15 115 40 L110 95 Q108 108 92 108 L48 108 Q32 108 30 95 Z" fill="#fff" stroke="#1b1d21" stroke-width="3.5"/>
-        <ellipse cx="70" cy="65" rx="32" ry="20" fill="#60a5fa" stroke="#1b1d21" stroke-width="3"/>
-        <polygon points="48,50 56,36 64,48" fill="#60a5fa" stroke="#1b1d21" stroke-width="3"/>
-        <polygon points="76,48 84,36 92,50" fill="#60a5fa" stroke="#1b1d21" stroke-width="3"/>
-        <rect x="46" y="84" width="48" height="16" rx="8" fill="#ff6b00"/>
-        <text x="70" y="95" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">Сільпо</text>
-      </svg>
       <div class="empty-title">Йой, тут поки порожньо</div>
       <div class="empty-sub">Продукти самі себе привезуть, але самі себе не виберуть 🧡</div>
       <button class="primary-btn" onclick="switchTab('home')">Розпочати покупки</button>
@@ -772,26 +627,17 @@
     </div>
   </main>
 
-  <!-- SCREEN 4: МОЇ ПОКУПКИ -->
   <main id="screen-orders" class="screen">
     <div style="background:#fff; padding:16px; border-radius:0 0 22px 22px;">
       <div class="section-title" style="margin-bottom:12px;">Історія покупок</div>
-      <div style="display:flex; gap:10px;">
-        <div style="flex:1; border:1.5px solid var(--blue); color:var(--blue); border-radius:20px; padding:8px; text-align:center; font-weight:700; font-size:13px;">🧾 Чеки</div>
-        <div style="flex:1; border:1px solid var(--border); color:var(--muted); border-radius:20px; padding:8px; text-align:center; font-weight:600; font-size:13px;">🛒 Замовлення</div>
-      </div>
     </div>
-
     <div id="orders-empty" style="text-align:center; padding:40px 20px;">
-      <div style="width:120px; height:120px; margin:0 auto 14px; background:#fef9c3; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:54px;">📦</div>
       <div style="font-size:16px; font-weight:700;">Йой, тут поки жодної покупочки!</div>
       <div style="font-size:14px; color:var(--muted); margin-top:4px;">Нумо виправляти ситуацію 🩷</div>
     </div>
-
     <div id="orders-list"></div>
   </main>
 
-  <!-- SCREEN 5: МІЙ КАБІНЕТ -->
   <main id="screen-cabinet" class="screen">
     <div class="cabinet-header">
       <div class="user-row">
@@ -848,7 +694,6 @@
     </div>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
       <span class="nav-icon">🏠</span>
@@ -885,7 +730,7 @@
       }
     }
 
-    // Твої 6 продуктів з фото та цінами
+    // Використовуються саме твої обрізані фото з папки assets/
     const PRODUCTS = [
       {
         id: 'croissant-choco',
@@ -895,15 +740,7 @@
         oldPrice: 19,
         discount: '-21%',
         promo: true,
-        svg: `<svg width="95" height="85" viewBox="0 0 120 90">
-          <rect x="8" y="16" width="104" height="58" rx="8" fill="#e8dcc8" stroke="#c7b599" stroke-width="2"/>
-          <path d="M8 16 H52 L46 36 H8 Z" fill="#e91e63"/>
-          <text x="14" y="29" font-size="9" font-weight="bold" fill="#fff">Prestige</text>
-          <text x="16" y="49" font-size="13" font-weight="900" fill="#4e2a1e">croissant</text>
-          <text x="16" y="60" font-size="6.5" font-weight="bold" fill="#6d4c41">CHOCOLATE</text>
-          <ellipse cx="86" cy="54" rx="18" ry="11" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
-          <circle cx="88" cy="55" r="5" fill="#3e1f14"/>
-        </svg>`
+        img: 'assets/croissant-choco.jpg'
       },
       {
         id: 'croissant-berry',
@@ -913,32 +750,17 @@
         oldPrice: 19,
         discount: '-21%',
         promo: true,
-        svg: `<svg width="95" height="85" viewBox="0 0 120 90">
-          <rect x="8" y="16" width="104" height="58" rx="8" fill="#f8bbd0" stroke="#f48fb1" stroke-width="2"/>
-          <path d="M8 16 H52 L46 36 H8 Z" fill="#d81b60"/>
-          <text x="14" y="29" font-size="9" font-weight="bold" fill="#fff">Prestige</text>
-          <text x="16" y="49" font-size="13" font-weight="900" fill="#880e4f">croissant</text>
-          <text x="16" y="60" font-size="6.5" font-weight="bold" fill="#ad1457">APPLE-STRAWBERRY</text>
-          <ellipse cx="86" cy="54" rx="18" ry="11" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
-          <circle cx="88" cy="55" r="5" fill="#e11d48"/>
-        </svg>`
+        img: 'assets/croissant-berry.jpg'
       },
       {
         id: 'jelly-belt',
-        name: 'Желейна стрічка Fini Belts «Малина та ожина»',
-        weight: '1 шт (довга)',
+        name: 'Желейна стрічка Belts',
+        weight: '1 шт',
         price: 10,
         oldPrice: 14,
         discount: '-28%',
         promo: true,
-        svg: `<svg width="95" height="85" viewBox="0 0 120 90">
-          <g transform="rotate(-32 60 45)">
-            <rect x="10" y="34" width="100" height="22" rx="6" fill="#7e22ce" stroke="#581c87" stroke-width="2"/>
-            <rect x="16" y="38" width="88" height="14" rx="3" fill="#a855f7"/>
-            <rect x="40" y="36" width="38" height="18" rx="4" fill="#fff"/>
-            <text x="59" y="48" font-size="10" font-weight="900" fill="#6b21a8" text-anchor="middle">Belts</text>
-          </g>
-        </svg>`
+        img: 'assets/jelly.jpg'
       },
       {
         id: 'khrustyshka-big',
@@ -948,18 +770,7 @@
         oldPrice: 52,
         discount: '-23%',
         promo: true,
-        svg: `<svg width="95" height="85" viewBox="0 0 120 90">
-          <rect x="22" y="8" width="76" height="74" rx="10" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
-          <rect x="34" y="16" width="52" height="16" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
-          <text x="60" y="27" font-size="7.5" font-weight="900" fill="#fff" text-anchor="middle">ХРУСТИШКА</text>
-          <polygon points="32,54 54,38 54,54" fill="#fde047"/>
-          <text x="74" y="49" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">Сир</text>
-          <rect x="28" y="58" width="64" height="18" rx="5" fill="#fef3c7"/>
-          <circle cx="42" cy="67" r="5" fill="#fb923c"/>
-          <circle cx="56" cy="67" r="5" fill="#f97316"/>
-          <circle cx="70" cy="67" r="5" fill="#fb923c"/>
-          <circle cx="82" cy="67" r="5" fill="#f97316"/>
-        </svg>`
+        img: 'assets/khrustyshka.jpg'
       },
       {
         id: 'doskhochu-chips',
@@ -969,32 +780,17 @@
         oldPrice: null,
         discount: null,
         promo: false,
-        svg: `<svg width="95" height="85" viewBox="0 0 120 90">
-          <rect x="26" y="8" width="68" height="74" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <rect x="32" y="20" width="56" height="48" rx="6" fill="#fff" stroke="#991b1b" stroke-width="1.5"/>
-          <ellipse cx="52" cy="24" rx="16" ry="7" fill="#15803d"/>
-          <text x="52" y="26.5" font-size="6.5" font-weight="bold" fill="#fff" text-anchor="middle">Досхочу</text>
-          <text x="66" y="38" font-size="10" font-weight="900" fill="#b91c1c" text-anchor="middle">ЧИПСИ</text>
-          <rect x="44" y="42" width="42" height="10" rx="3" fill="#b91c1c"/>
-          <text x="65" y="49" font-size="6.5" font-weight="bold" fill="#fff" text-anchor="middle">З БЕКОНОМ</text>
-        </svg>`
+        img: 'assets/chips.jpg'
       },
       {
         id: 'sugar-stick',
-        name: 'Цукор білий у стіку «Своя Лінія» (1 пакетик)',
-        weight: '5 г',
+        name: 'Цукор «Своя Лінія» (1 стік)',
+        weight: '1 пакетик',
         price: 2,
         oldPrice: null,
         discount: null,
         promo: false,
-        svg: `<svg width="95" height="85" viewBox="0 0 120 90">
-          <g transform="rotate(-12 60 45)">
-            <rect x="12" y="33" width="96" height="24" rx="3" fill="#3730a3" stroke="#1e1b4b" stroke-width="1.5"/>
-            <rect x="92" y="33" width="16" height="24" fill="#fff"/>
-            <text x="36" y="47" font-size="7" font-style="italic" font-weight="bold" fill="#fff" text-anchor="middle">Своя Лінія</text>
-            <text x="72" y="48" font-size="9" font-weight="900" fill="#93c5fd" text-anchor="middle">SUGAR</text>
-          </g>
-        </svg>`
+        img: 'assets/sugar.jpg'
       }
     ];
 
@@ -1024,7 +820,7 @@
         <div class="product-card">
           <button class="fav-btn" onclick="toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
           <div class="prod-img-box">
-            ${p.svg}
+            <img class="prod-photo" src="${p.img}" alt="${p.name}" />
             ${qty === 0
               ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">+</button>`
               : `<div class="qty-pill">
@@ -1060,11 +856,8 @@
 
     function changeQty(id, delta) {
       const next = (cart[id] || 0) + delta;
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
       saveState();
       renderProducts();
       renderCart();
@@ -1135,6 +928,7 @@
         totalPrice += p.price * qty;
         html += `
           <div class="cart-item">
+            <img class="cart-item-thumb" src="${p.img}" alt="${p.name}" />
             <div class="cart-item-info">
               <div class="cart-item-title">${p.name}</div>
               <div class="cart-item-meta">${p.weight} • ${p.price} ₴ / шт</div>
@@ -1182,10 +976,7 @@
       renderOrders();
       updateBadges();
 
-      // Відправка даних у Telegram-бот (якщо відкрито всередині Telegram)
-      if (tg) {
-        tg.sendData(JSON.stringify(order));
-      }
+      if (tg) tg.sendData(JSON.stringify(order));
 
       showToast(`Замовлення #${order.id} оформлено!`);
       switchTab('orders');
