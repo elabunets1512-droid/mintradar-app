@@ -7,11 +7,16 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 
-# --- ТУТ ВПИШИ СВОЇ ДАНІ ---
-BOT_TOKEN = "ВСТАВ_СЮДИ_ТОКЕН_В_ЛАПКАХ" 
-ADMIN_ID = 123456789 
-# ---------------------------
+# ==========================================
+# 1. ТУТ ТІЛЬКИ ТОКЕН (ID ми зробимо через кнопку)
+# ==========================================
+BOT_TOKEN = "9099033897:AAG_mRs9_6bRtyZWEDnHqP6_VGf105AAyac"
+# ==========================================
 
+# Тут буде зберігатися ID адміна, коли ти натиснеш /admin
+ADMIN_ID = None 
+
+# 2. ТОВАРИ ТА ЦІНИ
 PRODUCTS = {
     "syr": {"name": "Палички «Хрустішка» (Сир)", "price": 40, "description": "Хрусткі кукурудзяні палички зі смаком сиру. 120 г.", "photo": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=500"},
     "bacon": {"name": "Снеки «Хрустішка» (Бекон)", "price": 25, "description": "Хрусткі снеки зі смаком бекону.", "photo": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?q=80&w=500"},
@@ -26,6 +31,14 @@ logging.basicConfig(level=logging.INFO)
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
+# 3. КОМАНДА ДЛЯ ТЕБЕ (Адміна)
+@dp.message(Command("admin"))
+async def set_admin(message: types.Message):
+    global ADMIN_ID
+    ADMIN_ID = message.from_user.id
+    await message.answer("✅ Ви успішно стали адміністратором цього бота! Тепер усі замовлення будуть приходити вам сюди.")
+
+# 4. МЕНЮ ТА КНОПКИ
 def main_menu():
     b = InlineKeyboardBuilder()
     b.row(InlineKeyboardButton(text="🛍 Каталог товарів", callback_data="catalog"))
@@ -68,6 +81,7 @@ def cart_menu():
     b.row(InlineKeyboardButton(text="⬅️ Назад", callback_data="back_to_main"))
     return b.as_markup()
 
+# 5. ЛОГІКА БОТА
 @dp.message(Command("start"))
 async def cmd_start(message: types.Message):
     await message.answer(f"Вітаю, {message.from_user.first_name}! 👋\nЛаскаво просимо до **«Єгор»**! 🛍", reply_markup=main_menu(), parse_mode="Markdown")
@@ -158,14 +172,20 @@ async def process_phone(message: types.Message, state: FSMContext):
         total += t
         txt += f"▪️ {it['name']} — {qty} шт. ({t}₴)\n"
     txt += f"\n💰 **Разом: {total} грн**"
-    try: await bot.send_message(ADMIN_ID, txt, parse_mode="Markdown")
-    except: pass
+    
+    # Відправляємо тобі, якщо ти натиснув /admin
+    if ADMIN_ID:
+        try: 
+            await bot.send_message(ADMIN_ID, txt, parse_mode="Markdown")
+        except: 
+            pass
+            
     await message.answer(f"✅ Дякуємо! Замовлення на {total} грн прийнято.", reply_markup=main_menu())
     user_carts[message.from_user.id] = {}
     await state.clear()
 
 async def main():
-    print("Бот запущений!")
+    print("Бот «Єгор» успішно запущений! 🚀")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
