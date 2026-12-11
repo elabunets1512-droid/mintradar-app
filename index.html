@@ -7,17 +7,17 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.92);
-      --card-solid: #ffffff;
-      --text: #121521;
-      --muted: #525b75;
-      --accent-1: #ff5e3a;
-      --accent-2: #ff2a85;
-      --accent-3: #6c3bff;
-      --accent-4: #00b894;
-      --border: rgba(255, 255, 255, 0.55);
-      --shadow: 0 14px 32px rgba(24, 16, 68, 0.16);
-      --radius: 22px;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1b1d21;
+      --muted: #727985;
+      --orange: #ff6b00;
+      --blue: #1a56db;
+      --purple: #6c2bd9;
+      --yellow: #ffdd00;
+      --green: #059669;
+      --border: #e6e9ef;
+      --radius: 20px;
     }
 
     * {
@@ -28,51 +28,12 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Насичений кольоровий фон, який привертає увагу */
     body {
-      min-height: 100vh;
+      background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 96px;
+      font-size: 15px;
+      padding-bottom: 94px;
       overflow-x: hidden;
-      background-color: #1c1438;
-      background-image:
-        radial-gradient(circle at 10% 12%, rgba(255, 94, 58, 0.65) 0%, transparent 38%),
-        radial-gradient(circle at 88% 16%, rgba(255, 42, 133, 0.58) 0%, transparent 40%),
-        radial-gradient(circle at 22% 58%, rgba(108, 59, 255, 0.62) 0%, transparent 45%),
-        radial-gradient(circle at 84% 72%, rgba(0, 210, 211, 0.45) 0%, transparent 42%),
-        linear-gradient(155deg, #24174e 0%, #3b1d6e 48%, #1d2b64 100%);
-      background-attachment: fixed;
-    }
-
-    /* Декоративні фонові кола */
-    .bg-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(48px);
-      opacity: 0.45;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .orb-1 {
-      width: 220px;
-      height: 220px;
-      background: #ff7b00;
-      top: 70px;
-      left: -60px;
-    }
-    .orb-2 {
-      width: 250px;
-      height: 250px;
-      background: #a855f7;
-      top: 260px;
-      right: -80px;
-    }
-    .orb-3 {
-      width: 240px;
-      height: 240px;
-      background: #06b6d4;
-      bottom: 90px;
-      left: 15%;
     }
 
     /* Header */
@@ -80,295 +41,323 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(24, 16, 56, 0.72);
-      backdrop-filter: blur(16px);
-      padding: 13px 16px;
+      background: var(--card);
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid var(--border);
     }
 
-    .brand-title {
-      font-size: 21px;
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 20px;
       font-weight: 900;
+      color: var(--text);
       letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #ffd166, #ff6b6b, #c77dff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
-    .user-chip {
+    .header-pill {
+      background: #f0f3f8;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .cabinet-pill-btn {
       display: flex;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #f5f0ff;
+      color: var(--purple);
+      border: 1px solid rgba(108, 43, 217, 0.14);
       padding: 7px 13px;
       border-radius: 20px;
-      font-weight: 700;
-      font-size: 12.5px;
+      font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
 
-    .user-dot {
+    .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34d399;
+      background: var(--green);
     }
 
     /* Search */
     .search-wrap {
-      position: relative;
-      z-index: 2;
-      padding: 12px 14px 6px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
     }
 
     .search-input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      border-radius: 16px;
+      background: var(--bg);
+      border: 1.5px solid transparent;
+      border-radius: 15px;
       padding: 12px 15px;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text);
       outline: none;
-      box-shadow: var(--shadow);
     }
 
     .search-input:focus {
-      border-color: #ffd166;
-      background: #ffffff;
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    /* Screens */
+    .screen { display: none; }
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Banner */
-    .showcase-banner {
-      position: relative;
-      z-index: 2;
-      margin: 10px 14px 14px;
-      padding: 18px;
+    .promo-banner {
+      margin: 14px 16px;
       border-radius: var(--radius);
-      background: linear-gradient(120deg, rgba(255, 107, 53, 0.92), rgba(247, 37, 133, 0.9), rgba(114, 9, 183, 0.92));
+      background: linear-gradient(125deg, #101d6b 0%, #1d35a8 65%, #3755e0 100%);
       color: #fff;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .banner-heading {
-      font-size: 18px;
-      font-weight: 900;
-      line-height: 1.2;
+    .promo-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+      font-weight: 700;
     }
 
-    .banner-pill {
-      background: #ffd166;
-      color: #121521;
+    .promo-title {
+      font-size: 20px;
       font-weight: 900;
-      font-size: 13px;
-      padding: 8px 12px;
+      line-height: 1.15;
+    }
+
+    .promo-badge {
+      background: #fff;
+      color: #101d6b;
+      font-weight: 900;
+      font-size: 18px;
+      padding: 10px 14px;
       border-radius: 14px;
       flex-shrink: 0;
     }
 
-    /* Grid & Identical Cards */
+    /* Section Card */
+    .section-box {
+      background: var(--card);
+      border-radius: 22px;
+      margin: 12px 12px;
+      padding: 18px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cinotyzhik-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: #1b1d21;
+      font-size: 8.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.05;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .section-title { font-size: 20px; font-weight: 800; }
+    .section-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Product Grid */
     .products-grid {
-      position: relative;
-      z-index: 2;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 0 14px;
+      gap: 13px;
     }
 
     .product-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 11px;
+      border-radius: 18px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease;
-    }
-
-    .product-card:active {
-      transform: scale(0.98);
     }
 
     .fav-btn {
       position: absolute;
       top: 9px;
       right: 9px;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(18, 21, 33, 0.08);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 3;
-      font-size: 15px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2;
+      font-size: 16px;
     }
 
-    /* Однакові рамки для всіх карток */
-    .card-visual {
+    .prod-img-box {
       width: 100%;
-      height: 124px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #f8f5ff 0%, #fff4eb 100%);
-      border: 1px solid rgba(108, 59, 255, 0.12);
+      height: 126px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
       position: relative;
-      overflow: hidden;
+      background: #f8f9fb;
+      border-radius: 14px;
     }
 
     .add-btn {
       position: absolute;
-      bottom: 7px;
-      right: 7px;
-      width: 34px;
-      height: 34px;
+      bottom: 6px;
+      right: 6px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #6c3bff, #ff2a85);
-      color: #fff;
-      font-size: 20px;
+      border: 1.5px solid var(--blue);
+      background: #fff;
+      color: var(--blue);
+      font-size: 22px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 3;
-      box-shadow: 0 5px 12px rgba(108, 59, 255, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .qty-pill {
       position: absolute;
-      bottom: 7px;
-      right: 7px;
-      height: 34px;
+      bottom: 6px;
+      right: 6px;
+      height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #6c3bff, #ff2a85);
+      background: var(--blue);
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 0 8px;
-      font-weight: 800;
-      font-size: 13.5px;
-      z-index: 3;
-      box-shadow: 0 5px 12px rgba(108, 59, 255, 0.35);
+      gap: 9px;
+      padding: 0 9px;
+      font-weight: 700;
+      font-size: 15px;
     }
 
     .qty-pill button {
       background: none;
       border: none;
       color: #fff;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       cursor: pointer;
-      padding: 0 2px;
+      padding: 0 3px;
     }
 
-    .prod-price {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--text);
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
     }
 
-    .prod-weight {
-      font-size: 11.5px;
+    .old-price {
+      font-size: 12.5px;
       color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
+      text-decoration: line-through;
     }
 
-    .prod-name {
-      font-size: 13px;
-      line-height: 1.32;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 5px;
+    .discount-tag {
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
-    /* Screens */
-    .screen {
-      display: none;
-      position: relative;
-      z-index: 2;
-    }
-    .screen.active {
-      display: block;
-      animation: fadeUp 0.2s ease;
-    }
+    .cur-price { font-size: 19px; font-weight: 900; color: var(--text); }
+    .prod-weight { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .prod-name { font-size: 13.5px; line-height: 1.35; margin-top: 5px; font-weight: 600; }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Glass Panels for Cart, Orders, Cabinet */
-    .glass-card {
+    /* Cart & Orders */
+    .empty-state {
+      text-align: center;
+      padding: 38px 20px;
       background: var(--card);
-      backdrop-filter: blur(14px);
+      margin: 14px 12px;
+      border-radius: 22px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin: 14px;
-      padding: 18px;
-      box-shadow: var(--shadow);
     }
 
-    .empty-title {
-      font-size: 19px;
-      font-weight: 900;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .empty-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 16px;
-    }
+    .empty-title { font-size: 21px; font-weight: 800; margin: 12px 0 8px; }
+    .empty-sub { font-size: 14.5px; color: var(--muted); line-height: 1.45; margin-bottom: 20px; }
 
     .primary-btn {
       width: 100%;
-      background: linear-gradient(135deg, #6c3bff, #ff2a85);
+      background: var(--blue);
       color: #fff;
       border: none;
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 800;
+      border-radius: 18px;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 42, 133, 0.3);
     }
 
     .secondary-btn {
       width: 100%;
-      background: rgba(18, 21, 33, 0.06);
+      background: var(--bg);
       color: var(--text);
-      border: 1px solid rgba(18, 21, 33, 0.1);
-      border-radius: 15px;
-      padding: 12px 16px;
-      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
@@ -376,159 +365,207 @@
 
     .cart-item {
       background: var(--card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px;
-      margin: 10px 14px;
+      padding: 13px;
+      margin: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow);
+      gap: 12px;
     }
 
-    .cart-mini-visual {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #f8f5ff, #fff4eb);
+    .cart-thumb {
+      width: 58px;
+      height: 54px;
+      border-radius: 12px;
+      background: #f8f9fb;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-size: 14.5px; font-weight: 700; }
+    .cart-item-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
     .cart-counter {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(108, 59, 255, 0.1);
-      padding: 6px 10px;
-      border-radius: 12px;
+      background: var(--bg);
+      padding: 7px 11px;
+      border-radius: 13px;
       font-weight: 800;
+      font-size: 15px;
     }
 
     .cart-counter button {
       border: none;
       background: none;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--accent-3);
+      color: var(--blue);
       cursor: pointer;
+    }
+
+    .checkout-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin: 14px 12px;
+      padding: 18px;
+      border-radius: 20px;
     }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
       margin-bottom: 10px;
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .summary-total {
       display: flex;
       justify-content: space-between;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       padding-top: 12px;
-      border-top: 1px solid rgba(18, 21, 33, 0.1);
-      margin-bottom: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    .input-group { margin-bottom: 12px; }
-
-    .input-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 5px;
+    /* Cabinet (стара структура + деталі) */
+    .cabinet-screen-title {
+      background: var(--card);
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 900;
+      border-bottom: 1px solid var(--border);
     }
 
-    .field-input {
-      width: 100%;
-      background: #fff;
-      border: 1.5px solid rgba(108, 59, 255, 0.2);
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 14px;
-      color: var(--text);
-      outline: none;
-    }
-
-    .field-input:focus {
-      border-color: var(--accent-3);
-    }
-
-    .profile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .cabinet-header {
+      background: var(--card);
+      padding: 18px 16px;
+      margin: 12px 12px 0;
+      border-radius: 22px;
+      border: 1px solid var(--border);
     }
 
     .user-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .avatar-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #6c3bff, #ff2a85);
-      color: #fff;
+    .avatar-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #f3e8ff;
+      color: var(--purple);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 900;
+      flex-shrink: 0;
     }
 
-    .status-badge {
-      font-size: 11px;
+    .cabinet-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .guest-banner {
+      background: #fef9c3;
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #422006;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .menu-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin: 12px;
+      padding: 8px 16px;
+    }
+
+    .menu-group-title {
+      font-size: 17px;
       font-weight: 800;
-      color: #065f46;
-      background: #a7f3d0;
-      padding: 5px 10px;
-      border-radius: 12px;
+      padding: 12px 0 6px;
     }
 
-    .menu-row {
+    .menu-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(18, 21, 33, 0.08);
-      font-size: 14px;
-      font-weight: 700;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .menu-row:last-child { border-bottom: none; }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .menu-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
 
     .order-card {
       background: var(--card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px;
-      margin: 10px 14px;
-      box-shadow: var(--shadow);
+      padding: 15px;
+      margin: 10px 12px;
     }
 
-    /* Bottom Nav */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(24, 16, 56, 0.84);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--card);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px 12px;
+      padding: 10px 6px 14px;
       z-index: 60;
     }
 
@@ -538,45 +575,42 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      color: rgba(255, 255, 255, 0.62);
-      font-size: 11px;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       position: relative;
       flex: 1;
     }
 
-    .nav-btn.active {
-      color: #ffd166;
-    }
-
-    .nav-icon { font-size: 20px; line-height: 1; }
+    .nav-btn.active { color: var(--blue); }
+    .nav-icon { font-size: 22px; line-height: 1; }
 
     .cart-badge {
       position: absolute;
       top: -4px;
       right: 22%;
-      background: #ff2a85;
+      background: #e11d48;
       color: #fff;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 10px;
       display: none;
     }
 
     .toast {
       position: fixed;
-      top: 66px;
+      top: 70px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(18, 21, 33, 0.94);
+      background: rgba(27, 29, 33, 0.94);
       color: #fff;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       z-index: 100;
       opacity: 0;
       pointer-events: none;
@@ -588,15 +622,14 @@
 </head>
 <body>
 
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
-
   <header class="top-bar">
-    <div class="brand-title">Єгор</div>
-    <button class="user-chip" onclick="switchTab('cabinet')">
-      <span class="user-dot"></span>
-      <span id="headerUserName">Увійти</span>
+    <div class="top-bar-left">
+      <div class="brand-logo">Єгор</div>
+      <div class="header-pill">Каталог</div>
+    </div>
+    <button class="cabinet-pill-btn" onclick="switchTab('cabinet')">
+      <span class="status-dot"></span>
+      <span id="headerCabinetLabel">Кабінет</span>
     </button>
   </header>
 
@@ -605,97 +638,172 @@
   <!-- ГОЛОВНА -->
   <main id="screen-home" class="screen active">
     <div class="search-wrap">
-      <input type="text" class="search-input" id="searchInput" placeholder="Пошук..." oninput="renderProducts()" />
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 Пошук товарів..." oninput="renderProducts()" />
     </div>
 
-    <div class="showcase-banner">
-      <div class="banner-heading">Каталог товарів Єгор</div>
-      <div class="banner-pill">6 позицій</div>
+    <div class="promo-banner">
+      <div>
+        <div class="promo-tag">Каталог товарів</div>
+        <div class="promo-title">СВЯТКОВІ<br>ЗНИЖКИ</div>
+      </div>
+      <div class="promo-badge">до 30%</div>
     </div>
 
-    <div class="products-grid" id="grid-products"></div>
+    <section class="section-box">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div class="cinotyzhik-badge">Ціно<br>тижики</div>
+          <div>
+            <div class="section-title">Цінотижики</div>
+            <div class="section-sub">Вигідні пропозиції тижня</div>
+          </div>
+        </div>
+      </div>
+      <div class="products-grid" id="grid-promo"></div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Рекомендовані товари</div>
+          <div class="section-sub">Усі доступні позиції</div>
+        </div>
+      </div>
+      <div class="products-grid" id="grid-all"></div>
+    </section>
   </main>
 
   <!-- КОШИК -->
   <main id="screen-cart" class="screen">
-    <div id="cart-empty" class="glass-card">
-      <div class="empty-title">Кошик порожній</div>
-      <div class="empty-sub">Додай товари з каталогу.</div>
-      <button class="primary-btn" onclick="switchTab('home')">До товарів</button>
+    <div id="cart-empty" class="empty-state">
+      <div style="font-size:48px;">🛒</div>
+      <div class="empty-title">Йой, тут поки порожньо</div>
+      <div class="empty-sub">Обери товари на головній — і вони з'являться у кошику.</div>
+      <button class="primary-btn" onclick="switchTab('home')">Розпочати покупки</button>
     </div>
 
     <div id="cart-filled" style="display:none;">
+      <div style="padding:16px 16px 4px; font-size:21px; font-weight:900;">Ваш кошик</div>
       <div id="cart-items-list"></div>
-      <div class="glass-card">
+
+      <div class="checkout-panel">
         <div class="summary-row">
-          <span style="color:var(--muted);">Кількість:</span>
+          <span style="color:var(--muted);">Товарів у кошику:</span>
           <span id="summary-count" style="font-weight:800;">0 шт</span>
         </div>
         <div class="summary-total">
-          <span>Сума:</span>
+          <span>До сплати:</span>
           <span id="summary-total">0 ₴</span>
         </div>
-        <button class="primary-btn" onclick="checkoutOrder()">Оформити</button>
-        <button class="secondary-btn" onclick="clearCart()">Очистити</button>
+        <button class="primary-btn" onclick="checkoutOrder()">Оформити замовлення</button>
+        <button class="secondary-btn" onclick="clearCart()">Очистити кошик</button>
       </div>
     </div>
   </main>
 
-  <!-- ПОКУПКИ -->
+  <!-- МОЇ ПОКУПКИ -->
   <main id="screen-orders" class="screen">
-    <div id="orders-empty" class="glass-card">
-      <div class="empty-title">Покупок ще немає</div>
-      <div class="empty-sub">Оформлені покупки з'являться тут.</div>
+    <div class="cabinet-screen-title">Історія покупок</div>
+    <div id="orders-empty" class="empty-state">
+      <div style="font-size:46px;">📦</div>
+      <div class="empty-title">Йой, тут поки жодної покупочки!</div>
+      <div class="empty-sub">Оформлені чеки з'являться тут одразу після покупки.</div>
     </div>
     <div id="orders-list"></div>
   </main>
 
-  <!-- КАБІНЕТ -->
+  <!-- МІЙ КАБІНЕТ (стара структура + деталі) -->
   <main id="screen-cabinet" class="screen">
-    <div id="auth-screen" class="glass-card">
-      <div style="font-size:18px; font-weight:900; margin-bottom:12px;">Авторизація</div>
-      <div class="input-group">
-        <label class="input-label" for="authName">Ім'я</label>
-        <input type="text" id="authName" class="field-input" placeholder="Введи ім'я" />
+    <div class="cabinet-screen-title">Мій кабінет</div>
+
+    <div class="cabinet-header">
+      <div class="user-row">
+        <div class="avatar-circle" id="cabAvatar">👤</div>
+        <div>
+          <div style="font-size:19px; font-weight:900;" id="cabName">Таємний Гість</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:2px;" id="cabSub">Акаунт Єгор • Активний</div>
+        </div>
       </div>
-      <div class="input-group">
-        <label class="input-label" for="authPhone">Телефон</label>
-        <input type="tel" id="authPhone" class="field-input" placeholder="+380..." />
+
+      <div class="cabinet-stats">
+        <div class="stat-tile">
+          <div class="stat-val" id="cabCartCount">0</div>
+          <div class="stat-lbl">У кошику</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="cabFavCount">0</div>
+          <div class="stat-lbl">У списку</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="cabOrdersCount">0</div>
+          <div class="stat-lbl">Покупок</div>
+        </div>
       </div>
-      <button class="primary-btn" onclick="loginUser()">Увійти</button>
+
+      <div class="guest-banner" onclick="renameCabinetUser()">
+        <span>Хм, а ми ще досі не знайомі. Ґо знайомитись!</span>
+        <span>›</span>
+      </div>
     </div>
 
-    <div id="profile-screen" style="display:none;">
-      <div class="glass-card">
-        <div class="profile-top">
-          <div class="user-row">
-            <div class="avatar-box" id="avatarLetter">Є</div>
-            <div>
-              <div style="font-size:18px; font-weight:900;" id="profileName">Користувач</div>
-              <div style="font-size:12.5px; color:var(--muted); margin-top:2px;" id="profileMeta">Профіль збережено</div>
-            </div>
-          </div>
-          <div class="status-badge">Активний</div>
+    <div class="menu-group">
+      <div class="menu-group-title">Корисності</div>
+      <div class="menu-item" onclick="showFavorites()">
+        <div>
+          <div>🤍 Список покупок</div>
+          <div class="menu-sub">Збережені товари з каталогу</div>
         </div>
+        <span>›</span>
       </div>
+      <div class="menu-item" onclick="switchTab('orders')">
+        <div>
+          <div>🧾 Мої чеки та покупки</div>
+          <div class="menu-sub">Переглянути історію оформлених замовлень</div>
+        </div>
+        <span>›</span>
+      </div>
+    </div>
 
-      <div class="glass-card">
-        <div class="menu-row" onclick="openFavorites()">
-          <span>Обране (<span id="favCount">0</span>)</span>
-          <span>›</span>
+    <div class="menu-group">
+      <div class="menu-group-title">Покупки та оплата</div>
+      <div class="menu-item" onclick="switchTab('cart')">
+        <div>
+          <div>🛒 Перейти до кошика</div>
+          <div class="menu-sub">Перевірити позиції та підсумок суми</div>
         </div>
-        <div class="menu-row" onclick="switchTab('orders')">
-          <span>Покупки (<span id="ordersCount">0</span>)</span>
-          <span>›</span>
+        <span>›</span>
+      </div>
+      <div class="menu-item" onclick="renameCabinetUser()">
+        <div>
+          <div>✏️ Налаштування профілю</div>
+          <div class="menu-sub">Змінити ім'я або підпис у кабінеті</div>
         </div>
-        <div class="menu-row" onclick="editProfile()">
-          <span>Редагувати профіль</span>
-          <span>›</span>
+        <span>›</span>
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <div class="menu-group-title">Турбота та інформація</div>
+      <div class="menu-item" onclick="showToast('Підтримка доступна через чат бота')">
+        <div>
+          <div>🎧 Підтримка</div>
+          <div class="menu-sub">Зв'язок та допомога по замовленнях</div>
         </div>
-        <div class="menu-row" onclick="logoutUser()">
-          <span style="color:#dc2626;">Вийти</span>
-          <span>›</span>
+        <span>›</span>
+      </div>
+      <div class="menu-item" onclick="showToast('Безпечне з’єднання активне')">
+        <div>
+          <div>🛡️ Безпека</div>
+          <div class="menu-sub">Дані профілю та кошика збережено локально</div>
         </div>
+        <span>›</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div>ℹ️ Інформація</div>
+          <div class="menu-sub">Версія інтерфейсу 7.5.1 • Єгор</div>
+        </div>
+        <span></span>
       </div>
     </div>
   </main>
@@ -712,7 +820,7 @@
     </button>
     <button class="nav-btn" id="nav-orders" onclick="switchTab('orders')">
       <span class="nav-icon">🧾</span>
-      <span>Покупки</span>
+      <span>Мої покупки</span>
     </button>
     <button class="nav-btn" id="nav-cabinet" onclick="switchTab('cabinet')">
       <span class="nav-icon">👤</span>
@@ -727,17 +835,24 @@
       tg.expand();
     }
 
-    // Однакові за стилем картки тих самих 6 товарів
+    // Продукти: круасани Prestige по 15 ₴ з охайною карткою-ілюстрацією + решта позицій
     const PRODUCTS = [
       {
         id: 'croissant-choco',
         name: 'Круасан Prestige з шоколадною начинкою',
         weight: '44 г',
         price: 15,
-        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
-          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
-          <path d="M18 42 C22 24, 58 24, 62 42 C54 49, 26 49, 18 42 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-          <circle cx="40" cy="36" r="6" fill="#451a03"/>
+        oldPrice: 19,
+        discount: '-21%',
+        promo: true,
+        svg: `<svg width="96" height="84" viewBox="0 0 120 90">
+          <rect x="10" y="18" width="100" height="54" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <path d="M10 18 H56 L50 37 H10 Z" fill="#e91e63"/>
+          <text x="16" y="30" font-size="9" font-weight="800" fill="#fff">Prestige</text>
+          <text x="16" y="51" font-size="12.5" font-weight="900" fill="#4a2518">croissant</text>
+          <text x="16" y="62" font-size="6.5" font-weight="700" fill="#6d4c41">CHOCOLATE</text>
+          <ellipse cx="87" cy="54" rx="17" ry="10.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+          <circle cx="89" cy="55" r="5" fill="#3e1f14"/>
         </svg>`
       },
       {
@@ -745,10 +860,17 @@
         name: 'Круасан Prestige з яблучно-полуничною начинкою',
         weight: '44 г',
         price: 15,
-        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
-          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
-          <path d="M18 42 C22 24, 58 24, 62 42 C54 49, 26 49, 18 42 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
-          <circle cx="40" cy="36" r="6" fill="#e11d48"/>
+        oldPrice: 19,
+        discount: '-21%',
+        promo: true,
+        svg: `<svg width="96" height="84" viewBox="0 0 120 90">
+          <rect x="10" y="18" width="100" height="54" rx="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <path d="M10 18 H56 L50 37 H10 Z" fill="#db2777"/>
+          <text x="16" y="30" font-size="9" font-weight="800" fill="#fff">Prestige</text>
+          <text x="16" y="51" font-size="12.5" font-weight="900" fill="#831843">croissant</text>
+          <text x="16" y="62" font-size="6.2" font-weight="700" fill="#9d174d">APPLE-STRAWBERRY</text>
+          <ellipse cx="87" cy="54" rx="17" ry="10.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+          <circle cx="89" cy="55" r="5" fill="#e11d48"/>
         </svg>`
       },
       {
@@ -756,63 +878,101 @@
         name: 'Желейна стрічка Belts',
         weight: '1 шт',
         price: 10,
-        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
-          <rect x="8" y="14" width="64" height="42" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
-          <path d="M16 44 Q28 20 40 35 T64 26" fill="none" stroke="#9333ea" stroke-width="8" stroke-linecap="round"/>
+        oldPrice: 14,
+        discount: '-28%',
+        promo: true,
+        svg: `<svg width="96" height="84" viewBox="0 0 120 90">
+          <g transform="rotate(-30 60 45)">
+            <rect x="12" y="34" width="96" height="22" rx="6" fill="#7e22ce" stroke="#581c87" stroke-width="2"/>
+            <rect x="18" y="38" width="84" height="14" rx="3" fill="#a855f7"/>
+            <rect x="42" y="36" width="36" height="18" rx="4" fill="#fff"/>
+            <text x="60" y="48" font-size="10" font-weight="900" fill="#6b21a8" text-anchor="middle">Belts</text>
+          </g>
         </svg>`
       },
       {
         id: 'khrustyshka-big',
-        name: 'Палички кукурудзяні «Хрустишка» зі смаком сиру',
-        weight: '120 г (велика)',
+        name: 'Палички кукурудзяні «Хрустишка» зі смаком сиру (велика)',
+        weight: '120 г',
         price: 40,
-        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
-          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fef08a" stroke="#ea580c" stroke-width="2.5"/>
-          <rect x="20" y="29" width="22" height="8" rx="4" transform="rotate(-18 31 33)" fill="#f97316"/>
-          <rect x="38" y="34" width="22" height="8" rx="4" transform="rotate(14 49 38)" fill="#fb923c"/>
+        oldPrice: 52,
+        discount: '-23%',
+        promo: true,
+        svg: `<svg width="96" height="84" viewBox="0 0 120 90">
+          <rect x="23" y="8" width="74" height="74" rx="10" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+          <rect x="34" y="16" width="52" height="16" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+          <text x="60" y="27" font-size="7.2" font-weight="900" fill="#fff" text-anchor="middle">ХРУСТИШКА</text>
+          <polygon points="32,53 53,38 53,53" fill="#fde047"/>
+          <text x="74" y="49" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">Сир</text>
+          <rect x="29" y="58" width="62" height="18" rx="5" fill="#fef3c7"/>
+          <circle cx="42" cy="67" r="5" fill="#fb923c"/>
+          <circle cx="56" cy="67" r="5" fill="#f97316"/>
+          <circle cx="70" cy="67" r="5" fill="#fb923c"/>
+          <circle cx="82" cy="67" r="5" fill="#f97316"/>
         </svg>`
       },
       {
         id: 'doskhochu-chips',
-        name: 'Чипси картопляні «Досхочу» зі смаком бекону',
-        weight: '60 г (маленька)',
+        name: 'Чипси картопляні «Досхочу» зі смаком бекону (маленька)',
+        weight: '60 г',
         price: 25,
-        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
-          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
-          <ellipse cx="34" cy="35" rx="11" ry="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
-          <ellipse cx="48" cy="36" rx="11" ry="7" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+        oldPrice: null,
+        discount: null,
+        promo: false,
+        svg: `<svg width="96" height="84" viewBox="0 0 120 90">
+          <rect x="27" y="8" width="66" height="74" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <rect x="33" y="20" width="54" height="48" rx="6" fill="#fff" stroke="#991b1b" stroke-width="1.5"/>
+          <ellipse cx="52" cy="24" rx="15" ry="7" fill="#15803d"/>
+          <text x="52" y="26.5" font-size="6.3" font-weight="800" fill="#fff" text-anchor="middle">Досхочу</text>
+          <text x="66" y="38" font-size="10" font-weight="900" fill="#b91c1c" text-anchor="middle">ЧИПСИ</text>
+          <rect x="44" y="42" width="42" height="10" rx="3" fill="#b91c1c"/>
+          <text x="65" y="49" font-size="6.3" font-weight="800" fill="#fff" text-anchor="middle">З БЕКОНОМ</text>
         </svg>`
       },
       {
         id: 'sugar-stick',
-        name: 'Цукор «Своя Лінія»',
-        weight: '1 стік',
+        name: 'Цукор «Своя Лінія» (1 стік)',
+        weight: '1 пакетик',
         price: 2,
-        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
-          <rect x="8" y="14" width="64" height="42" rx="10" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
-          <rect x="16" y="29" width="48" height="12" rx="3" transform="rotate(-12 40 35)" fill="#4f46e5"/>
+        oldPrice: null,
+        discount: null,
+        promo: false,
+        svg: `<svg width="96" height="84" viewBox="0 0 120 90">
+          <g transform="rotate(-12 60 45)">
+            <rect x="12" y="33" width="96" height="24" rx="3" fill="#3730a3" stroke="#1e1b4b" stroke-width="1.5"/>
+            <rect x="92" y="33" width="16" height="24" fill="#fff"/>
+            <text x="36" y="47" font-size="6.8" font-style="italic" font-weight="800" fill="#fff" text-anchor="middle">Своя Лінія</text>
+            <text x="72" y="48" font-size="9" font-weight="900" fill="#93c5fd" text-anchor="middle">SUGAR</text>
+          </g>
         </svg>`
       }
     ];
 
-    let cart = JSON.parse(localStorage.getItem('egor_cart') || '{}');
-    let favs = JSON.parse(localStorage.getItem('egor_favs') || '[]');
-    let orders = JSON.parse(localStorage.getItem('egor_orders') || '[]');
-    let authUser = JSON.parse(localStorage.getItem('egor_user') || 'null');
+    let cart = JSON.parse(localStorage.getItem('egor_v5_cart') || '{}');
+    let favs = JSON.parse(localStorage.getItem('egor_v5_favs') || '[]');
+    let orders = JSON.parse(localStorage.getItem('egor_v5_orders') || '[]');
+    let cabProfile = JSON.parse(localStorage.getItem('egor_v5_profile') || 'null');
+
+    if (!cabProfile && tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const u = tg.initDataUnsafe.user;
+      cabProfile = {
+        name: u.first_name + (u.last_name ? ' ' + u.last_name : ''),
+        sub: u.username ? '@' + u.username : 'Профіль Telegram'
+      };
+    }
 
     function saveState() {
-      localStorage.setItem('egor_cart', JSON.stringify(cart));
-      localStorage.setItem('egor_favs', JSON.stringify(favs));
-      localStorage.setItem('egor_orders', JSON.stringify(orders));
-      if (authUser) localStorage.setItem('egor_user', JSON.stringify(authUser));
-      else localStorage.removeItem('egor_user');
+      localStorage.setItem('egor_v5_cart', JSON.stringify(cart));
+      localStorage.setItem('egor_v5_favs', JSON.stringify(favs));
+      localStorage.setItem('egor_v5_orders', JSON.stringify(orders));
+      if (cabProfile) localStorage.setItem('egor_v5_profile', JSON.stringify(cabProfile));
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+      setTimeout(() => t.classList.remove('show'), 2100);
     }
 
     function createCardHTML(p) {
@@ -821,10 +981,8 @@
       return `
         <div class="product-card">
           <button class="fav-btn" onclick="toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
-          <div style="position:relative;">
-            <div class="card-visual">
-              ${p.icon}
-            </div>
+          <div class="prod-img-box">
+            ${p.svg}
             ${qty === 0
               ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">+</button>`
               : `<div class="qty-pill">
@@ -835,7 +993,13 @@
             }
           </div>
           <div>
-            <div class="prod-price">${p.price} ₴</div>
+            ${p.oldPrice ? `
+              <div class="price-row">
+                <span class="old-price">${p.oldPrice} ₴</span>
+                <span class="discount-tag">${p.discount}</span>
+              </div>
+            ` : ''}
+            <div class="cur-price">${p.price} ₴</div>
             <div class="prod-weight">${p.weight}</div>
             <div class="prod-name">${p.name}</div>
           </div>
@@ -846,8 +1010,8 @@
     function renderProducts() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
-      document.getElementById('grid-products').innerHTML =
-        filtered.length ? filtered.map(createCardHTML).join('') : '<div style="grid-column:1/-1; color:#fff; text-align:center; padding:20px;">Нічого не знайдено</div>';
+      document.getElementById('grid-promo').innerHTML = filtered.filter(p => p.promo).map(createCardHTML).join('');
+      document.getElementById('grid-all').innerHTML = filtered.map(createCardHTML).join('');
     }
 
     function changeQty(id, delta) {
@@ -866,12 +1030,17 @@
       renderProducts();
       renderCart();
       updateBadges();
-      showToast('Очищено');
+      showToast('Кошик очищено');
     }
 
     function toggleFav(id) {
-      if (favs.includes(id)) favs = favs.filter(x => x !== id);
-      else favs.push(id);
+      if (favs.includes(id)) {
+        favs = favs.filter(x => x !== id);
+        showToast('Прибрано зі списку покупок');
+      } else {
+        favs.push(id);
+        showToast('Додано у список покупок ❤️');
+      }
       saveState();
       renderProducts();
       updateBadges();
@@ -899,9 +1068,16 @@
         label.textContent = 'Кошик';
       }
 
-      document.getElementById('favCount').textContent = favs.length;
-      document.getElementById('ordersCount').textContent = orders.length;
-      document.getElementById('headerUserName').textContent = authUser ? authUser.name : 'Увійти';
+      document.getElementById('cabCartCount').textContent = totalCount;
+      document.getElementById('cabFavCount').textContent = favs.length;
+      document.getElementById('cabOrdersCount').textContent = orders.length;
+
+      const nameText = cabProfile && cabProfile.name ? cabProfile.name : 'Таємний Гість';
+      const subText = cabProfile && cabProfile.sub ? cabProfile.sub : 'Акаунт Єгор • Активний';
+      document.getElementById('cabName').textContent = nameText;
+      document.getElementById('cabSub').textContent = subText;
+      document.getElementById('cabAvatar').textContent = nameText.trim().charAt(0).toUpperCase() || '👤';
+      document.getElementById('headerCabinetLabel').textContent = cabProfile && cabProfile.name ? nameText : 'Кабінет';
     }
 
     function renderCart() {
@@ -930,10 +1106,10 @@
 
         html += `
           <div class="cart-item">
-            <div class="cart-mini-visual">${p.icon}</div>
-            <div style="flex:1;">
-              <div style="font-size:13.5px; font-weight:800;">${p.name}</div>
-              <div style="font-size:12px; color:var(--muted); margin-top:2px;">${p.price} ₴ • ${p.weight}</div>
+            <div class="cart-thumb">${p.svg}</div>
+            <div class="cart-item-info">
+              <div class="cart-item-title">${p.name}</div>
+              <div class="cart-item-meta">${p.weight} • ${p.price} ₴ / шт</div>
             </div>
             <div class="cart-counter">
               <button onclick="changeQty('${p.id}', -1)">−</button>
@@ -963,7 +1139,7 @@
 
       const order = {
         id: Math.floor(100000 + Math.random() * 900000),
-        customer: authUser ? authUser.name : 'Гість',
+        customer: cabProfile && cabProfile.name ? cabProfile.name : 'Таємний Гість',
         date: new Date().toLocaleString('uk-UA'),
         items,
         total
@@ -980,7 +1156,7 @@
 
       if (tg) tg.sendData(JSON.stringify(order));
 
-      showToast(`Оформлено #${order.id}`);
+      showToast(`Замовлення #${order.id} оформлено!`);
       switchTab('orders');
     }
 
@@ -998,68 +1174,36 @@
       listEl.innerHTML = orders.map(o => `
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:6px;">
-            <span>#${o.id}</span>
-            <span style="color:#059669;">${o.total} ₴</span>
+            <span>Чек #${o.id}</span>
+            <span style="color:var(--green);">${o.total} ₴</span>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">${o.date} • ${o.customer}</div>
-          ${o.items.map(i => `<div style="font-size:13px; margin-bottom:2px;">• ${i.name} × ${i.qty} = ${i.price * i.qty} ₴</div>`).join('')}
+          <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">${o.date} • ${o.customer}</div>
+          ${o.items.map(i => `<div style="font-size:13.5px; margin-bottom:3px;">• ${i.name} × ${i.qty} = ${i.price * i.qty} ₴</div>`).join('')}
         </div>
       `).join('');
     }
 
-    function renderCabinet() {
-      const authScreen = document.getElementById('auth-screen');
-      const profileScreen = document.getElementById('profile-screen');
-
-      if (!authUser) {
-        authScreen.style.display = 'block';
-        profileScreen.style.display = 'none';
-        return;
+    function renameCabinetUser() {
+      const currentName = cabProfile && cabProfile.name ? cabProfile.name : '';
+      const nextName = prompt("Як до тебе звертатися в кабінеті?", currentName);
+      if (nextName === null) return;
+      const clean = nextName.trim();
+      if (!clean) {
+        cabProfile = null;
+      } else {
+        cabProfile = {
+          name: clean,
+          sub: 'Особистий кабінет • Збережено'
+        };
       }
-
-      authScreen.style.display = 'none';
-      profileScreen.style.display = 'block';
-
-      document.getElementById('profileName').textContent = authUser.name;
-      document.getElementById('profileMeta').textContent = authUser.phone || 'Збережений профіль';
-      document.getElementById('avatarLetter').textContent = authUser.name.trim().charAt(0).toUpperCase() || 'Є';
-    }
-
-    function loginUser() {
-      const nameVal = document.getElementById('authName').value.trim();
-      const phoneVal = document.getElementById('authPhone').value.trim();
-      if (!nameVal) {
-        showToast("Введи ім'я");
-        return;
-      }
-      authUser = { name: nameVal, phone: phoneVal };
       saveState();
-      renderCabinet();
       updateBadges();
-      showToast(`Вітаємо, ${authUser.name}`);
+      showToast('Профіль оновлено');
     }
 
-    function editProfile() {
-      if (!authUser) return;
-      document.getElementById('authName').value = authUser.name || '';
-      document.getElementById('authPhone').value = authUser.phone || '';
-      document.getElementById('auth-screen').style.display = 'block';
-      document.getElementById('profile-screen').style.display = 'none';
-    }
-
-    function logoutUser() {
-      authUser = null;
-      saveState();
-      document.getElementById('authName').value = '';
-      document.getElementById('authPhone').value = '';
-      renderCabinet();
-      updateBadges();
-      showToast('Вихід виконано');
-    }
-
-    function openFavorites() {
+    function showFavorites() {
       if (!favs.length) {
-        showToast('Обраного поки немає');
+        showToast('Список покупок поки порожній');
         return;
       }
       const list = favs
@@ -1067,7 +1211,7 @@
         .filter(Boolean)
         .map(p => `• ${p.name} — ${p.price} ₴`)
         .join('\n');
-      alert('Обране:\n\n' + list);
+      alert('Список покупок:\n\n' + list);
     }
 
     function switchTab(tab) {
@@ -1082,7 +1226,6 @@
     renderProducts();
     renderCart();
     renderOrders();
-    renderCabinet();
     updateBadges();
   </script>
 </body>
