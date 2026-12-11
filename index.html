@@ -3,23 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Сільпо — Магазин та Кабінет</title>
+  <title>Єгор</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-base: #eef1fa;
-      --card: rgba(255, 255, 255, 0.94);
-      --text: #151821;
-      --muted: #677084;
-      --orange: #ff6b00;
-      --orange-2: #ff8c1a;
-      --blue: #1d4ed8;
-      --purple: #6d28d9;
-      --purple-soft: #ede9fe;
-      --yellow: #fde047;
-      --green: #059669;
-      --border: rgba(21, 24, 33, 0.08);
-      --shadow: 0 10px 26px rgba(24, 39, 75, 0.08);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --text: #121521;
+      --muted: #525b75;
+      --accent-1: #ff5e3a;
+      --accent-2: #ff2a85;
+      --accent-3: #6c3bff;
+      --accent-4: #00b894;
+      --border: rgba(255, 255, 255, 0.55);
+      --shadow: 0 14px 32px rgba(24, 16, 68, 0.16);
       --radius: 22px;
     }
 
@@ -31,19 +28,51 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Непростий кольоровий фон з м'якими градієнтами та крапковою сіткою */
+    /* Насичений кольоровий фон, який привертає увагу */
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(255, 122, 24, 0.18), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(109, 40, 217, 0.16), transparent 44%),
-        radial-gradient(circle at 50% 82%, rgba(29, 78, 216, 0.14), transparent 48%),
-        radial-gradient(rgba(29, 78, 216, 0.11) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 18px 18px;
-      color: var(--text);
-      padding-bottom: 94px;
       min-height: 100vh;
+      color: var(--text);
+      padding-bottom: 96px;
       overflow-x: hidden;
+      background-color: #1c1438;
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(255, 94, 58, 0.65) 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(255, 42, 133, 0.58) 0%, transparent 40%),
+        radial-gradient(circle at 22% 58%, rgba(108, 59, 255, 0.62) 0%, transparent 45%),
+        radial-gradient(circle at 84% 72%, rgba(0, 210, 211, 0.45) 0%, transparent 42%),
+        linear-gradient(155deg, #24174e 0%, #3b1d6e 48%, #1d2b64 100%);
+      background-attachment: fixed;
+    }
+
+    /* Декоративні фонові кола */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 220px;
+      height: 220px;
+      background: #ff7b00;
+      top: 70px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 250px;
+      height: 250px;
+      background: #a855f7;
+      top: 260px;
+      right: -80px;
+    }
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #06b6d4;
+      bottom: 90px;
+      left: 15%;
     }
 
     /* Header */
@@ -51,317 +80,162 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 237, 0.94));
-      backdrop-filter: blur(14px);
-      padding: 12px 16px;
+      background: rgba(24, 16, 56, 0.72);
+      backdrop-filter: blur(16px);
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .top-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-badge {
-      background: linear-gradient(135deg, var(--orange), var(--orange-2));
-      color: #fff;
+    .brand-title {
+      font-size: 21px;
       font-weight: 900;
-      font-size: 16px;
-      padding: 6px 13px;
-      border-radius: 14px;
-      box-shadow: 0 5px 14px rgba(255, 107, 0, 0.28);
-    }
-
-    .shop-pill {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--orange);
-      background: rgba(255, 107, 0, 0.12);
-      padding: 6px 11px;
-      border-radius: 14px;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffd166, #ff6b6b, #c77dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .user-chip {
       display: flex;
       align-items: center;
       gap: 7px;
-      background: var(--purple-soft);
-      color: var(--purple);
-      border: 1px solid rgba(109, 40, 217, 0.16);
-      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 7px 13px;
       border-radius: 20px;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
+      backdrop-filter: blur(8px);
     }
 
-    .user-chip-dot {
+    .user-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
+      background: #34d399;
     }
 
-    /* Search & Category Chips */
-    .search-panel {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 247, 255, 0.78));
-      backdrop-filter: blur(10px);
-      padding: 12px 16px 14px;
-      border-bottom: 1px solid var(--border);
+    /* Search */
+    .search-wrap {
+      position: relative;
+      z-index: 2;
+      padding: 12px 14px 6px;
     }
 
     .search-input {
       width: 100%;
-      background: #fff;
-      border: 1.5px solid rgba(29, 78, 216, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
       border-radius: 16px;
-      padding: 11px 14px;
+      padding: 12px 15px;
       font-size: 14px;
       color: var(--text);
       outline: none;
-      box-shadow: 0 4px 12px rgba(21, 24, 33, 0.04);
-    }
-
-    .search-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
-    }
-
-    .chips-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .chips-row::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      border: 1px solid rgba(21, 24, 33, 0.1);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: linear-gradient(135deg, #1e3a8a, var(--blue));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
-    }
-
-    /* Screens */
-    .screen { display: none; }
-    .screen.active {
-      display: block;
-      animation: fadeUp 0.2s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Banner with decorative visuals */
-    .hero-banner {
-      margin: 14px 14px;
-      border-radius: var(--radius);
-      background: linear-gradient(125deg, #172554 0%, #1d4ed8 52%, #7e22ce 100%);
-      color: #fff;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.24);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-banner::after {
-      content: "🥐 🍿 🍬";
-      position: absolute;
-      right: 92px;
-      bottom: -8px;
-      font-size: 36px;
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-    }
-
-    .hero-title {
-      font-size: 19px;
-      font-weight: 900;
-      line-height: 1.15;
-    }
-
-    .hero-sub {
-      font-size: 12px;
-      opacity: 0.9;
-      margin-top: 4px;
-    }
-
-    .hero-badge {
-      background: var(--yellow);
-      color: var(--text);
-      font-weight: 900;
-      font-size: 14px;
-      padding: 10px 13px;
-      border-radius: 16px;
-      text-align: center;
-      line-height: 1.1;
-      flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-    }
-
-    /* Decorative mini strip */
-    .visual-strip {
-      margin: 0 14px 12px;
-      padding: 11px 14px;
-      border-radius: 18px;
-      background: linear-gradient(90deg, #fff7ed 0%, #f5f3ff 50%, #eff6ff 100%);
-      border: 1px solid rgba(29, 78, 216, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    /* Sections */
-    .section-box {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 24px;
-      margin: 12px 12px;
-      padding: 16px;
       box-shadow: var(--shadow);
     }
 
-    .section-header {
+    .search-input:focus {
+      border-color: #ffd166;
+      background: #ffffff;
+    }
+
+    /* Banner */
+    .showcase-banner {
+      position: relative;
+      z-index: 2;
+      margin: 10px 14px 14px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, rgba(255, 107, 53, 0.92), rgba(247, 37, 133, 0.9), rgba(114, 9, 183, 0.92));
+      color: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .section-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cinotyzhik-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: var(--text);
-      font-size: 8px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.05;
-      text-transform: uppercase;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(250, 204, 21, 0.35);
-    }
-
-    .section-title { font-size: 18px; font-weight: 900; }
-    .section-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    /* Grid & Cards */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
+    .banner-heading {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .banner-pill {
+      background: #ffd166;
+      color: #121521;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Grid & Identical Cards */
+    .products-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 14px;
+    }
+
     .product-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
-      border: 1px solid rgba(29, 78, 216, 0.09);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 10px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      box-shadow: 0 6px 16px rgba(21, 24, 33, 0.04);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .product-card:active {
+      transform: scale(0.98);
     }
 
     .fav-btn {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 9px;
+      right: 9px;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(18, 21, 33, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 3;
       font-size: 15px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
     }
 
-    .prod-img-box {
+    /* Однакові рамки для всіх карток */
+    .card-visual {
       width: 100%;
-      height: 128px;
+      height: 124px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f8f5ff 0%, #fff4eb 100%);
+      border: 1px solid rgba(108, 59, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       position: relative;
-      background: radial-gradient(circle at center, #ffffff 30%, #e9eefb 100%);
-      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(29, 78, 216, 0.08);
-    }
-
-    .prod-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .img-fallback {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
     }
 
     .add-btn {
@@ -371,9 +245,9 @@
       width: 34px;
       height: 34px;
       border-radius: 12px;
-      border: 1.5px solid var(--blue);
-      background: #fff;
-      color: var(--blue);
+      border: none;
+      background: linear-gradient(135deg, #6c3bff, #ff2a85);
+      color: #fff;
       font-size: 20px;
       font-weight: 700;
       display: flex;
@@ -381,7 +255,7 @@
       justify-content: center;
       cursor: pointer;
       z-index: 3;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.18);
+      box-shadow: 0 5px 12px rgba(108, 59, 255, 0.35);
     }
 
     .qty-pill {
@@ -390,7 +264,7 @@
       right: 7px;
       height: 34px;
       border-radius: 12px;
-      background: var(--blue);
+      background: linear-gradient(135deg, #6c3bff, #ff2a85);
       color: #fff;
       display: flex;
       align-items: center;
@@ -399,7 +273,7 @@
       font-weight: 800;
       font-size: 13.5px;
       z-index: 3;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+      box-shadow: 0 5px 12px rgba(108, 59, 255, 0.35);
     }
 
     .qty-pill button {
@@ -412,66 +286,89 @@
       padding: 0 2px;
     }
 
-    .price-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
+    .prod-price {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text);
     }
 
-    .old-price {
-      font-size: 12px;
+    .prod-weight {
+      font-size: 11.5px;
       color: var(--muted);
-      text-decoration: line-through;
+      font-weight: 600;
+      margin-top: 2px;
     }
 
-    .discount-tag {
-      background: linear-gradient(135deg, var(--orange), var(--orange-2));
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
+    .prod-name {
+      font-size: 13px;
+      line-height: 1.32;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 5px;
     }
 
-    .cur-price { font-size: 18px; font-weight: 900; }
-    .prod-weight { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .prod-name { font-size: 13px; line-height: 1.32; margin-top: 5px; font-weight: 700; }
+    /* Screens */
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+    .screen.active {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
 
-    /* Cart & Orders */
-    .empty-card {
-      text-align: center;
-      padding: 34px 20px;
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Panels for Cart, Orders, Cabinet */
+    .glass-card {
       background: var(--card);
-      margin: 14px 12px;
-      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 14px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
-    .empty-title { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
-    .empty-sub { font-size: 14px; color: var(--muted); line-height: 1.4; margin-bottom: 20px; }
+    .empty-title {
+      font-size: 19px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .empty-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
 
     .primary-btn {
       width: 100%;
-      background: linear-gradient(135deg, #1e3a8a, var(--blue));
+      background: linear-gradient(135deg, #6c3bff, #ff2a85);
       color: #fff;
       border: none;
-      border-radius: 18px;
-      padding: 14px 20px;
+      border-radius: 16px;
+      padding: 14px 18px;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+      box-shadow: 0 8px 20px rgba(255, 42, 133, 0.3);
     }
 
     .secondary-btn {
       width: 100%;
-      background: #f1f5f9;
+      background: rgba(18, 21, 33, 0.06);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid rgba(18, 21, 33, 0.1);
+      border-radius: 15px;
       padding: 12px 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
@@ -479,43 +376,36 @@
 
     .cart-item {
       background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 11px;
-      margin: 10px 12px;
+      padding: 12px;
+      margin: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow);
     }
 
-    .cart-thumb {
-      width: 58px;
-      height: 58px;
+    .cart-mini-visual {
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
-      overflow: hidden;
-      background: #eef2ff;
+      background: linear-gradient(145deg, #f8f5ff, #fff4eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
-
-    .cart-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cart-info { flex: 1; }
-    .cart-title { font-size: 13.5px; font-weight: 800; }
-    .cart-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .cart-counter {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: #eef2ff;
+      background: rgba(108, 59, 255, 0.1);
       padding: 6px 10px;
-      border-radius: 13px;
+      border-radius: 12px;
       font-weight: 800;
     }
 
@@ -524,16 +414,8 @@
       background: none;
       font-size: 18px;
       font-weight: 700;
-      color: var(--blue);
+      color: var(--accent-3);
       cursor: pointer;
-    }
-
-    .checkout-panel {
-      background: var(--card);
-      margin: 14px 12px;
-      padding: 18px;
-      border-radius: 22px;
-      box-shadow: var(--shadow);
     }
 
     .summary-row {
@@ -549,17 +431,8 @@
       font-size: 18px;
       font-weight: 900;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(18, 21, 33, 0.1);
       margin-bottom: 14px;
-    }
-
-    /* Auth & Cabinet */
-    .auth-box {
-      background: var(--card);
-      margin: 14px 12px;
-      padding: 20px;
-      border-radius: 24px;
-      box-shadow: var(--shadow);
     }
 
     .input-group { margin-bottom: 12px; }
@@ -574,8 +447,8 @@
 
     .field-input {
       width: 100%;
-      background: #f8faff;
-      border: 1.5px solid rgba(29, 78, 216, 0.14);
+      background: #fff;
+      border: 1.5px solid rgba(108, 59, 255, 0.2);
       border-radius: 14px;
       padding: 11px 13px;
       font-size: 14px;
@@ -584,17 +457,7 @@
     }
 
     .field-input:focus {
-      border-color: var(--purple);
-      background: #fff;
-    }
-
-    .cabinet-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
-      margin: 14px 12px;
-      padding: 18px;
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(109, 40, 217, 0.12);
+      border-color: var(--accent-3);
     }
 
     .profile-top {
@@ -610,12 +473,12 @@
       gap: 12px;
     }
 
-    .avatar-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      background: var(--purple-soft);
-      color: var(--purple);
+    .avatar-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6c3bff, #ff2a85);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -623,21 +486,13 @@
       font-weight: 900;
     }
 
-    .auth-badge {
+    .status-badge {
       font-size: 11px;
       font-weight: 800;
-      color: var(--green);
-      background: #d1fae5;
+      color: #065f46;
+      background: #a7f3d0;
       padding: 5px 10px;
       border-radius: 12px;
-    }
-
-    .menu-list {
-      background: var(--card);
-      border-radius: 22px;
-      margin: 12px;
-      padding: 8px 16px;
-      box-shadow: var(--shadow);
     }
 
     .menu-row {
@@ -645,31 +500,32 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(18, 21, 33, 0.08);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-
     .menu-row:last-child { border-bottom: none; }
 
     .order-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
-      margin: 10px 12px;
+      margin: 10px 14px;
       box-shadow: var(--shadow);
     }
 
-    /* Bottom Navigation */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(245, 243, 255, 0.96));
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
+      background: rgba(24, 16, 56, 0.84);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       justify-content: space-around;
       padding: 8px 6px 12px;
@@ -683,22 +539,25 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.62);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       position: relative;
       flex: 1;
     }
 
-    .nav-btn.active { color: var(--blue); }
+    .nav-btn.active {
+      color: #ffd166;
+    }
+
     .nav-icon { font-size: 20px; line-height: 1; }
 
     .cart-badge {
       position: absolute;
       top: -4px;
       right: 22%;
-      background: #e11d48;
+      background: #ff2a85;
       color: #fff;
       font-size: 10px;
       font-weight: 800;
@@ -712,7 +571,7 @@
       top: 66px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(21, 24, 33, 0.95);
+      background: rgba(18, 21, 33, 0.94);
       color: #fff;
       padding: 10px 16px;
       border-radius: 20px;
@@ -729,13 +588,14 @@
 </head>
 <body>
 
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
   <header class="top-bar">
-    <div class="top-bar-left">
-      <div class="logo-badge">Сільпо</div>
-      <div class="shop-pill">✨ Вітрина</div>
-    </div>
+    <div class="brand-title">Єгор</div>
     <button class="user-chip" onclick="switchTab('cabinet')">
-      <span class="user-chip-dot"></span>
+      <span class="user-dot"></span>
       <span id="headerUserName">Увійти</span>
     </button>
   </header>
@@ -744,143 +604,96 @@
 
   <!-- ГОЛОВНА -->
   <main id="screen-home" class="screen active">
-    <div class="search-panel">
-      <input type="text" class="search-input" id="searchInput" placeholder="🔍 Пошук товарів..." oninput="renderProducts()" />
-      <div class="chips-row">
-        <button class="filter-chip active" data-cat="all" onclick="setCategory('all', this)">🌈 Усе</button>
-        <button class="filter-chip" data-cat="sweet" onclick="setCategory('sweet', this)">🥐 Солодощі та желейки</button>
-        <button class="filter-chip" data-cat="snacks" onclick="setCategory('snacks', this)">🍿 Снеки</button>
-        <button class="filter-chip" data-cat="tea" onclick="setCategory('tea', this)">☕ До чаю</button>
-      </div>
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="Пошук..." oninput="renderProducts()" />
     </div>
 
-    <div class="hero-banner">
-      <div>
-        <div class="hero-tag">Оновлений дизайн</div>
-        <div class="hero-title">СВЯТКОВІ<br>ПРОПОЗИЦІЇ</div>
-        <div class="hero-sub">Твої фото товарів, кошик та особистий кабінет</div>
-      </div>
-      <div class="hero-badge">ТОП<br>ЦІНИ</div>
+    <div class="showcase-banner">
+      <div class="banner-heading">Каталог товарів Єгор</div>
+      <div class="banner-pill">6 позицій</div>
     </div>
 
-    <div class="visual-strip">
-      <span>🛍️ Збирай кошик у пару кліків</span>
-      <span>🧾 Чеки в «Покупках»</span>
-    </div>
-
-    <section class="section-box">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <div class="cinotyzhik-badge">Ціно<br>тижики</div>
-          <div>
-            <div class="section-title">Цінотижики</div>
-            <div class="section-sub">Спеціальні ціни на позиції</div>
-          </div>
-        </div>
-      </div>
-      <div class="products-grid" id="grid-promo"></div>
-    </section>
-
-    <section class="section-box">
-      <div class="section-header">
-        <div>
-          <div class="section-title">Усі товари</div>
-          <div class="section-sub" id="catalogCountLabel">6 позицій у наявності</div>
-        </div>
-      </div>
-      <div class="products-grid" id="grid-all"></div>
-    </section>
+    <div class="products-grid" id="grid-products"></div>
   </main>
 
   <!-- КОШИК -->
   <main id="screen-cart" class="screen">
-    <div id="cart-empty" class="empty-card">
-      <div style="font-size:42px; margin-bottom:8px;">🛒</div>
+    <div id="cart-empty" class="glass-card">
       <div class="empty-title">Кошик порожній</div>
-      <div class="empty-sub">Обирай товари на головній — вони одразу з'являться тут.</div>
-      <button class="primary-btn" onclick="switchTab('home')">Перейти до товарів</button>
+      <div class="empty-sub">Додай товари з каталогу.</div>
+      <button class="primary-btn" onclick="switchTab('home')">До товарів</button>
     </div>
 
     <div id="cart-filled" style="display:none;">
-      <div style="padding:14px 14px 4px; font-size:20px; font-weight:900;">Кошик</div>
       <div id="cart-items-list"></div>
-
-      <div class="checkout-panel">
+      <div class="glass-card">
         <div class="summary-row">
-          <span style="color:var(--muted);">Кількість товарів:</span>
+          <span style="color:var(--muted);">Кількість:</span>
           <span id="summary-count" style="font-weight:800;">0 шт</span>
         </div>
         <div class="summary-total">
-          <span>До сплати:</span>
+          <span>Сума:</span>
           <span id="summary-total">0 ₴</span>
         </div>
-        <button class="primary-btn" onclick="checkoutOrder()">Оформити покупку</button>
-        <button class="secondary-btn" onclick="clearCart()">Очистити кошик</button>
+        <button class="primary-btn" onclick="checkoutOrder()">Оформити</button>
+        <button class="secondary-btn" onclick="clearCart()">Очистити</button>
       </div>
     </div>
   </main>
 
-  <!-- МОЇ ПОКУПКИ -->
+  <!-- ПОКУПКИ -->
   <main id="screen-orders" class="screen">
-    <div style="padding:16px 14px 4px; font-size:20px; font-weight:900;">Мої покупки</div>
-    <div id="orders-empty" class="empty-card">
-      <div style="font-size:42px; margin-bottom:8px;">🧾</div>
-      <div class="empty-title">Поки що немає покупок</div>
-      <div class="empty-sub">Після оформлення замовлення з кошика тут з'явиться чек.</div>
+    <div id="orders-empty" class="glass-card">
+      <div class="empty-title">Покупок ще немає</div>
+      <div class="empty-sub">Оформлені покупки з'являться тут.</div>
     </div>
     <div id="orders-list"></div>
   </main>
 
-  <!-- КАБІНЕТ З АВТОРИЗАЦІЄЮ НА ОДНУ ЛЮДИНУ -->
+  <!-- КАБІНЕТ -->
   <main id="screen-cabinet" class="screen">
-    <div id="auth-screen" class="auth-box">
-      <div style="font-size:19px; font-weight:900; margin-bottom:6px;">Вхід у кабінет</div>
-      <div style="font-size:13px; color:var(--muted); margin-bottom:16px;">
-        Кабінет прив'язується до твого профілю та зберігається на пристрої.
-      </div>
-
+    <div id="auth-screen" class="glass-card">
+      <div style="font-size:18px; font-weight:900; margin-bottom:12px;">Авторизація</div>
       <div class="input-group">
-        <label class="input-label" for="authName">Ім'я або нікнейм</label>
+        <label class="input-label" for="authName">Ім'я</label>
         <input type="text" id="authName" class="field-input" placeholder="Введи ім'я" />
       </div>
-
       <div class="input-group">
-        <label class="input-label" for="authPhone">Телефон або мітка (необов'язково)</label>
+        <label class="input-label" for="authPhone">Телефон</label>
         <input type="tel" id="authPhone" class="field-input" placeholder="+380..." />
       </div>
-
-      <button class="primary-btn" onclick="loginUser()">Зберегти та увійти</button>
+      <button class="primary-btn" onclick="loginUser()">Увійти</button>
     </div>
 
     <div id="profile-screen" style="display:none;">
-      <div class="cabinet-card">
+      <div class="glass-card">
         <div class="profile-top">
           <div class="user-row">
-            <div class="avatar-circle" id="avatarLetter">👤</div>
+            <div class="avatar-box" id="avatarLetter">Є</div>
             <div>
               <div style="font-size:18px; font-weight:900;" id="profileName">Користувач</div>
-              <div style="font-size:12.5px; color:var(--muted); margin-top:2px;" id="profileMeta">Особистий кабінет</div>
+              <div style="font-size:12.5px; color:var(--muted); margin-top:2px;" id="profileMeta">Профіль збережено</div>
             </div>
           </div>
-          <div class="auth-badge">Активний</div>
+          <div class="status-badge">Активний</div>
         </div>
       </div>
 
-      <div class="menu-list">
+      <div class="glass-card">
         <div class="menu-row" onclick="openFavorites()">
-          <span>🤍 Збережені товари (<span id="favCount">0</span>)</span>
+          <span>Обране (<span id="favCount">0</span>)</span>
           <span>›</span>
         </div>
         <div class="menu-row" onclick="switchTab('orders')">
-          <span>🧾 Історія покупок (<span id="ordersCount">0</span>)</span>
+          <span>Покупки (<span id="ordersCount">0</span>)</span>
           <span>›</span>
         </div>
         <div class="menu-row" onclick="editProfile()">
-          <span>✏️ Змінити дані профілю</span>
+          <span>Редагувати профіль</span>
           <span>›</span>
         </div>
         <div class="menu-row" onclick="logoutUser()">
-          <span style="color:#dc2626;">🚪 Вийти з акаунту</span>
+          <span style="color:#dc2626;">Вийти</span>
           <span>›</span>
         </div>
       </div>
@@ -914,114 +727,92 @@
       tg.expand();
     }
 
-    // Підключені саме твої фото (10798.jpg, 10799.jpg, 10801.jpg, 10803.jpg, 10804.jpg, 10807.jpg)
+    // Однакові за стилем картки тих самих 6 товарів
     const PRODUCTS = [
       {
         id: 'croissant-choco',
         name: 'Круасан Prestige з шоколадною начинкою',
         weight: '44 г',
         price: 15,
-        oldPrice: 19,
-        discount: '-21%',
-        category: 'sweet',
-        promo: true,
-        img: '10803.jpg'
+        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
+          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+          <path d="M18 42 C22 24, 58 24, 62 42 C54 49, 26 49, 18 42 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          <circle cx="40" cy="36" r="6" fill="#451a03"/>
+        </svg>`
       },
       {
         id: 'croissant-berry',
         name: 'Круасан Prestige з яблучно-полуничною начинкою',
         weight: '44 г',
         price: 15,
-        oldPrice: 19,
-        discount: '-21%',
-        category: 'sweet',
-        promo: true,
-        img: '10804.jpg'
+        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
+          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+          <path d="M18 42 C22 24, 58 24, 62 42 C54 49, 26 49, 18 42 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+          <circle cx="40" cy="36" r="6" fill="#e11d48"/>
+        </svg>`
       },
       {
         id: 'jelly-belt',
         name: 'Желейна стрічка Belts',
         weight: '1 шт',
         price: 10,
-        oldPrice: 14,
-        discount: '-28%',
-        category: 'sweet',
-        promo: true,
-        img: '10807.jpg'
+        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
+          <rect x="8" y="14" width="64" height="42" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+          <path d="M16 44 Q28 20 40 35 T64 26" fill="none" stroke="#9333ea" stroke-width="8" stroke-linecap="round"/>
+        </svg>`
       },
       {
         id: 'khrustyshka-big',
-        name: 'Палички кукурудзяні «Хрустишка» зі смаком сиру (велика)',
-        weight: '120 г',
+        name: 'Палички кукурудзяні «Хрустишка» зі смаком сиру',
+        weight: '120 г (велика)',
         price: 40,
-        oldPrice: 52,
-        discount: '-23%',
-        category: 'snacks',
-        promo: true,
-        img: '10801.jpg'
+        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
+          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fef08a" stroke="#ea580c" stroke-width="2.5"/>
+          <rect x="20" y="29" width="22" height="8" rx="4" transform="rotate(-18 31 33)" fill="#f97316"/>
+          <rect x="38" y="34" width="22" height="8" rx="4" transform="rotate(14 49 38)" fill="#fb923c"/>
+        </svg>`
       },
       {
         id: 'doskhochu-chips',
-        name: 'Чипси картопляні «Досхочу» зі смаком бекону (маленька)',
-        weight: '60 г',
+        name: 'Чипси картопляні «Досхочу» зі смаком бекону',
+        weight: '60 г (маленька)',
         price: 25,
-        oldPrice: null,
-        discount: null,
-        category: 'snacks',
-        promo: false,
-        img: '10799.jpg'
+        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
+          <rect x="8" y="14" width="64" height="42" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <ellipse cx="34" cy="35" rx="11" ry="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+          <ellipse cx="48" cy="36" rx="11" ry="7" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+        </svg>`
       },
       {
         id: 'sugar-stick',
-        name: 'Цукор «Своя Лінія» (1 стік)',
-        weight: '1 пакетик',
+        name: 'Цукор «Своя Лінія»',
+        weight: '1 стік',
         price: 2,
-        oldPrice: null,
-        discount: null,
-        category: 'tea',
-        promo: false,
-        img: '10798.jpg'
+        icon: `<svg width="74" height="64" viewBox="0 0 80 70">
+          <rect x="8" y="14" width="64" height="42" rx="10" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+          <rect x="16" y="29" width="48" height="12" rx="3" transform="rotate(-12 40 35)" fill="#4f46e5"/>
+        </svg>`
       }
     ];
 
-    let activeCategory = 'all';
-    let cart = JSON.parse(localStorage.getItem('silpo_v4_cart') || '{}');
-    let favs = JSON.parse(localStorage.getItem('silpo_v4_favs') || '[]');
-    let orders = JSON.parse(localStorage.getItem('silpo_v4_orders') || '[]');
-    let authUser = JSON.parse(localStorage.getItem('silpo_v4_auth_user') || 'null');
-
-    if (!authUser && tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      const u = tg.initDataUnsafe.user;
-      authUser = {
-        name: u.first_name + (u.last_name ? ' ' + u.last_name : ''),
-        phone: u.username ? '@' + u.username : 'Telegram акаунт'
-      };
-      localStorage.setItem('silpo_v4_auth_user', JSON.stringify(authUser));
-    }
+    let cart = JSON.parse(localStorage.getItem('egor_cart') || '{}');
+    let favs = JSON.parse(localStorage.getItem('egor_favs') || '[]');
+    let orders = JSON.parse(localStorage.getItem('egor_orders') || '[]');
+    let authUser = JSON.parse(localStorage.getItem('egor_user') || 'null');
 
     function saveState() {
-      localStorage.setItem('silpo_v4_cart', JSON.stringify(cart));
-      localStorage.setItem('silpo_v4_favs', JSON.stringify(favs));
-      localStorage.setItem('silpo_v4_orders', JSON.stringify(orders));
-      if (authUser) {
-        localStorage.setItem('silpo_v4_auth_user', JSON.stringify(authUser));
-      } else {
-        localStorage.removeItem('silpo_v4_auth_user');
-      }
+      localStorage.setItem('egor_cart', JSON.stringify(cart));
+      localStorage.setItem('egor_favs', JSON.stringify(favs));
+      localStorage.setItem('egor_orders', JSON.stringify(orders));
+      if (authUser) localStorage.setItem('egor_user', JSON.stringify(authUser));
+      else localStorage.removeItem('egor_user');
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2100);
-    }
-
-    function setCategory(cat, btnEl) {
-      activeCategory = cat;
-      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      renderProducts();
+      setTimeout(() => t.classList.remove('show'), 2000);
     }
 
     function createCardHTML(p) {
@@ -1031,17 +822,8 @@
         <div class="product-card">
           <button class="fav-btn" onclick="toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
           <div style="position:relative;">
-            <div class="prod-img-box">
-              <img
-                class="prod-photo"
-                src="${p.img}"
-                alt="${p.name}"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="img-fallback">
-                <div>📷 ${p.img}</div>
-                <div style="font-size:10px; margin-top:3px;">Додай файл поруч з index.html</div>
-              </div>
+            <div class="card-visual">
+              ${p.icon}
             </div>
             ${qty === 0
               ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">+</button>`
@@ -1053,13 +835,7 @@
             }
           </div>
           <div>
-            ${p.oldPrice ? `
-              <div class="price-row">
-                <span class="old-price">${p.oldPrice} ₴</span>
-                <span class="discount-tag">${p.discount}</span>
-              </div>
-            ` : ''}
-            <div class="cur-price">${p.price} ₴</div>
+            <div class="prod-price">${p.price} ₴</div>
             <div class="prod-weight">${p.weight}</div>
             <div class="prod-name">${p.name}</div>
           </div>
@@ -1069,20 +845,9 @@
 
     function renderProducts() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-      const filtered = PRODUCTS.filter(p => {
-        const matchText = p.name.toLowerCase().includes(q);
-        const matchCat = activeCategory === 'all' || p.category === activeCategory;
-        return matchText && matchCat;
-      });
-
-      const promoList = filtered.filter(p => p.promo);
-      document.getElementById('grid-promo').innerHTML =
-        promoList.length ? promoList.map(createCardHTML).join('') : '<div style="grid-column:1/-1; color:var(--muted); font-size:13px;">Нічого не знайдено</div>';
-
-      document.getElementById('grid-all').innerHTML =
-        filtered.length ? filtered.map(createCardHTML).join('') : '<div style="grid-column:1/-1; color:var(--muted); font-size:13px;">Товарів за фільтром не знайдено</div>';
-
-      document.getElementById('catalogCountLabel').textContent = `${filtered.length} позицій у списку`;
+      const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
+      document.getElementById('grid-products').innerHTML =
+        filtered.length ? filtered.map(createCardHTML).join('') : '<div style="grid-column:1/-1; color:#fff; text-align:center; padding:20px;">Нічого не знайдено</div>';
     }
 
     function changeQty(id, delta) {
@@ -1101,17 +866,12 @@
       renderProducts();
       renderCart();
       updateBadges();
-      showToast('Кошик очищено');
+      showToast('Очищено');
     }
 
     function toggleFav(id) {
-      if (favs.includes(id)) {
-        favs = favs.filter(x => x !== id);
-        showToast('Прибрано зі збережених');
-      } else {
-        favs.push(id);
-        showToast('Додано у збережені');
-      }
+      if (favs.includes(id)) favs = favs.filter(x => x !== id);
+      else favs.push(id);
       saveState();
       renderProducts();
       updateBadges();
@@ -1170,12 +930,10 @@
 
         html += `
           <div class="cart-item">
-            <div class="cart-thumb">
-              <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';" />
-            </div>
-            <div class="cart-info">
-              <div class="cart-title">${p.name}</div>
-              <div class="cart-meta">${p.weight} • ${p.price} ₴ за шт</div>
+            <div class="cart-mini-visual">${p.icon}</div>
+            <div style="flex:1;">
+              <div style="font-size:13.5px; font-weight:800;">${p.name}</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">${p.price} ₴ • ${p.weight}</div>
             </div>
             <div class="cart-counter">
               <button onclick="changeQty('${p.id}', -1)">−</button>
@@ -1220,11 +978,9 @@
       renderOrders();
       updateBadges();
 
-      if (tg) {
-        tg.sendData(JSON.stringify(order));
-      }
+      if (tg) tg.sendData(JSON.stringify(order));
 
-      showToast(`Покупку #${order.id} оформлено!`);
+      showToast(`Оформлено #${order.id}`);
       switchTab('orders');
     }
 
@@ -1241,14 +997,12 @@
       emptyEl.style.display = 'none';
       listEl.innerHTML = orders.map(o => `
         <div class="order-card">
-          <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">
-            <span>Чек #${o.id}</span>
-            <span style="color:var(--green);">${o.total} ₴</span>
+          <div style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:6px;">
+            <span>#${o.id}</span>
+            <span style="color:#059669;">${o.total} ₴</span>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-            ${o.date} • Покупець: ${o.customer || 'Гість'}
-          </div>
-          ${o.items.map(i => `<div style="font-size:13px; margin-bottom:3px;">• ${i.name} × ${i.qty} = ${i.price * i.qty} ₴</div>`).join('')}
+          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">${o.date} • ${o.customer}</div>
+          ${o.items.map(i => `<div style="font-size:13px; margin-bottom:2px;">• ${i.name} × ${i.qty} = ${i.price * i.qty} ₴</div>`).join('')}
         </div>
       `).join('');
     }
@@ -1267,27 +1021,22 @@
       profileScreen.style.display = 'block';
 
       document.getElementById('profileName').textContent = authUser.name;
-      document.getElementById('profileMeta').textContent = authUser.phone || 'Особистий акаунт збережено';
-      document.getElementById('avatarLetter').textContent = authUser.name.trim().charAt(0).toUpperCase() || '👤';
+      document.getElementById('profileMeta').textContent = authUser.phone || 'Збережений профіль';
+      document.getElementById('avatarLetter').textContent = authUser.name.trim().charAt(0).toUpperCase() || 'Є';
     }
 
     function loginUser() {
-      const nameInput = document.getElementById('authName').value.trim();
-      const phoneInput = document.getElementById('authPhone').value.trim();
-
-      if (!nameInput) {
-        showToast("Введи ім'я або нікнейм");
+      const nameVal = document.getElementById('authName').value.trim();
+      const phoneVal = document.getElementById('authPhone').value.trim();
+      if (!nameVal) {
+        showToast("Введи ім'я");
         return;
       }
-
-      authUser = {
-        name: nameInput,
-        phone: phoneInput
-      };
+      authUser = { name: nameVal, phone: phoneVal };
       saveState();
       renderCabinet();
       updateBadges();
-      showToast(`Вітаємо, ${authUser.name}!`);
+      showToast(`Вітаємо, ${authUser.name}`);
     }
 
     function editProfile() {
@@ -1305,12 +1054,12 @@
       document.getElementById('authPhone').value = '';
       renderCabinet();
       updateBadges();
-      showToast('Ви вийшли з кабінету');
+      showToast('Вихід виконано');
     }
 
     function openFavorites() {
       if (!favs.length) {
-        showToast('Збережених товарів поки немає');
+        showToast('Обраного поки немає');
         return;
       }
       const list = favs
@@ -1318,7 +1067,7 @@
         .filter(Boolean)
         .map(p => `• ${p.name} — ${p.price} ₴`)
         .join('\n');
-      alert('Збережені товари:\n\n' + list);
+      alert('Обране:\n\n' + list);
     }
 
     function switchTab(tab) {
