@@ -55,19 +55,30 @@
       background-attachment: fixed;
     }
 
+    /* Обмеження ширини на великих екранах ПК */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
     /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
+      background: rgba(9, 12, 20, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 12px 16px;
-      background: rgba(9, 12, 20, 0.86);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
     }
 
     .brand-left {
@@ -371,6 +382,13 @@
       padding: 0 16px;
     }
 
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
     .prod-card {
       background: linear-gradient(180deg, rgba(22, 30, 50, 0.95) 0%, rgba(15, 20, 34, 0.97) 100%);
       border: 1px solid var(--line);
@@ -396,7 +414,7 @@
     }
 
     .badge-mini {
-      background: rgba(9, 12, 20, 0.78);
+      background: rgba(9, 12, 20, 0.8);
       border: 1px solid var(--line-strong);
       color: #cbd5e1;
       font-size: 10px;
@@ -411,7 +429,7 @@
       width: 30px;
       height: 30px;
       border-radius: 10px;
-      background: rgba(9, 12, 20, 0.78);
+      background: rgba(9, 12, 20, 0.8);
       border: 1px solid var(--line-strong);
       color: #fff;
       font-size: 14px;
@@ -421,38 +439,29 @@
       cursor: pointer;
     }
 
+    /* Повна картинка без обрізання */
     .photo-frame {
       width: 100%;
-      height: 120px;
+      height: 152px;
       border-radius: 14px;
-      background: var(--bg-2);
+      background: radial-gradient(circle at 50% 50%, #1d2740 0%, #111829 100%);
       border: 1px solid var(--line);
       margin-bottom: 10px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-fallback {
-      width: 100%;
-      height: 100%;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      padding: 8px;
-      text-align: center;
+      padding: 10px;
+    }
+
+    .photo-frame svg {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
     }
 
     /* Непомітний знак оклику на зображенні */
@@ -460,12 +469,12 @@
       position: absolute;
       top: 36px;
       left: 8px;
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
-      background: rgba(9, 12, 20, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.52);
+      background: rgba(9, 12, 20, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.48);
       font-size: 11px;
       font-weight: 900;
       line-height: 1;
@@ -479,10 +488,9 @@
 
     .subtle-exclaim-btn:hover,
     .subtle-exclaim-btn:active {
-      background: rgba(245, 158, 11, 0.9);
+      background: rgba(245, 158, 11, 0.92);
       color: #090c14;
       border-color: transparent;
-      opacity: 1;
     }
 
     .card-plus-btn {
@@ -674,19 +682,22 @@
     }
 
     .cart-thumb-box {
-      width: 54px;
-      height: 54px;
+      width: 60px;
+      height: 56px;
       border-radius: 12px;
-      overflow: hidden;
       background: var(--bg-2);
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
     }
 
-    .cart-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .cart-thumb-box svg {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
     }
 
     .mode-grid-3 {
@@ -879,7 +890,7 @@
       margin-top: 2px;
     }
 
-    /* Modals (Exclamation Note & Product Details) */
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -924,9 +935,14 @@
       background: rgba(9, 12, 20, 0.92);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
+      padding: 9px 6px 14px;
+    }
+
+    .bottom-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-around;
-      padding: 9px 6px 14px;
     }
 
     .nav-item-btn {
@@ -984,254 +1000,258 @@
 <body>
 
   <header class="topbar">
-    <div class="brand-left">
-      <div class="brand-badge">Є</div>
-      <div>
-        <div class="brand-title">Єгор</div>
-        <div class="brand-sub">Каталог • @V1pexKnow</div>
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <div class="brand-badge">Є</div>
+        <div>
+          <div class="brand-title">Єгор</div>
+          <div class="brand-sub">Каталог • @V1pexKnow</div>
+        </div>
       </div>
-    </div>
 
-    <div class="topbar-right">
-      <a class="tg-link-pill" href="https://t.me/V1pexKnow" target="_blank">✉ @V1pexKnow</a>
-      <button class="top-action-btn" onclick="switchTab('profile')">Профіль</button>
+      <div class="topbar-right">
+        <a class="tg-link-pill" href="https://t.me/V1pexKnow" target="_blank">✉ @V1pexKnow</a>
+        <button class="top-action-btn" onclick="switchTab('profile')">Профіль</button>
+      </div>
     </div>
   </header>
 
   <div class="toast-banner" id="toast"></div>
 
-  <!-- ГОЛОВНА -->
-  <main id="screen-home" class="screen active">
-    <section class="hero-panel">
-      <div class="hero-top">
-        <div>
-          <div class="hero-kicker">● Особисті повідомлення: @V1pexKnow</div>
-          <div class="hero-h1">Каталог товарів Єгор</div>
-          <div class="hero-p">Обирай товари, натискаючи на фото чи картку, збирай кошик та пиши в особисті повідомлення @V1pexKnow.</div>
+  <div class="app-shell">
+    <!-- ГОЛОВНА -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-panel">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">● Особисті повідомлення: @V1pexKnow</div>
+            <div class="hero-h1">Каталог товарів Єгор</div>
+            <div class="hero-p">Обирай товари, збирай кошик та пиши в особисті повідомлення @V1pexKnow.</div>
+          </div>
+          <div class="hero-counter-box">
+            <div class="hero-counter-num" id="totalItemsNum">6</div>
+            <div class="hero-counter-lbl">позицій</div>
+          </div>
         </div>
-        <div class="hero-counter-box">
-          <div class="hero-counter-num" id="totalItemsNum">6</div>
-          <div class="hero-counter-lbl">позицій</div>
+
+        <div class="hero-btns-grid">
+          <button class="hero-sub-btn" onclick="addStarterPack()">⚡ Набір ×1</button>
+          <button class="hero-sub-btn" onclick="switchTab('cart')">🛒 Кошик</button>
+          <a class="hero-sub-btn primary" href="https://t.me/V1pexKnow" target="_blank">💬 Написати</a>
+        </div>
+      </section>
+
+      <section class="controls-block">
+        <div class="search-flex">
+          <input type="text" class="search-box" id="searchInput" placeholder="Пошук товару..." oninput="renderCatalog()" />
+          <button class="reset-btn" onclick="resetFilters()">Скинути</button>
+        </div>
+
+        <div class="cat-row">
+          <button class="cat-chip active" data-cat="all" onclick="setCategory('all', this)">Усе</button>
+          <button class="cat-chip" data-cat="bakery" onclick="setCategory('bakery', this)">🥐 Випічка</button>
+          <button class="cat-chip" data-cat="sweet" onclick="setCategory('sweet', this)">🍬 Солодощі</button>
+          <button class="cat-chip" data-cat="snacks" onclick="setCategory('snacks', this)">🍿 Снеки</button>
+          <button class="cat-chip" data-cat="tea" onclick="setCategory('tea', this)">☕ До чаю</button>
+        </div>
+
+        <div class="sort-row">
+          <div class="sort-pills">
+            <button class="sort-chip active" data-sort="default" onclick="setSort('default', this)">Підбірка</button>
+            <button class="sort-chip" data-sort="asc" onclick="setSort('asc', this)">Дешевші</button>
+            <button class="sort-chip" data-sort="desc" onclick="setSort('desc', this)">Дорожчі</button>
+          </div>
+          <div style="font-size:12px; color:var(--ink-dim); font-weight:700;" id="shownCountText">Показано: 6</div>
+        </div>
+      </section>
+
+      <div class="section-bar">
+        <div class="section-bar-title">Усі продукти</div>
+        <button class="section-bar-action" onclick="switchTab('cart')">До кошика ›</button>
+      </div>
+
+      <div class="grid-2" id="catalogGrid"></div>
+    </main>
+
+    <!-- КОШИК -->
+    <main id="screen-cart" class="screen">
+      <div class="screen-title">Кошик</div>
+
+      <div id="cartEmptyState" class="card-panel" style="text-align:center;">
+        <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Кошик порожній</div>
+        <div style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Додай продукти з головної або швидкими кнопками нижче.</div>
+        <button class="btn-primary-grad" onclick="switchTab('home')">Перейти до каталогу</button>
+
+        <div class="quick-grid-3">
+          <button class="quick-chip-btn" onclick="changeQty('croissant-choco', 1)">+ Круасан (15 ₴)</button>
+          <button class="quick-chip-btn" onclick="changeQty('jelly-belt', 1)">+ Желейка (10 ₴)</button>
+          <button class="quick-chip-btn" onclick="changeQty('sugar-stick', 1)">+ Цукор (2 ₴)</button>
         </div>
       </div>
 
-      <div class="hero-btns-grid">
-        <button class="hero-sub-btn" onclick="addStarterPack()">⚡ Набір ×1</button>
-        <button class="hero-sub-btn" onclick="switchTab('cart')">🛒 Кошик</button>
-        <a class="hero-sub-btn primary" href="https://t.me/V1pexKnow" target="_blank">💬 Написати</a>
-      </div>
-    </section>
+      <div id="cartFilledState" style="display:none;">
+        <div id="cartLinesList"></div>
 
-    <section class="controls-block">
-      <div class="search-flex">
-        <input type="text" class="search-box" id="searchInput" placeholder="Пошук товару..." oninput="renderCatalog()" />
-        <button class="reset-btn" onclick="resetFilters()">Скинути</button>
-      </div>
+        <div class="card-panel">
+          <div class="panel-heading">Параметри заявки для @V1pexKnow</div>
 
-      <div class="cat-row">
-        <button class="cat-chip active" data-cat="all" onclick="setCategory('all', this)">Усе</button>
-        <button class="cat-chip" data-cat="bakery" onclick="setCategory('bakery', this)">🥐 Випічка</button>
-        <button class="cat-chip" data-cat="sweet" onclick="setCategory('sweet', this)">🍬 Солодощі</button>
-        <button class="cat-chip" data-cat="snacks" onclick="setCategory('snacks', this)">🍿 Снеки</button>
-        <button class="cat-chip" data-cat="tea" onclick="setCategory('tea', this)">☕ До чаю</button>
-      </div>
+          <div class="mode-grid-3">
+            <button type="button" class="mode-btn active" data-mode="Особисті повідомлення" onclick="pickMode(this)">Особисті ПП</button>
+            <button type="button" class="mode-btn" data-mode="Самовивіз" onclick="pickMode(this)">Самовивіз</button>
+            <button type="button" class="mode-btn" data-mode="Доставка" onclick="pickMode(this)">Доставка</button>
+          </div>
 
-      <div class="sort-row">
-        <div class="sort-pills">
-          <button class="sort-chip active" data-sort="default" onclick="setSort('default', this)">Підбірка</button>
-          <button class="sort-chip" data-sort="asc" onclick="setSort('asc', this)">Дешевші</button>
-          <button class="sort-chip" data-sort="desc" onclick="setSort('desc', this)">Дорожчі</button>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkUrgent" checked />
+            <span>Показати справжній товар в особистих повідомленнях</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkAutoCopy" checked />
+            <span>Автоматично копіювати текст перед переходом у чат</span>
+          </label>
+
+          <div class="sum-row">
+            <span>Кількість одиниць:</span>
+            <span id="cartTotalQty" style="font-weight:800; color:#fff;">0 шт</span>
+          </div>
+          <div class="sum-row">
+            <span>Особисті повідомлення:</span>
+            <span style="font-weight:800; color:#93c5fd;">@V1pexKnow</span>
+          </div>
+          <div class="sum-total-row">
+            <span>До сплати:</span>
+            <span id="cartTotalPrice">0 ₴</span>
+          </div>
+
+          <button class="btn-primary-grad" onclick="checkoutOrder()">Оформити та написати @V1pexKnow</button>
+          <button class="btn-secondary-dark" onclick="copyCartPreview()">📋 Скопіювати список товарів</button>
+          <button class="btn-secondary-dark" onclick="clearCart()">🗑 Очистити кошик</button>
+
+          <div class="order-confirmation-box" id="orderConfirmBox">
+            <div style="font-size:15px; font-weight:900; color:#34d399;">
+              Напишіть в особисті повідомлення: @V1pexKnow
+            </div>
+            <div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px;">
+              Справжній товар та деталі покупки чекають в особистих повідомленнях @V1pexKnow:
+            </div>
+            <div class="order-preview-pre" id="orderConfirmText"></div>
+            <a class="btn-primary-grad" id="orderTgLink" href="https://t.me/V1pexKnow" target="_blank">
+              Перейти в особисті повідомлення @V1pexKnow
+            </a>
+            <button class="btn-secondary-dark" onclick="copyOrderAgain()">Скопіювати текст ще раз</button>
+          </div>
         </div>
-        <div style="font-size:12px; color:var(--ink-dim); font-weight:700;" id="shownCountText">Показано: 6</div>
       </div>
-    </section>
+    </main>
 
-    <div class="section-bar">
-      <div class="section-bar-title">Усі продукти</div>
-      <button class="section-bar-action" onclick="switchTab('cart')">До кошика ›</button>
-    </div>
+    <!-- ПОКУПКИ -->
+    <main id="screen-orders" class="screen">
+      <div class="screen-title">Мої покупки</div>
 
-    <div class="grid-2" id="catalogGrid"></div>
-  </main>
-
-  <!-- КОШИК -->
-  <main id="screen-cart" class="screen">
-    <div class="screen-title">Кошик</div>
-
-    <div id="cartEmptyState" class="card-panel" style="text-align:center;">
-      <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Кошик порожній</div>
-      <div style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Додай продукти з головної або швидкими кнопками нижче.</div>
-      <button class="btn-primary-grad" onclick="switchTab('home')">Перейти до каталогу</button>
-
-      <div class="quick-grid-3">
-        <button class="quick-chip-btn" onclick="changeQty('croissant-choco', 1)">+ Круасан (15 ₴)</button>
-        <button class="quick-chip-btn" onclick="changeQty('jelly-belt', 1)">+ Желейка (10 ₴)</button>
-        <button class="quick-chip-btn" onclick="changeQty('sugar-stick', 1)">+ Цукор (2 ₴)</button>
+      <div id="ordersEmptyBox" class="card-panel" style="text-align:center;">
+        <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Покупок поки немає</div>
+        <div style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Оформлені заявки з'являться тут разом із кнопкою переходу в лічку @V1pexKnow.</div>
+        <button class="btn-primary-grad" onclick="switchTab('home')">Обрати товари</button>
       </div>
-    </div>
 
-    <div id="cartFilledState" style="display:none;">
-      <div id="cartLinesList"></div>
+      <div id="ordersCardsList"></div>
+    </main>
+
+    <!-- ПРОФІЛЬ -->
+    <main id="screen-profile" class="screen">
+      <div class="screen-title">Профіль</div>
 
       <div class="card-panel">
-        <div class="panel-heading">Параметри заявки для @V1pexKnow</div>
-
-        <div class="mode-grid-3">
-          <button type="button" class="mode-btn active" data-mode="Особисті повідомлення" onclick="pickMode(this)">Особисті ПП</button>
-          <button type="button" class="mode-btn" data-mode="Самовивіз" onclick="pickMode(this)">Самовивіз</button>
-          <button type="button" class="mode-btn" data-mode="Доставка" onclick="pickMode(this)">Доставка</button>
+        <div class="prof-top-card">
+          <div class="prof-avatar" id="profAvatarLetter">Є</div>
+          <div>
+            <div style="font-size:18px; font-weight:900;" id="profNameHeading">Користувач</div>
+            <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;" id="profSubHeading">Зв'язок в особистих повідомленнях: @V1pexKnow</div>
+            <span class="prof-status-pill">● Профіль активний</span>
+          </div>
         </div>
 
+        <div class="stats-row-3">
+          <div class="stat-card">
+            <div class="stat-num" id="pStatCart">0</div>
+            <div class="stat-label">У кошику</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="pStatFav">0</div>
+            <div class="stat-label">В обраному</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="pStatOrders">0</div>
+            <div class="stat-label">Заявок</div>
+          </div>
+        </div>
+
+        <label class="lbl-field" for="inpProfName">Ім'я або нікнейм у профілі</label>
+        <input type="text" class="inp-field" id="inpProfName" placeholder="Введи своє ім'я" />
+
+        <label class="lbl-field" for="inpProfCity">Місто або коментар для @V1pexKnow</label>
+        <input type="text" class="inp-field" id="inpProfCity" placeholder="Наприклад: Прилуки або побажання" />
+
         <label class="checkbox-row">
-          <input type="checkbox" id="chkUrgent" checked />
-          <span>Уточнити наявність в особистих повідомленнях</span>
+          <input type="checkbox" id="chkProfNotify" checked />
+          <span>Підказувати @V1pexKnow після кожного оформлення</span>
         </label>
 
         <label class="checkbox-row">
-          <input type="checkbox" id="chkAutoCopy" checked />
-          <span>Автоматично копіювати текст перед переходом у чат</span>
+          <input type="checkbox" id="chkProfCompact" />
+          <span>Зберігати мої нотатки у профілі на цьому пристрої</span>
         </label>
 
-        <div class="sum-row">
-          <span>Кількість одиниць:</span>
-          <span id="cartTotalQty" style="font-weight:800; color:#fff;">0 шт</span>
-        </div>
-        <div class="sum-row">
-          <span>Особисті повідомлення:</span>
-          <span style="font-weight:800; color:#93c5fd;">@V1pexKnow</span>
-        </div>
-        <div class="sum-total-row">
-          <span>До сплати:</span>
-          <span id="cartTotalPrice">0 ₴</span>
-        </div>
+        <button class="btn-primary-grad" onclick="saveProfile()">Зберегти профіль</button>
+        <button class="btn-secondary-dark" onclick="clearProfile()">Очистити дані профілю</button>
+      </div>
 
-        <button class="btn-primary-grad" onclick="checkoutOrder()">Оформити та написати @V1pexKnow</button>
-        <button class="btn-secondary-dark" onclick="copyCartPreview()">📋 Скопіювати список товарів</button>
-        <button class="btn-secondary-dark" onclick="clearCart()">🗑 Очистити кошик</button>
+      <div class="card-panel">
+        <div class="panel-heading">Швидкі дії профілю</div>
 
-        <div class="order-confirmation-box" id="orderConfirmBox">
-          <div style="font-size:15px; font-weight:900; color:#34d399;">
-            Напишіть в особисті повідомлення: @V1pexKnow
+        <button class="prof-menu-btn" onclick="openFavList()">
+          <div>
+            <div>🤍 Обрані товари</div>
+            <div class="prof-menu-sub">Переглянути відкладені позиції</div>
           </div>
-          <div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px;">
-            Справжній товар та деталі покупки чекають в особистих повідомленнях @V1pexKnow:
+          <span id="profFavBadge">0 ›</span>
+        </button>
+
+        <button class="prof-menu-btn" onclick="switchTab('orders')">
+          <div>
+            <div>🧾 Історія покупок</div>
+            <div class="prof-menu-sub">Усі сформовані заявки та тексти</div>
           </div>
-          <div class="order-preview-pre" id="orderConfirmText"></div>
-          <a class="btn-primary-grad" id="orderTgLink" href="https://t.me/V1pexKnow" target="_blank">
-            Перейти в особисті повідомлення @V1pexKnow
-          </a>
-          <button class="btn-secondary-dark" onclick="copyOrderAgain()">Скопіювати текст ще раз</button>
-        </div>
+          <span id="profOrdersBadge">0 ›</span>
+        </button>
+
+        <button class="prof-menu-btn" onclick="switchTab('cart')">
+          <div>
+            <div>🛒 Мій кошик</div>
+            <div class="prof-menu-sub">Перейти до оформлення замовлення</div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button class="prof-menu-btn" onclick="window.open('https://t.me/V1pexKnow', '_blank')">
+          <div>
+            <div>✉ Написати @V1pexKnow в особисті</div>
+            <div class="prof-menu-sub">Прямий чат для уточнення справжнього товару</div>
+          </div>
+          <span>↗</span>
+        </button>
+
+        <button class="prof-menu-btn" onclick="showToast('Дані профілю та кошика збережено локально')">
+          <div>
+            <div>🛡 Стан збереження даних</div>
+            <div class="prof-menu-sub">Локальне сховище пристрою працює нормально</div>
+          </div>
+          <span style="color:#34d399;">OK</span>
+        </button>
       </div>
-    </div>
-  </main>
-
-  <!-- ПОКУПКИ -->
-  <main id="screen-orders" class="screen">
-    <div class="screen-title">Мої покупки</div>
-
-    <div id="ordersEmptyBox" class="card-panel" style="text-align:center;">
-      <div style="font-size:18px; font-weight:800; margin-bottom:6px;">Покупок поки немає</div>
-      <div style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Оформлені заявки з'являться тут разом із кнопкою переходу в лічку @V1pexKnow.</div>
-      <button class="btn-primary-grad" onclick="switchTab('home')">Обрати товари</button>
-    </div>
-
-    <div id="ordersCardsList"></div>
-  </main>
-
-  <!-- ПРОФІЛЬ -->
-  <main id="screen-profile" class="screen">
-    <div class="screen-title">Профіль</div>
-
-    <div class="card-panel">
-      <div class="prof-top-card">
-        <div class="prof-avatar" id="profAvatarLetter">Є</div>
-        <div>
-          <div style="font-size:18px; font-weight:900;" id="profNameHeading">Користувач</div>
-          <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;" id="profSubHeading">Зв'язок в особистих повідомленнях: @V1pexKnow</div>
-          <span class="prof-status-pill">● Профіль активний</span>
-        </div>
-      </div>
-
-      <div class="stats-row-3">
-        <div class="stat-card">
-          <div class="stat-num" id="pStatCart">0</div>
-          <div class="stat-label">У кошику</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="pStatFav">0</div>
-          <div class="stat-label">В обраному</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="pStatOrders">0</div>
-          <div class="stat-label">Заявок</div>
-        </div>
-      </div>
-
-      <label class="lbl-field" for="inpProfName">Ім'я або нікнейм у профілі</label>
-      <input type="text" class="inp-field" id="inpProfName" placeholder="Введи своє ім'я" />
-
-      <label class="lbl-field" for="inpProfCity">Місто або коментар для @V1pexKnow</label>
-      <input type="text" class="inp-field" id="inpProfCity" placeholder="Наприклад: Прилуки або побажання" />
-
-      <label class="checkbox-row">
-        <input type="checkbox" id="chkProfNotify" checked />
-        <span>Підказувати @V1pexKnow після кожного оформлення</span>
-      </label>
-
-      <label class="checkbox-row">
-        <input type="checkbox" id="chkProfCompact" />
-        <span>Зберігати мої нотатки у профілі на цьому пристрої</span>
-      </label>
-
-      <button class="btn-primary-grad" onclick="saveProfile()">Зберегти профіль</button>
-      <button class="btn-secondary-dark" onclick="clearProfile()">Очистити дані профілю</button>
-    </div>
-
-    <div class="card-panel">
-      <div class="panel-heading">Швидкі дії профілю</div>
-
-      <button class="prof-menu-btn" onclick="openFavList()">
-        <div>
-          <div>🤍 Обрані товари</div>
-          <div class="prof-menu-sub">Переглянути відкладені позиції</div>
-        </div>
-        <span id="profFavBadge">0 ›</span>
-      </button>
-
-      <button class="prof-menu-btn" onclick="switchTab('orders')">
-        <div>
-          <div>🧾 Історія покупок</div>
-          <div class="prof-menu-sub">Усі сформовані заявки та тексти</div>
-        </div>
-        <span id="profOrdersBadge">0 ›</span>
-      </button>
-
-      <button class="prof-menu-btn" onclick="switchTab('cart')">
-        <div>
-          <div>🛒 Мій кошик</div>
-          <div class="prof-menu-sub">Перейти до оформлення замовлення</div>
-        </div>
-        <span>›</span>
-      </button>
-
-      <button class="prof-menu-btn" onclick="window.open('https://t.me/V1pexKnow', '_blank')">
-        <div>
-          <div>✉ Написати @V1pexKnow в особисті</div>
-          <div class="prof-menu-sub">Прямий чат для уточнення справжнього товару</div>
-        </div>
-        <span>↗</span>
-      </button>
-
-      <button class="prof-menu-btn" onclick="showToast('Дані профілю та кошика збережено локально')">
-        <div>
-          <div>🛡 Стан збереження даних</div>
-          <div class="prof-menu-sub">Локальне сховище пристрою працює нормально</div>
-        </div>
-        <span style="color:#34d399;">OK</span>
-      </button>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <!-- Модальне вікно по знаку оклику (!) на фото -->
   <div class="modal-overlay" id="exclaimModal" onclick="closeExclaimModal(event)">
@@ -1263,7 +1283,7 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-        <div id="detImgWrap" style="width:86px; height:74px; border-radius:14px; overflow:hidden; background:var(--bg-2); flex-shrink:0;"></div>
+        <div id="detImgWrap" style="width:92px; height:80px; border-radius:14px; background:var(--bg-2); flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:6px;"></div>
         <div>
           <div style="font-size:17px; font-weight:900; line-height:1.25;" id="detName">Назва</div>
           <div style="font-size:12.5px; color:var(--ink-soft); margin-top:4px;" id="detMeta">Вага • Ціна</div>
@@ -1283,25 +1303,27 @@
     </div>
   </div>
 
-  <!-- Нижня навігація (названо «Профіль») -->
+  <!-- Нижня навігація -->
   <nav class="bottom-nav">
-    <button class="nav-item-btn active" id="nav-home" onclick="switchTab('home')">
-      <span>🏠</span>
-      <span>Головна</span>
-    </button>
-    <button class="nav-item-btn" id="nav-cart" onclick="switchTab('cart')">
-      <span class="nav-count-badge" id="navCartBadge">0</span>
-      <span>🛒</span>
-      <span id="navCartLabel">Кошик</span>
-    </button>
-    <button class="nav-item-btn" id="nav-orders" onclick="switchTab('orders')">
-      <span>🧾</span>
-      <span>Покупки</span>
-    </button>
-    <button class="nav-item-btn" id="nav-profile" onclick="switchTab('profile')">
-      <span>👤</span>
-      <span>Профіль</span>
-    </button>
+    <div class="bottom-nav-inner">
+      <button class="nav-item-btn active" id="nav-home" onclick="switchTab('home')">
+        <span>🏠</span>
+        <span>Головна</span>
+      </button>
+      <button class="nav-item-btn" id="nav-cart" onclick="switchTab('cart')">
+        <span class="nav-count-badge" id="navCartBadge">0</span>
+        <span>🛒</span>
+        <span id="navCartLabel">Кошик</span>
+      </button>
+      <button class="nav-item-btn" id="nav-orders" onclick="switchTab('orders')">
+        <span>🧾</span>
+        <span>Покупки</span>
+      </button>
+      <button class="nav-item-btn" id="nav-profile" onclick="switchTab('profile')">
+        <span>👤</span>
+        <span>Профіль</span>
+      </button>
+    </div>
   </nav>
 
   <script>
@@ -1312,6 +1334,7 @@
       tg.expand();
     }
 
+    // Повна ілюстрація без обрізання для кожного товару
     const PRODUCTS = [
       {
         id: 'croissant-choco',
@@ -1321,7 +1344,12 @@
         category: 'bakery',
         catName: 'Випічка',
         badge: 'ХІТ',
-        img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <path d="M24 72 C22 50, 44 34, 80 34 C116 34, 138 50, 136 72 C122 82, 98 84, 80 78 C62 84, 38 82, 24 72 Z" fill="#e69a38" stroke="#8a4708" stroke-width="2.5"/>
+          <path d="M44 69 C44 48, 60 36, 80 36 C100 36, 116 48, 116 69" fill="none" stroke="#b86914" stroke-width="2.2"/>
+          <ellipse cx="80" cy="64" rx="14" ry="8" fill="#3b1808"/>
+          <path d="M72 62 Q80 57 88 62" fill="none" stroke="#7c3a1d" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
         desc: 'Круасан Prestige з шоколадною начинкою. Підходить для перекусу чи до чаю або кави.'
       },
       {
@@ -1332,7 +1360,13 @@
         category: 'bakery',
         catName: 'Випічка',
         badge: 'ТОП',
-        img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <path d="M24 72 C22 50, 44 34, 80 34 C116 34, 138 50, 136 72 C122 82, 98 84, 80 78 C62 84, 38 82, 24 72 Z" fill="#f2ad49" stroke="#964b0b" stroke-width="2.5"/>
+          <path d="M44 69 C44 48, 60 36, 80 36 C100 36, 116 48, 116 69" fill="none" stroke="#c47419" stroke-width="2.2"/>
+          <ellipse cx="80" cy="64" rx="15" ry="8.5" fill="#e11d48"/>
+          <circle cx="75" cy="63" r="2" fill="#fda4af"/>
+          <circle cx="85" cy="65" r="2" fill="#fda4af"/>
+        </svg>`,
         desc: 'Круасан Prestige з яблучно-полуничною начинкою для любителів ягідної випічки.'
       },
       {
@@ -1343,7 +1377,13 @@
         category: 'sweet',
         catName: 'Солодощі',
         badge: 'СОЛОДКЕ',
-        img: 'https://images.unsplash.com/photo-1582058091505-f87a4e55a40f?auto=format&fit=crop&w=600&q=80',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <path d="M20 74 C36 28, 64 90, 82 48 C100 12, 124 84, 142 36" fill="none" stroke="#ec4899" stroke-width="11" stroke-linecap="round"/>
+          <path d="M20 74 C36 28, 64 90, 82 48 C100 12, 124 84, 142 36" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
+          <circle cx="28" cy="56" r="2.2" fill="#fff"/>
+          <circle cx="78" cy="56" r="2.2" fill="#fff"/>
+          <circle cx="126" cy="56" r="2.2" fill="#fff"/>
+        </svg>`,
         desc: 'Яскрава желейна стрічка Belts у зручному форматі для солодкого перекусу.'
       },
       {
@@ -1354,7 +1394,14 @@
         category: 'snacks',
         catName: 'Снеки',
         badge: 'ВЕЛИКА',
-        img: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=600&q=80',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="34" y="54" width="54" height="14" rx="7" transform="rotate(-18 61 61)" fill="#facc15" stroke="#b45309" stroke-width="2.2"/>
+          <rect x="64" y="64" width="56" height="14" rx="7" transform="rotate(12 92 71)" fill="#fbbf24" stroke="#b45309" stroke-width="2.2"/>
+          <rect x="52" y="34" width="54" height="14" rx="7" transform="rotate(6 79 41)" fill="#fde047" stroke="#b45309" stroke-width="2.2"/>
+          <circle cx="52" cy="58" r="2" fill="#d97706"/>
+          <circle cx="76" cy="41" r="2" fill="#d97706"/>
+          <circle cx="96" cy="72" r="2" fill="#d97706"/>
+        </svg>`,
         desc: 'Велика упаковка хрустких кукурудзяних паличок «Хрустишка» зі смаком сиру.'
       },
       {
@@ -1365,7 +1412,13 @@
         category: 'snacks',
         catName: 'Снеки',
         badge: 'СНЕК',
-        img: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <ellipse cx="56" cy="62" rx="26" ry="16" transform="rotate(-15 56 62)" fill="#eab308" stroke="#854d0e" stroke-width="2.4"/>
+          <ellipse cx="82" cy="54" rx="26" ry="16" transform="rotate(10 82 54)" fill="#facc15" stroke="#854d0e" stroke-width="2.4"/>
+          <ellipse cx="104" cy="66" rx="24" ry="15" transform="rotate(-8 104 66)" fill="#ca8a04" stroke="#713f12" stroke-width="2.4"/>
+          <circle cx="80" cy="54" r="3" fill="#b91c1c" opacity="0.65"/>
+          <circle cx="103" cy="66" r="3" fill="#b91c1c" opacity="0.65"/>
+        </svg>`,
         desc: 'Картопляні чипси «Досхочу» зі смаком бекону у компактній пачці 60 г.'
       },
       {
@@ -1376,7 +1429,14 @@
         category: 'tea',
         catName: 'До чаю',
         badge: 'СТІК',
-        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <g transform="rotate(-16 80 55)">
+            <rect x="22" y="42" width="116" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.2"/>
+            <line x1="36" y1="42" x2="36" y2="68" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3"/>
+            <line x1="124" y1="42" x2="124" y2="68" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3"/>
+            <text x="80" y="59" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">SUGAR • СВОЯ ЛІНІЯ</text>
+          </g>
+        </svg>`,
         desc: 'Порційний стік цукру «Своя Лінія» для чаю або кави.'
       }
     ];
@@ -1471,16 +1531,7 @@
             </div>
 
             <div class="photo-frame" onclick="openDetailModal('${p.id}')">
-              <img
-                src="${p.img}"
-                alt="${p.name}"
-                loading="lazy"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="photo-fallback">
-                <div>📷 ${p.catName}</div>
-                <div style="font-size:10px; color:var(--ink-dim);">Ілюстрація товару</div>
-              </div>
+              ${p.art}
 
               <button
                 type="button"
@@ -1540,7 +1591,7 @@
       if (!p) return;
       activeDetailId = id;
       document.getElementById('detCatChip').textContent = p.catName;
-      document.getElementById('detImgWrap').innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover;" />`;
+      document.getElementById('detImgWrap').innerHTML = p.art;
       document.getElementById('detName').textContent = p.name;
       document.getElementById('detMeta').textContent = `${p.weight} • ${p.price} ₴`;
       document.getElementById('detDesc').textContent = p.desc;
@@ -1684,9 +1735,7 @@
 
         html += `
           <div class="cart-item-box">
-            <div class="cart-thumb-box">
-              <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';" />
-            </div>
+            <div class="cart-thumb-box">${p.art}</div>
             <div style="flex:1;">
               <div style="font-size:13.5px; font-weight:800;">${p.name}</div>
               <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">${p.price} ₴ • ${p.weight} • Сума: ${p.price * qty} ₴</div>
