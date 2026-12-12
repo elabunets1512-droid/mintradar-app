@@ -107,7 +107,7 @@
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
       font-weight: 900;
-      font-size: 17px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -842,7 +842,7 @@
       border-radius: 18px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -1056,7 +1056,7 @@
 </head>
 <body>
 
-  <!-- Перше вікно реєстрації (тільки нік + пароль "веселка" для indus228) -->
+  <!-- Перше вікно реєстрації (нік + пароль "веселка" для indus228) -->
   <div class="register-gate" id="firstRegisterGate">
     <div class="register-box">
       <div class="badge-mini" style="display:inline-block; margin-bottom:10px;">РЕЄСТРАЦІЯ</div>
@@ -1124,7 +1124,7 @@
             <div class="hero-p">Обирай товари, збирай кошик та пиши в особисті повідомлення @V1pexKnow.</div>
           </div>
           <div class="hero-counter-box">
-            <div class="hero-counter-num" id="totalItemsNum">6</div>
+            <div class="hero-counter-num" id="totalItemsNum">19</div>
             <div class="hero-counter-lbl">позицій</div>
           </div>
         </div>
@@ -1147,6 +1147,7 @@
           <button class="cat-chip" data-cat="bakery" onclick="setCategory('bakery', this)">🥐 Випічка</button>
           <button class="cat-chip" data-cat="sweet" onclick="setCategory('sweet', this)">🍬 Солодощі</button>
           <button class="cat-chip" data-cat="snacks" onclick="setCategory('snacks', this)">🍿 Снеки</button>
+          <button class="cat-chip" data-cat="drinks" onclick="setCategory('drinks', this)">🧃 Напої</button>
           <button class="cat-chip" data-cat="tea" onclick="setCategory('tea', this)">☕ До чаю</button>
         </div>
 
@@ -1156,7 +1157,7 @@
             <button class="sort-chip" data-sort="asc" onclick="setSort('asc', this)">Дешевші</button>
             <button class="sort-chip" data-sort="desc" onclick="setSort('desc', this)">Дорожчі</button>
           </div>
-          <div style="font-size:12px; color:var(--ink-dim); font-weight:700;" id="shownCountText">Показано: 6</div>
+          <div style="font-size:12px; color:var(--ink-dim); font-weight:700;" id="shownCountText">Показано: 19</div>
         </div>
       </section>
 
@@ -1178,9 +1179,9 @@
         <button class="btn-primary-grad" onclick="switchTab('home')">Перейти до каталогу</button>
 
         <div class="quick-grid-3">
-          <button class="quick-chip-btn" onclick="changeQty('croissant-choco', 1)">+ Круасан (15 ₴)</button>
-          <button class="quick-chip-btn" onclick="changeQty('jelly-belt', 1)">+ Желейка (10 ₴)</button>
-          <button class="quick-chip-btn" onclick="changeQty('khrustyshka-big', 1)">+ Хрустишка (40 ₴)</button>
+          <button class="quick-chip-btn" onclick="changeQty('chuvs-bar', 1)">+ CHUVS (10 ₴)</button>
+          <button class="quick-chip-btn" onclick="changeQty('vinni-apple-strawberry', 1)">+ Сік Вінні (15 ₴)</button>
+          <button class="quick-chip-btn" onclick="changeQty('gonzo-baguettes', 1)">+ Gonzo (15 ₴)</button>
         </div>
       </div>
 
@@ -1421,6 +1422,7 @@
     }
 
     const PRODUCTS = [
+      // Базові товари
       {
         id: 'croissant-choco',
         name: 'Круасан Prestige з шоколадною начинкою',
@@ -1523,6 +1525,245 @@
           </g>
         </svg>`,
         desc: 'Порційний стік цукру «Своя Лінія» для чаю або кави.'
+      },
+
+      // Партія по 10 грн
+      {
+        id: 'chuvs-bar',
+        name: 'Батончик CHUVS з яблучним пюре, вафлею та арахісом',
+        weight: '1 шт',
+        price: 10,
+        category: 'sweet',
+        catName: 'Солодощі',
+        badge: '10 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="16" y="34" width="128" height="42" rx="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+          <path d="M24 34 H82 L70 76 H24 Z" fill="#a21caf"/>
+          <text x="51" y="58" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">CHUVS</text>
+          <rect x="86" y="46" width="44" height="22" rx="4" fill="#5c2810" stroke="#f59e0b" stroke-width="1.2"/>
+          <circle cx="127" cy="43" r="9" fill="#86198f" stroke="#fff" stroke-width="1.2"/>
+          <text x="127" y="46" font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle">35%</text>
+        </svg>`,
+        desc: 'Глазурований батончик CHUVS (Saleks) з яблучним пюре, вафлею та арахісом.'
+      },
+      {
+        id: 'smaksyrok-cherry',
+        name: 'СмакСирок з вишневою начинкою',
+        weight: '1 шт',
+        price: 10,
+        category: 'sweet',
+        catName: 'Солодощі',
+        badge: '10 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="18" y="32" width="110" height="36" rx="8" transform="rotate(-10 73 50)" fill="#f8fafc" stroke="#be123c" stroke-width="2"/>
+          <rect x="14" y="36" width="14" height="34" rx="3" transform="rotate(-10 21 53)" fill="#be123c"/>
+          <text x="72" y="52" font-size="10" font-weight="900" fill="#be123c" text-anchor="middle" transform="rotate(-10 72 52)">СмакСирок</text>
+          <rect x="64" y="62" width="76" height="26" rx="7" fill="#3e1c0a" stroke="#1e0d04" stroke-width="2"/>
+          <circle cx="72" cy="75" r="9" fill="#fef3c7"/>
+          <circle cx="72" cy="75" r="4.5" fill="#e11d48"/>
+        </svg>`,
+        desc: 'Глазурований сирок «СмакСирок» з ніжною вишневою начинкою.'
+      },
+      {
+        id: 'fitplan-coconut',
+        name: 'Батончик-мюслі FITPLAN Кокос (Vale)',
+        weight: '1 шт',
+        price: 10,
+        category: 'sweet',
+        catName: 'Солодощі',
+        badge: '10 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="16" y="35" width="128" height="40" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="36" cy="55" r="12" fill="#78350f"/>
+          <circle cx="36" cy="55" r="8" fill="#fff"/>
+          <text x="86" y="56" font-size="12" font-weight="900" fill="#0f172a" text-anchor="middle"><tspan fill="#0284c7">FIT</tspan>PLAN</text>
+          <text x="86" y="68" font-size="7.5" font-weight="800" fill="#0284c7" text-anchor="middle">COCONUT</text>
+        </svg>`,
+        desc: 'Батончик-мюслі FITPLAN зі смаком кокоса, родзинками та кукурудзяними пластівцями.'
+      },
+      {
+        id: 'pulsar-peanut',
+        name: 'Протеїновий батончик PULSAR з арахісовою пастою',
+        weight: '20% протеїну',
+        price: 10,
+        category: 'sweet',
+        catName: 'Солодощі',
+        badge: '10 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="14" y="37" width="132" height="36" rx="4" fill="#1e3a8a" stroke="#172554" stroke-width="2"/>
+          <polygon points="34,55 68,42 118,42 108,68 46,68" fill="#0284c7" stroke="#facc15" stroke-width="2"/>
+          <text x="76" y="59" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">PULSAR</text>
+          <text x="131" y="55" font-size="8" font-weight="900" fill="#facc15" text-anchor="middle">20%</text>
+        </svg>`,
+        desc: 'Протеїновий батончик PULSAR (20% протеїну) з насиченим смаком арахісової пасти.'
+      },
+      {
+        id: 'fitplan-blueberry',
+        name: 'Батончик-мюслі FITPLAN Чорниця (Vale)',
+        weight: '1 шт',
+        price: 10,
+        category: 'sweet',
+        catName: 'Солодощі',
+        badge: '10 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="16" y="35" width="128" height="40" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="33" cy="50" r="6" fill="#1e1b4b"/>
+          <circle cx="43" cy="58" r="6" fill="#312e81"/>
+          <circle cx="31" cy="62" r="5.5" fill="#1e1b4b"/>
+          <text x="90" y="56" font-size="12" font-weight="900" fill="#0f172a" text-anchor="middle">FITPLAN</text>
+          <text x="90" y="68" font-size="7.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">BLUEBERRY</text>
+        </svg>`,
+        desc: 'Батончик-мюслі FITPLAN з чорницею, родзинками та хрусткими пластівцями.'
+      },
+
+      // Партія по 15 грн
+      {
+        id: 'sweetale-peanut',
+        name: 'Батончик SweeTale з арахісом',
+        weight: '30 г',
+        price: 15,
+        category: 'sweet',
+        catName: 'Солодощі',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="14" y="36" width="132" height="38" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <rect x="28" y="42" width="54" height="14" rx="7" fill="#fff"/>
+          <text x="55" y="52" font-size="9.5" font-weight="900" fill="#1e293b" text-anchor="middle">SweeTale</text>
+          <text x="55" y="65" font-size="7" font-weight="700" fill="#fef08a" text-anchor="middle">з арахісом</text>
+          <rect x="88" y="43" width="46" height="24" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+          <circle cx="96" cy="52" r="2.2" fill="#fbbf24"/>
+          <circle cx="102" cy="59" r="2.2" fill="#fbbf24"/>
+        </svg>`,
+        desc: 'Глазурований батончик SweeTale з подрібненим смаженим арахісом, 30 г.'
+      },
+      {
+        id: 'hrusteto-choco',
+        name: 'Вафельний батончик HRUSTETO шоколадний (Fineat)',
+        weight: '1 шт',
+        price: 15,
+        category: 'bakery',
+        catName: 'Випічка',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="14" y="34" width="132" height="42" rx="5" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+          <text x="64" y="57" font-size="11.5" font-weight="900" fill="#fff" text-anchor="middle">HRUSTETO</text>
+          <text x="64" y="68" font-size="6.5" font-weight="700" fill="#fecaca" text-anchor="middle">CHOCOLATE FLAVOR</text>
+          <rect x="106" y="43" width="32" height="24" rx="3" fill="#5c2810" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="106" y1="50" x2="138" y2="50" stroke="#fde68a" stroke-width="2"/>
+          <line x1="106" y1="59" x2="138" y2="59" stroke="#fde68a" stroke-width="2"/>
+        </svg>`,
+        desc: 'Хрусткий вафельний батончик HRUSTETO у какао-глазурі з шоколадним смаком.'
+      },
+      {
+        id: 'hrusteto-milky',
+        name: 'Вафельний батончик HRUSTETO молочний (Fineat)',
+        weight: '1 шт',
+        price: 15,
+        category: 'bakery',
+        catName: 'Випічка',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="14" y="34" width="132" height="42" rx="5" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+          <text x="64" y="57" font-size="11.5" font-weight="900" fill="#fff" text-anchor="middle">HRUSTETO</text>
+          <text x="64" y="68" font-size="6.5" font-weight="700" fill="#bfdbfe" text-anchor="middle">MILKY FLAVOR</text>
+          <rect x="106" y="43" width="32" height="24" rx="3" fill="#5c2810" stroke="#93c5fd" stroke-width="1"/>
+          <line x1="106" y1="50" x2="138" y2="50" stroke="#fff" stroke-width="2"/>
+          <line x1="106" y1="59" x2="138" y2="59" stroke="#fff" stroke-width="2"/>
+        </svg>`,
+        desc: 'Хрусткий вафельний батончик HRUSTETO у глазурі з ніжною молочною начинкою.'
+      },
+      {
+        id: 'vinni-apple-strawberry',
+        name: 'Сік Вінні Яблуко-полуниця',
+        weight: '0,2 л',
+        price: 15,
+        category: 'drinks',
+        catName: 'Напої',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="54" y="14" width="52" height="82" rx="7" fill="#fff" stroke="#ec4899" stroke-width="2.5"/>
+          <path d="M54 21 Q54 14 61 14 H99 Q106 14 106 21 V36 H54 Z" fill="#ec4899"/>
+          <text x="80" y="29" font-size="10.5" font-weight="900" fill="#fff" text-anchor="middle">ВІННІ</text>
+          <text x="80" y="50" font-size="7" font-weight="800" fill="#db2777" text-anchor="middle">ЯБЛУКО-ПОЛУНИЦЯ</text>
+          <circle cx="80" cy="68" r="10" fill="#7c2d12"/>
+          <rect x="64" y="82" width="32" height="10" rx="3" fill="#2563eb"/>
+          <text x="80" y="89" font-size="6.5" font-weight="900" fill="#facc15" text-anchor="middle">PLAY 0,2 л</text>
+        </svg>`,
+        desc: 'Дитячий сік «Вінні» яблучно-полуничний з м’якоттю, 0,2 л.'
+      },
+      {
+        id: 'vinni-peach',
+        name: 'Сік Вінні Персик',
+        weight: '0,2 л',
+        price: 15,
+        category: 'drinks',
+        catName: 'Напої',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="54" y="14" width="52" height="82" rx="7" fill="#fff" stroke="#f59e0b" stroke-width="2.5"/>
+          <path d="M54 21 Q54 14 61 14 H99 Q106 14 106 21 V36 H54 Z" fill="#f59e0b"/>
+          <text x="80" y="29" font-size="10.5" font-weight="900" fill="#fff" text-anchor="middle">ВІННІ</text>
+          <text x="80" y="50" font-size="8" font-weight="800" fill="#d97706" text-anchor="middle">ПЕРСИК</text>
+          <circle cx="80" cy="68" r="10" fill="#7c2d12"/>
+          <rect x="64" y="82" width="32" height="10" rx="3" fill="#2563eb"/>
+          <text x="80" y="89" font-size="6.5" font-weight="900" fill="#facc15" text-anchor="middle">PLAY 0,2 л</text>
+        </svg>`,
+        desc: 'Дитячий сік «Вінні» персиковий з м’якоттю стерилізований, 0,2 л.'
+      },
+      {
+        id: 'vinni-apple-grape',
+        name: 'Нектар Вінні Яблуко-виноград',
+        weight: '0,2 л',
+        price: 15,
+        category: 'drinks',
+        catName: 'Напої',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="54" y="14" width="52" height="82" rx="7" fill="#fff" stroke="#65a30d" stroke-width="2.5"/>
+          <path d="M54 21 Q54 14 61 14 H99 Q106 14 106 21 V36 H54 Z" fill="#65a30d"/>
+          <text x="80" y="29" font-size="10.5" font-weight="900" fill="#fff" text-anchor="middle">ВІННІ</text>
+          <text x="80" y="50" font-size="7" font-weight="800" fill="#4d7c0f" text-anchor="middle">ЯБЛУКО-ВИНОГРАД</text>
+          <circle cx="80" cy="68" r="10" fill="#7c2d12"/>
+          <rect x="64" y="82" width="32" height="10" rx="3" fill="#2563eb"/>
+          <text x="80" y="89" font-size="6.5" font-weight="900" fill="#facc15" text-anchor="middle">PLAY 0,2 л</text>
+        </svg>`,
+        desc: 'Нектар «Вінні» яблучно-виноградний освітлений, 0,2 л.'
+      },
+      {
+        id: 'gonzo-baguettes',
+        name: 'Сухарики-багети Gonzo зі смаком сметани і зелені',
+        weight: '50 г',
+        price: 15,
+        category: 'snacks',
+        catName: 'Снеки',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="38" y="14" width="84" height="82" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+          <circle cx="76" cy="48" r="24" fill="#f97316" opacity="0.85"/>
+          <text x="80" y="49" font-size="16" font-weight="900" fill="#090c14" text-anchor="middle">gonzo</text>
+          <text x="80" y="61" font-size="7.5" font-weight="800" fill="#1e293b" text-anchor="middle">багети сметана-зелень</text>
+          <ellipse cx="62" cy="77" rx="14" ry="8" fill="#fff" stroke="#78350f" stroke-width="1.5"/>
+          <text x="103" y="88" font-size="7" font-weight="800" fill="#4d7c0f" text-anchor="middle">50 г</text>
+        </svg>`,
+        desc: 'Пшеничні сухарики-багети Gonzo зі смаком сметани і зелені, 50 г.'
+      },
+      {
+        id: 'gonzo-onion-rings',
+        name: 'Кільця кукурудзяні Gonzo зі смаком цибулі',
+        weight: '40 г',
+        price: 15,
+        category: 'snacks',
+        catName: 'Снеки',
+        badge: '15 ₴',
+        art: `<svg viewBox="0 0 160 110" width="140" height="96">
+          <rect x="38" y="14" width="84" height="82" rx="8" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+          <text x="80" y="42" font-size="16" font-weight="900" fill="#090c14" text-anchor="middle">gonzo</text>
+          <text x="80" y="53" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">кільця цибуля</text>
+          <circle cx="68" cy="72" r="11" fill="none" stroke="#facc15" stroke-width="5"/>
+          <circle cx="92" cy="70" r="11" fill="none" stroke="#fde047" stroke-width="5"/>
+          <text x="104" y="90" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">40 г</text>
+        </svg>`,
+        desc: 'Хрусткі кукурудзяні кільця Gonzo зі смаком зеленої цибулі, 40 г.'
       }
     ];
 
@@ -1532,24 +1773,24 @@
     let activeDetailId = null;
     let latestOrderText = '';
 
-    let cart = JSON.parse(localStorage.getItem('egor_v5_cart') || '{}');
-    let favs = JSON.parse(localStorage.getItem('egor_v5_favs') || '[]');
-    let activeOrders = JSON.parse(localStorage.getItem('egor_v5_active_orders') || '[]');
-    let savedNick = localStorage.getItem('egor_v5_nick') || '';
-    let adminClaimed = localStorage.getItem('egor_v5_admin_claimed') === 'true';
-    let failedAdminAttempts = Number(localStorage.getItem('egor_v5_admin_fails') || '0');
+    let cart = JSON.parse(localStorage.getItem('egor_v6_cart') || '{}');
+    let favs = JSON.parse(localStorage.getItem('egor_v6_favs') || '[]');
+    let activeOrders = JSON.parse(localStorage.getItem('egor_v6_active_orders') || '[]');
+    let savedNick = localStorage.getItem('egor_v6_nick') || '';
+    let adminClaimed = localStorage.getItem('egor_v6_admin_claimed') === 'true';
+    let failedAdminAttempts = Number(localStorage.getItem('egor_v6_admin_fails') || '0');
 
     function isCurrentUserAdmin() {
       return savedNick.trim().toLowerCase() === ADMIN_NICK && adminClaimed;
     }
 
     function saveStorage() {
-      localStorage.setItem('egor_v5_cart', JSON.stringify(cart));
-      localStorage.setItem('egor_v5_favs', JSON.stringify(favs));
-      localStorage.setItem('egor_v5_active_orders', JSON.stringify(activeOrders));
-      localStorage.setItem('egor_v5_admin_fails', String(failedAdminAttempts));
-      if (savedNick) localStorage.setItem('egor_v5_nick', savedNick);
-      if (adminClaimed) localStorage.setItem('egor_v5_admin_claimed', 'true');
+      localStorage.setItem('egor_v6_cart', JSON.stringify(cart));
+      localStorage.setItem('egor_v6_favs', JSON.stringify(favs));
+      localStorage.setItem('egor_v6_active_orders', JSON.stringify(activeOrders));
+      localStorage.setItem('egor_v6_admin_fails', String(failedAdminAttempts));
+      if (savedNick) localStorage.setItem('egor_v6_nick', savedNick);
+      if (adminClaimed) localStorage.setItem('egor_v6_admin_claimed', 'true');
     }
 
     function showToast(msg) {
@@ -1562,8 +1803,8 @@
 
     function formatAttemptsLeftWord(left) {
       return left === 1
-        ? 'пароль неправильний, у вас залишилась ще одна спроба'
-        : 'пароль неправильний, у вас залишилось ще дві спроби';
+        ? 'Пароль неправильний, у вас залишилась ще одна спроба.'
+        : 'Пароль неправильний, у вас залишилось ще дві спроби.';
     }
 
     function onRegNickChanged() {
@@ -2082,16 +2323,7 @@
       }
 
       if (raw.toLowerCase() === ADMIN_NICK) {
-        if (adminClaimed && savedNick.trim().toLowerCase() !== ADMIN_NICK) {
-          showToast('Такий нікнейм недоступний, виберіть ще раз.');
-          return;
-        }
-        savedNick = ADMIN_NICK;
-        adminClaimed = true;
-        saveStorage();
-        renderProfile();
-        renderOrders();
-        showToast('Акаунт indus228 закріплено назавжди!');
+        showToast('Для входу під indus228 потрібен пароль при реєстрації.');
         return;
       }
 
