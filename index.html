@@ -55,14 +55,12 @@
       background-attachment: fixed;
     }
 
-    /* Контейнер: менше бокових відступів на ПК, охайно на мобільному */
     .app-shell {
       max-width: 1240px;
       margin: 0 auto;
       padding-top: 8px;
     }
 
-    /* Header з верхнім відступом на телефоні */
     .topbar {
       position: sticky;
       top: 0;
@@ -84,22 +82,12 @@
     }
 
     @media (min-width: 768px) {
-      .topbar-inner {
-        padding: 12px 14px;
-      }
-      .hero-panel,
-      .controls-block,
-      .section-bar,
-      .grid-2,
-      .screen-title,
-      .card-panel,
-      .cart-item-box {
+      .topbar-inner { padding: 12px 14px; }
+      .hero-panel, .controls-block, .section-bar, .grid-2, .screen-title, .card-panel, .cart-item-box {
         padding-left: 10px;
         padding-right: 10px;
       }
-      .hero-panel,
-      .card-panel,
-      .cart-item-box {
+      .hero-panel, .card-panel, .cart-item-box {
         margin-left: 10px;
         margin-right: 10px;
       }
@@ -177,7 +165,7 @@
       white-space: nowrap;
     }
 
-    /* Екран першої реєстрації (тільки нік) */
+    /* Екран першої реєстрації */
     .register-gate {
       position: fixed;
       inset: 0;
@@ -191,9 +179,7 @@
       padding: 20px;
     }
 
-    .register-gate.active {
-      display: flex;
-    }
+    .register-gate.active { display: flex; }
 
     .register-box {
       width: 100%;
@@ -205,7 +191,27 @@
       box-shadow: var(--shadow-lg);
     }
 
-    /* Screens */
+    .reg-error-msg {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .admin-pass-wrap {
+      display: none;
+      margin-top: 4px;
+    }
+
+    .admin-pass-wrap.visible {
+      display: block;
+    }
+
     .screen {
       display: none;
       padding-top: 12px;
@@ -221,7 +227,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero */
     .hero-panel {
       margin: 6px 12px 14px;
       padding: 18px;
@@ -317,7 +322,6 @@
       font-weight: 800;
     }
 
-    /* Controls */
     .controls-block {
       padding: 0 12px 12px;
     }
@@ -338,9 +342,7 @@
       outline: none;
     }
 
-    .search-box:focus {
-      border-color: var(--accent-1);
-    }
+    .search-box:focus { border-color: var(--accent-1); }
 
     .reset-btn {
       background: var(--bg-2);
@@ -412,7 +414,6 @@
       border-color: var(--accent-1);
     }
 
-    /* Products Grid */
     .section-bar {
       display: flex;
       align-items: center;
@@ -442,17 +443,11 @@
     }
 
     @media (min-width: 720px) {
-      .grid-2 {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
+      .grid-2 { grid-template-columns: repeat(3, 1fr); gap: 12px; }
     }
 
     @media (min-width: 1080px) {
-      .grid-2 {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
+      .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
 
     .prod-card {
@@ -657,7 +652,6 @@
       color: #dbeafe;
     }
 
-    /* Panels & Forms */
     .screen-title {
       font-size: 20px;
       font-weight: 900;
@@ -823,15 +817,6 @@
       margin-bottom: 14px;
     }
 
-    .order-confirmation-box {
-      margin-top: 14px;
-      padding: 15px;
-      border-radius: 18px;
-      background: rgba(16, 185, 129, 0.11);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      display: none;
-    }
-
     .order-preview-pre {
       background: var(--bg-0);
       border: 1px solid var(--line);
@@ -844,7 +829,6 @@
       margin: 10px 0 12px;
     }
 
-    /* Profile Screen */
     .prof-top-card {
       display: flex;
       align-items: center;
@@ -874,6 +858,19 @@
       color: #6ee7b7;
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .prof-admin-pill {
+      display: inline-block;
+      margin-top: 5px;
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
       padding: 2px 8px;
       border-radius: 999px;
     }
@@ -926,9 +923,7 @@
       margin-bottom: 12px;
     }
 
-    .inp-field:focus {
-      border-color: var(--accent-1);
-    }
+    .inp-field:focus { border-color: var(--accent-1); }
 
     .prof-menu-btn {
       width: 100%;
@@ -954,7 +949,6 @@
       margin-top: 2px;
     }
 
-    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -989,7 +983,6 @@
       margin: 10px 0 14px;
     }
 
-    /* Нижня навігація з достатньою чорною стрічкою знизу на телефоні */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 0;
@@ -1051,7 +1044,7 @@
       border-radius: 16px;
       font-size: 13px;
       font-weight: 700;
-      z-index: 150;
+      z-index: 250;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -1063,26 +1056,40 @@
 </head>
 <body>
 
-  <!-- Перше вікно при першому заході: тільки нік -->
+  <!-- Перше вікно реєстрації (тільки нік + пароль "веселка" для indus228) -->
   <div class="register-gate" id="firstRegisterGate">
     <div class="register-box">
-      <div class="badge-mini" style="display:inline-block; margin-bottom:10px;">ПЕРШИЙ ВХІД</div>
+      <div class="badge-mini" style="display:inline-block; margin-bottom:10px;">РЕЄСТРАЦІЯ</div>
       <div style="font-size:22px; font-weight:900; line-height:1.2;">Зареєструйтеся</div>
-      <div style="font-size:13px; color:var(--ink-soft); margin-top:6px; margin-bottom:16px; line-height:1.45;">
-        Введи тільки свій нік (без номера). Після цього ти завжди заходитимеш у свій профіль.
+      <div style="font-size:13px; color:var(--ink-soft); margin-top:6px; margin-bottom:14px; line-height:1.45;">
+        Введи свій нік без номера. Після реєстрації ти завжди заходитимеш у свій акаунт.
       </div>
+
+      <div class="reg-error-msg" id="regErrorMsg"></div>
 
       <label class="lbl-field" for="regNickInput">Ваш нік</label>
       <input
         type="text"
         class="inp-field"
         id="regNickInput"
-        placeholder="Наприклад: egor_top"
+        placeholder="Введіть нік"
+        oninput="onRegNickChanged()"
         onkeydown="if(event.key==='Enter') completeFirstRegistration()"
       />
 
-      <button class="btn-primary-grad" onclick="completeFirstRegistration()">
-        Увійти та зберегти профіль
+      <div class="admin-pass-wrap" id="adminPassWrap">
+        <label class="lbl-field" for="regAdminPassInput">Пароль для ніку indus228</label>
+        <input
+          type="password"
+          class="inp-field"
+          id="regAdminPassInput"
+          placeholder="Введіть пароль"
+          onkeydown="if(event.key==='Enter') completeFirstRegistration()"
+        />
+      </div>
+
+      <button class="btn-primary-grad" id="btnRegisterSubmit" onclick="completeFirstRegistration()">
+        Зареєструватися
       </button>
     </div>
   </div>
@@ -1218,7 +1225,6 @@
         </div>
       </div>
 
-      <!-- Одразу готовий блок замовлення після оформлення -->
       <div class="card-panel" id="instantOrderResultBox" style="display:none; border-color:rgba(16,185,129,0.4);">
         <div style="font-size:15px; font-weight:900; color:#34d399;">
           Приватні повідомлення: @V1pexKnow
@@ -1238,7 +1244,7 @@
     <main id="screen-orders" class="screen">
       <div class="screen-title">Мої покупки</div>
       <div style="padding:0 12px 6px; font-size:12.5px; color:var(--ink-soft);" id="ordersLimitNote">
-        Активних замовлень: 0 з 3 (поки замовлення не забрано, можна зробити до 3 замовлень)
+        Активних замовлень: 0 з 3
       </div>
 
       <div id="ordersEmptyBox" class="card-panel" style="text-align:center;">
@@ -1260,7 +1266,8 @@
           <div>
             <div style="font-size:18px; font-weight:900;" id="profNameHeading">Користувач</div>
             <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">Приватні повідомлення: @V1pexKnow</div>
-            <span class="prof-status-pill">● Профіль збережено</span>
+            <span class="prof-status-pill">● Профіль закріплено</span>
+            <span class="prof-admin-pill" id="profAdminBadge" style="display:none;">★ АДМІН indus228</span>
           </div>
         </div>
 
@@ -1282,12 +1289,11 @@
         <label class="lbl-field" for="inpProfNick">Ваш нік у профілі</label>
         <input type="text" class="inp-field" id="inpProfNick" placeholder="Введи свій нік" />
 
-        <label class="checkbox-row">
-          <input type="checkbox" id="chkProfNotify" checked />
-          <span>Одразу показувати блок ПП @V1pexKnow після оформлення</span>
-        </label>
+        <div id="profLockedNote" style="font-size:12px; color:#fde68a; margin-bottom:10px; display:none;">
+          Акаунт indus228 закріплено за вами назавжди. Тільки ви можете забирати замовлення.
+        </div>
 
-        <button class="btn-primary-grad" onclick="saveProfileNick()">Зберегти нік</button>
+        <button class="btn-primary-grad" id="btnSaveProfNick" onclick="saveProfileNick()">Зберегти нік</button>
       </div>
 
       <div class="card-panel">
@@ -1328,7 +1334,7 @@
     </main>
   </div>
 
-  <!-- Модальне вікно по знаку оклику (!) на фото -->
+  <!-- Модальне вікно по знаку оклику (!) -->
   <div class="modal-overlay" id="exclaimModal" onclick="closeExclaimModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -1378,7 +1384,7 @@
     </div>
   </div>
 
-  <!-- Нижня навігація з чорною стрічкою внизу -->
+  <!-- Нижня навігація -->
   <nav class="bottom-nav-wrap">
     <div class="bottom-nav-inner">
       <button class="nav-item-btn active" id="nav-home" onclick="switchTab('home')">
@@ -1403,7 +1409,11 @@
 
   <script>
     const SELLER_HANDLE = 'V1pexKnow';
+    const ADMIN_NICK = 'indus228';
+    const ADMIN_PASSWORD = 'веселка';
+    const MAX_ADMIN_ATTEMPTS = 3;
     const MAX_ACTIVE_ORDERS = 3;
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
@@ -1522,16 +1532,24 @@
     let activeDetailId = null;
     let latestOrderText = '';
 
-    let cart = JSON.parse(localStorage.getItem('egor_v3_cart') || '{}');
-    let favs = JSON.parse(localStorage.getItem('egor_v3_favs') || '[]');
-    let activeOrders = JSON.parse(localStorage.getItem('egor_v3_active_orders') || '[]');
-    let savedNick = localStorage.getItem('egor_v3_nick') || '';
+    let cart = JSON.parse(localStorage.getItem('egor_v5_cart') || '{}');
+    let favs = JSON.parse(localStorage.getItem('egor_v5_favs') || '[]');
+    let activeOrders = JSON.parse(localStorage.getItem('egor_v5_active_orders') || '[]');
+    let savedNick = localStorage.getItem('egor_v5_nick') || '';
+    let adminClaimed = localStorage.getItem('egor_v5_admin_claimed') === 'true';
+    let failedAdminAttempts = Number(localStorage.getItem('egor_v5_admin_fails') || '0');
+
+    function isCurrentUserAdmin() {
+      return savedNick.trim().toLowerCase() === ADMIN_NICK && adminClaimed;
+    }
 
     function saveStorage() {
-      localStorage.setItem('egor_v3_cart', JSON.stringify(cart));
-      localStorage.setItem('egor_v3_favs', JSON.stringify(favs));
-      localStorage.setItem('egor_v3_active_orders', JSON.stringify(activeOrders));
-      if (savedNick) localStorage.setItem('egor_v3_nick', savedNick);
+      localStorage.setItem('egor_v5_cart', JSON.stringify(cart));
+      localStorage.setItem('egor_v5_favs', JSON.stringify(favs));
+      localStorage.setItem('egor_v5_active_orders', JSON.stringify(activeOrders));
+      localStorage.setItem('egor_v5_admin_fails', String(failedAdminAttempts));
+      if (savedNick) localStorage.setItem('egor_v5_nick', savedNick);
+      if (adminClaimed) localStorage.setItem('egor_v5_admin_claimed', 'true');
     }
 
     function showToast(msg) {
@@ -1539,13 +1557,33 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function formatAttemptsLeftWord(left) {
+      return left === 1
+        ? 'пароль неправильний, у вас залишилась ще одна спроба'
+        : 'пароль неправильний, у вас залишилось ще дві спроби';
+    }
+
+    function onRegNickChanged() {
+      const raw = (document.getElementById('regNickInput').value || '').trim().toLowerCase();
+      const passWrap = document.getElementById('adminPassWrap');
+      const errBox = document.getElementById('regErrorMsg');
+      errBox.style.display = 'none';
+
+      if (raw === ADMIN_NICK) {
+        passWrap.classList.add('visible');
+      } else {
+        passWrap.classList.remove('visible');
+      }
     }
 
     function initRegistrationGate() {
       const gate = document.getElementById('firstRegisterGate');
       if (!savedNick) {
         gate.classList.add('active');
+        onRegNickChanged();
       } else {
         gate.classList.remove('active');
       }
@@ -1553,15 +1591,66 @@
     }
 
     function completeFirstRegistration() {
-      const val = (document.getElementById('regNickInput').value || '').trim();
-      if (!val) {
+      const raw = (document.getElementById('regNickInput').value || '').trim();
+      const errBox = document.getElementById('regErrorMsg');
+      const passInput = document.getElementById('regAdminPassInput');
+      const submitBtn = document.getElementById('btnRegisterSubmit');
+
+      if (!raw) {
         showToast('Введи свій нік');
         return;
       }
-      savedNick = val;
+
+      const normalized = raw.toLowerCase();
+      if (normalized === ADMIN_NICK) {
+        if (adminClaimed && savedNick.trim().toLowerCase() !== ADMIN_NICK) {
+          errBox.textContent = 'Такий нікнейм недоступний, виберіть ще раз.';
+          errBox.style.display = 'block';
+          return;
+        }
+
+        if (failedAdminAttempts >= MAX_ADMIN_ATTEMPTS) {
+          errBox.textContent = 'Спроби входу для indus228 вичерпано. Виберіть інший нік.';
+          errBox.style.display = 'block';
+          submitBtn.disabled = true;
+          return;
+        }
+
+        const enteredPass = (passInput ? passInput.value : '').trim().toLowerCase();
+        if (enteredPass !== ADMIN_PASSWORD) {
+          failedAdminAttempts += 1;
+          saveStorage();
+          const left = MAX_ADMIN_ATTEMPTS - failedAdminAttempts;
+
+          if (left > 0) {
+            errBox.textContent = formatAttemptsLeftWord(left);
+            errBox.style.display = 'block';
+          } else {
+            errBox.textContent = 'Пароль неправильний. Спроби вичерпано, виберіть інший нік.';
+            errBox.style.display = 'block';
+            submitBtn.disabled = true;
+          }
+          return;
+        }
+
+        savedNick = ADMIN_NICK;
+        adminClaimed = true;
+        failedAdminAttempts = 0;
+        errBox.style.display = 'none';
+        saveStorage();
+        document.getElementById('firstRegisterGate').classList.remove('active');
+        renderProfile();
+        renderOrders();
+        showToast('Пароль вірний! Акаунт indus228 закріплено назавжди.');
+        return;
+      }
+
+      savedNick = raw;
+      errBox.style.display = 'none';
       saveStorage();
       document.getElementById('firstRegisterGate').classList.remove('active');
       renderProfile();
+      renderOrders();
       showToast(`Вітаємо, ${savedNick}!`);
     }
 
@@ -1875,6 +1964,7 @@
 
       activeOrders.unshift({
         id: orderId,
+        buyerNick: savedNick || 'Користувач',
         date: new Date().toLocaleString('uk-UA'),
         mode: currentMode,
         items,
@@ -1907,6 +1997,10 @@
     }
 
     function completeOrderPickup(index) {
+      if (!isCurrentUserAdmin()) {
+        showToast('Завершувати замовлення може лише адмін indus228');
+        return;
+      }
       const target = activeOrders[index];
       if (!target) return;
       activeOrders.splice(index, 1);
@@ -1920,8 +2014,11 @@
     function renderOrders() {
       const emptyBox = document.getElementById('ordersEmptyBox');
       const listEl = document.getElementById('ordersCardsList');
-      document.getElementById('ordersLimitNote').textContent =
-        `Активних замовлень: ${activeOrders.length} з ${MAX_ACTIVE_ORDERS} (поки замовлення не забрано, можна зробити до ${MAX_ACTIVE_ORDERS})`;
+      const adminMode = isCurrentUserAdmin();
+
+      document.getElementById('ordersLimitNote').textContent = adminMode
+        ? `Активних замовлень: ${activeOrders.length} з ${MAX_ACTIVE_ORDERS} • Режим адміна indus228`
+        : `Активних замовлень: ${activeOrders.length} з ${MAX_ACTIVE_ORDERS} • Завершити замовлення може лише indus228`;
 
       if (!activeOrders.length) {
         emptyBox.style.display = 'block';
@@ -1937,7 +2034,7 @@
             <span style="color:#34d399;">${o.total} ₴</span>
           </div>
           <div style="font-size:12px; color:var(--ink-soft); margin-bottom:10px;">
-            ${o.date} • ${o.mode || 'Приватні ПП'} • @${SELLER_HANDLE}
+            Нік: ${o.buyerNick || 'Користувач'} • ${o.date} • ПП @${SELLER_HANDLE}
           </div>
           ${o.items.map(item => `<div style="font-size:13px; margin-bottom:3px;">• ${item.name} × ${item.qty} = ${item.price * item.qty} ₴</div>`).join('')}
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
@@ -1946,7 +2043,7 @@
               ПП @${SELLER_HANDLE}
             </a>
           </div>
-          <button class="btn-secondary-dark" onclick="completeOrderPickup(${i})">✓ Забрав замовлення</button>
+          ${adminMode ? `<button class="btn-secondary-dark" onclick="completeOrderPickup(${i})">✓ Забрав замовлення</button>` : ''}
         </div>
       `).join('');
     }
@@ -1959,21 +2056,49 @@
 
     function renderProfile() {
       const nick = savedNick || 'Користувач';
+      const adminMode = isCurrentUserAdmin();
+
       document.getElementById('profNameHeading').textContent = nick;
       document.getElementById('profAvatarLetter').textContent = nick.trim().charAt(0).toUpperCase() || 'Є';
       document.getElementById('inpProfNick').value = savedNick || '';
       document.getElementById('headerSubNick').textContent = savedNick ? `${savedNick} • @${SELLER_HANDLE}` : `ПП: @${SELLER_HANDLE}`;
+
+      document.getElementById('profAdminBadge').style.display = adminMode ? 'inline-block' : 'none';
+      document.getElementById('profLockedNote').style.display = adminMode ? 'block' : 'none';
+      document.getElementById('inpProfNick').disabled = adminMode;
+      document.getElementById('btnSaveProfNick').style.display = adminMode ? 'none' : 'inline-flex';
     }
 
     function saveProfileNick() {
-      const val = (document.getElementById('inpProfNick').value || '').trim();
-      if (!val) {
+      if (isCurrentUserAdmin()) {
+        showToast('Акаунт indus228 закріплено назавжди');
+        return;
+      }
+
+      const raw = (document.getElementById('inpProfNick').value || '').trim();
+      if (!raw) {
         showToast('Введи свій нік');
         return;
       }
-      savedNick = val;
+
+      if (raw.toLowerCase() === ADMIN_NICK) {
+        if (adminClaimed && savedNick.trim().toLowerCase() !== ADMIN_NICK) {
+          showToast('Такий нікнейм недоступний, виберіть ще раз.');
+          return;
+        }
+        savedNick = ADMIN_NICK;
+        adminClaimed = true;
+        saveStorage();
+        renderProfile();
+        renderOrders();
+        showToast('Акаунт indus228 закріплено назавжди!');
+        return;
+      }
+
+      savedNick = raw;
       saveStorage();
       renderProfile();
+      renderOrders();
       showToast('Нік збережено');
     }
 
